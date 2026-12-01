@@ -70,6 +70,7 @@ related:
 
 ## 5. Estados funcionales
 
+- Login y registro muestran identidad, tema y formulario sin navegación inferior; la cuenta conserva la navegación existente.
 - Estado `authenticated`: usuario con sesión válida; puede acceder a apps, editar perfil, gestionar consentimientos y sesiones.
 - Estado `unauthenticated`: sin sesión o sesión expirada; redirect a login.
 - Estado `loading`: autenticación en curso (verificando JWT, refrescando token); mostrar skeleton.

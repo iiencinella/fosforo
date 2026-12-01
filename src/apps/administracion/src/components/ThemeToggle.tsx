@@ -6,6 +6,7 @@ const STORAGE_KEY = "fosforo-theme";
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f2ebe2" : "#070707");
   localStorage.setItem(STORAGE_KEY, theme);
 }
 

@@ -21,7 +21,7 @@ const { columns, rows, caption, emptyMessage = "Sin datos todavia." } =
 const hasRows = rows.length > 0;
 ---
 
-<div class="cms-data-table" role="region" aria-label={caption ?? "Tabla de datos"}>
+<div class="cms-data-table" role="region" aria-label={caption ?? "Tabla de datos"} tabindex="0">
   <table>
     {
       caption && <caption class="visually-hidden">{caption}</caption>

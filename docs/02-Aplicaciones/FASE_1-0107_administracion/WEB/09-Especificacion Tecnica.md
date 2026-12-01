@@ -66,6 +66,7 @@ related:
 ## Consideraciones UI/UX
 
 - Navegacion principal: header superior con enlaces a modulos (Dashboard, Iglesias, Horarios). En mobile: menu hamburguesa desplegable con `aria-expanded`/`aria-controls` segun estandar del ecosistema.
+- En anchos de hasta 900 px, `AdminNav` usa un `dialog` modal desplazable con areas seguras; conserva los enlaces y acciones del panel. La comprobacion en dispositivos reales sigue pendiente.
 - Estados de interfaz:
   - loading: skeleton loaders por modulo
   - empty: ilustracion + mensaje + CTA "Crear primera iglesia"

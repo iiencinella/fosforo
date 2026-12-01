@@ -52,6 +52,16 @@ import SiteHeader from "@/components/SiteHeader.astro";
                  Escribí la letra y luego hacé click sobre una sílaba para colocar un acorde.
               </p>
             </div>
+            <details class="cancionero-chord-keyboard">
+              <summary>Agregar o editar un acorde con teclado</summary>
+              <p class="cancionero-form-hint">Indicá el número de línea y la posición del carácter, empezando en 1.</p>
+              <div class="cancionero-chord-keyboard__fields">
+                <label class="form-row">Línea <input id="chord-line" type="number" min="1" value="1" /></label>
+                <label class="form-row">Posición <input id="chord-position" type="number" min="1" value="1" /></label>
+                <button id="chord-keyboard-open" class="button secondary" type="button">Editar acorde</button>
+              </div>
+              <p id="chord-keyboard-status" role="status" aria-live="polite"></p>
+            </details>
             <input type="hidden" name="acordes" id="acordes-input" value="[]" />
           </div>
 
@@ -100,6 +110,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
   };
 
   const state: EditorState = { letra: "", acordes: [] };
+  let popoverReturnFocus: HTMLElement | null = null;
 
   function getLetraEl(): HTMLTextAreaElement | null {
     const el = document.getElementById("letra-input");
@@ -159,7 +170,6 @@ import SiteHeader from "@/components/SiteHeader.astro";
 
     const chordRow = document.createElement("div");
     chordRow.className = "cancionero-chord-row";
-    chordRow.setAttribute("aria-hidden", "true");
 
     if (line.acordesEnLinea.length > 0) {
       for (const acorde of line.acordesEnLinea) {
@@ -255,6 +265,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
     initial: string | null,
   ): void {
     closeChordPopover();
+    popoverReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const editorEl = getEditorEl();
     if (!editorEl) return;
 
@@ -327,7 +338,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
         const next = upsertChordAt(state.letra, state.acordes, linea, posicion, nombre);
         state.acordes = next.acordes;
         syncHiddenInput();
-        closeChordPopover();
+         closeChordPopover(true);
         render();
       } catch {
         input.focus();
@@ -348,7 +359,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
       } else if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
-        closeChordPopover();
+         closeChordPopover(true);
       }
     });
 
@@ -356,13 +367,13 @@ import SiteHeader from "@/components/SiteHeader.astro";
       event.preventDefault();
       event.stopPropagation();
       handleRemoveChord(linea, posicion);
-      closeChordPopover();
+      closeChordPopover(true);
     });
 
     cancelBtn.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      closeChordPopover();
+      closeChordPopover(true);
     });
 
     target.classList.add("is-active");
@@ -396,7 +407,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
     }
   }
 
-  function closeChordPopover(): void {
+  function closeChordPopover(restoreFocus = false): void {
     const editorEl = getEditorEl();
     if (!editorEl) return;
     const popover = editorEl.querySelector(".cancionero-chord-popover");
@@ -407,7 +418,25 @@ import SiteHeader from "@/components/SiteHeader.astro";
     if (activeChar) {
       activeChar.classList.remove("is-active");
     }
+    if (restoreFocus && popoverReturnFocus?.isConnected) popoverReturnFocus.focus();
+    popoverReturnFocus = null;
   }
+
+  document.getElementById("chord-keyboard-open")?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const lineInput = document.getElementById("chord-line") as HTMLInputElement | null;
+    const positionInput = document.getElementById("chord-position") as HTMLInputElement | null;
+    const status = document.getElementById("chord-keyboard-status");
+    const line = Number(lineInput?.value) - 1;
+    const position = Number(positionInput?.value) - 1;
+    const lines = state.letra.split(/\r?\n/);
+    if (!Number.isInteger(line) || !Number.isInteger(position) || line < 0 || position < 0 || !lines[line] || position > lines[line].length) {
+      if (status) status.textContent = "Elegí una línea con letra y una posición válida.";
+      return;
+    }
+    if (status) status.textContent = "";
+    handleAddOrEditChord(line, position);
+  });
 
   document.addEventListener("input", (event) => {
     const target = event.target;

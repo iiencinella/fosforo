@@ -62,7 +62,8 @@ Notas de contrato:
 
 ## Consideraciónes UI/UX
 
-- Vista única consolidada: `/` integra Lectura, Búsqueda y Liturgia en un viewport fijo de 100dvh sin scroll de página. Los modos se seleccionan con un carrusel de tarjetas; el contenido interactivo vive en paneles fijos y el contenido largo se muestra en modales (`<dialog>` nativo) con scroll interno.
+- Vista única consolidada: `/` integra Lectura, Búsqueda y Liturgia en un viewport de 100dvh con fallback 100vh. En escritorio los modos se seleccionan con un carrusel y en mobile mediante navegación inferior; los paneles y modales (`<dialog>` nativo) permiten scroll interno. El control de pantalla completa es voluntario y se oculta sin soporte.
+- La pila de modales conserva el estado de navegación existente en `history.state`: abrir agrega una entrada, atrás cierra la capa superior y restaura el contexto anterior; el enlace compartido no incorpora identificadores de modal.
 - Modos de operación: **Lectura** (selects versión/libro/capítulo + prev/next → modal con versículos), **Búsqueda** (input + resultados paginados en modal con formato de versículos numerados, igual que lectura → click abre modo lectura con el pasaje), **Liturgia** (selector fecha + carrusel de lecturas del día → carga texto vía `/api/bible/search` y lo muestra en modal).
 - Rutas legacy: `/lectura`, `/busqueda`, `/liturgia` redirigen a `/?modo=...` preservando query params. `/estado` se mantiene fuera de la vista única.
 - Página de compartir (`/compartir`): social sharing con botones de Facebook, X/Twitter, LinkedIn y WhatsApp, copiar enlace, Web Share API nativa (`navigator.share`) y vista previa de OG card. Acepta tres combinaciones de query params:

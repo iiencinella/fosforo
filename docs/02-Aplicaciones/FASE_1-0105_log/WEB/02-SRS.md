@@ -56,6 +56,8 @@ El acceso está restringido mediante Supabase Auth y RLS. Roles: `dev` y `ops` p
 
 ## 4. Requisitos funcionales
 
+- FR-0105-LOG-014: El detalle debe permitir volver al listado local conservando los filtros y página de origen, sin admitir retornos externos.
+
 ### Logs operativos (MVP vigente)
 
 | ID              | Requisito                             | Criterio verificable                                            |

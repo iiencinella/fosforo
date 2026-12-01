@@ -37,6 +37,7 @@
     "./astro/MetricGrid.astro": "./src/astro/MetricGrid.astro",
     "./astro/Tabs.astro": "./src/astro/Tabs.astro",
     "./astro/DataTable.astro": "./src/astro/DataTable.astro",
+    "./astro/BottomNav.astro": "./src/astro/BottomNav.astro",
     "./astro/FormField.astro": "./src/astro/FormField.astro",
     "./tabs.css": "./src/tabs.css",
     "./portal.css": "./src/portal.css",
@@ -51,7 +52,8 @@
     "check-types": "tsc --noEmit",
     "dev:styles": "tailwindcss -i ./src/styles.css -o ./dist/index.css --watch",
     "dev:components": "tsc --watch",
-    "lint": "eslint src --max-warnings 0"
+    "lint": "eslint src --max-warnings 0",
+    "test:unit": "vitest run"
   },
   "peerDependencies": {
     "react": "19"
@@ -61,10 +63,15 @@
     "@repo/tailwind-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@tailwindcss/cli": "catalog:",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "eslint": "10.9.0",
+    "jsdom": "^31.0.1",
     "mri": "^1.2.0",
+    "react-dom": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

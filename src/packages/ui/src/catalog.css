@@ -379,7 +379,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
+  min-height: var(--touch-target, 44px);
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-line) 78%, transparent);
@@ -393,6 +393,10 @@
     color var(--transition-default),
     border-color var(--transition-default),
     transform var(--transition-default);
+}
+
+.catalog-group[hidden] {
+  display: none;
 }
 
 .catalog-filter-chip:hover,
@@ -733,10 +737,12 @@
 
   .catalog-filter-bar {
     gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block: 4px;
   }
 
   .catalog-filter-chip {
-    width: 100%;
-    justify-content: flex-start;
+    flex: 0 0 auto;
   }
 }

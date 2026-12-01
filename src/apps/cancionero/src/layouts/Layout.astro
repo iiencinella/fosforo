@@ -1,5 +1,7 @@
 ---
 import Head from "@/components/Head.astro";
+import BottomNav from "@repo/ui/astro/BottomNav.astro";
+import { getMobileNavigation } from "@/lib/mobile-navigation";
 
 type Props = {
   title: string;
@@ -12,14 +14,16 @@ const {
   description = "Cancionero del ecosistema Fósforo.",
   image,
 } = Astro.props as Props;
+const mobileItems = getMobileNavigation(Astro.locals.appRole ?? "invitado", Astro.url.pathname);
 ---
 
 <!doctype html>
 <html lang="es">
   <Head title={title} description={description} image={image} />
-  <body class="cancionero-theme">
+  <body class:list={["cancionero-theme", mobileItems.length > 0 && "has-bottom-nav"]}>
     <div class="app-shell" transition:animate="fade">
       <slot />
     </div>
+    {mobileItems.length > 0 && <BottomNav items={mobileItems} label="Navegación de Cancionero" />}
   </body>
 </html>

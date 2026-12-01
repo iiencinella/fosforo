@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 const MOBILE_MENU_QUERY = "(max-width: 900px)";
 const THEME_STORAGE_KEY = "portal-theme";
@@ -120,6 +120,7 @@ export type PortalHeaderProps = {
   registerHref?: string;
   onLogout?: { endpoint: string; redirectTo?: string };
   hideAuth?: boolean;
+  compact?: boolean;
 };
 
 function normalizePath(path: string) {
@@ -168,10 +169,13 @@ export function PortalHeader({
   registerHref = "/auth/register",
   onLogout,
   hideAuth = false,
+  compact = false,
 }: PortalHeaderProps) {
   const mobileMenuId = useId();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined" || typeof document === "undefined") {
       return "dark";
@@ -184,13 +188,6 @@ export function PortalHeader({
   const normalizedCurrentPath = useMemo(
     () => normalizePath(currentPath),
     [currentPath],
-  );
-  const visibleLinks = useMemo(
-    () =>
-      links.filter(
-        (link) => normalizePath(link.href) !== normalizedCurrentPath,
-      ),
-    [links, normalizedCurrentPath],
   );
   const baseLogoSrc = logoSrc ?? logo;
 
@@ -211,6 +208,10 @@ export function PortalHeader({
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "light" ? "#f2ebe2" : "#070707",
+    );
   }, [theme]);
 
   useEffect(() => {
@@ -257,18 +258,62 @@ export function PortalHeader({
   }, []);
 
   useEffect(() => {
-    if (!isMenuOpen) {
-      return;
+    const header = headerRef.current;
+    const panel = panelRef.current;
+    const toggle = toggleRef.current;
+    if (!isMenuOpen || !header || !panel) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const inertElements: Array<{ element: HTMLElement; inert: boolean }> = [];
+    document.body.style.overflow = "hidden";
+    panel.focus();
+
+    // Mantener solo el panel activo, incluso cuando el header vive en un island.
+    let node: HTMLElement | null = panel;
+    while (node && node !== document.body) {
+      const parent: HTMLElement | null = node.parentElement;
+      if (!parent) break;
+      for (const sibling of parent.children) {
+        if (sibling !== node && sibling instanceof HTMLElement) {
+          // El backdrop debe seguir recibiendo clics para cerrar.
+          if (sibling.classList.contains("mobile-overlay")) continue;
+          inertElements.push({ element: sibling, inert: sibling.inert });
+          sibling.inert = true;
+        }
+      }
+      node = parent;
     }
 
     function onKeydown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        event.preventDefault();
         setIsMenuOpen(false);
+      } else if (event.key === "Tab") {
+        const focusable = panel!.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) {
+          event.preventDefault();
+          panel!.focus();
+        } else if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
 
     window.addEventListener("keydown", onKeydown);
-    return () => window.removeEventListener("keydown", onKeydown);
+    return () => {
+      window.removeEventListener("keydown", onKeydown);
+      inertElements.forEach(({ element, inert }) => { element.inert = inert; });
+      document.body.style.overflow = previousOverflow;
+      if (window.matchMedia(MOBILE_MENU_QUERY).matches) toggle?.focus();
+    };
   }, [isMenuOpen]);
 
   useEffect(() => {
@@ -283,7 +328,6 @@ export function PortalHeader({
     const mediaQuery = window.matchMedia(MOBILE_MENU_QUERY);
 
     function syncMenuVisibility() {
-      setIsMobile(mediaQuery.matches);
       if (!mediaQuery.matches) {
         setIsMenuOpen(false);
       }
@@ -299,7 +343,7 @@ export function PortalHeader({
     applyTheme(nextTheme);
   }
   return (
-    <header className="site-header">
+    <header className={`site-header${compact ? " site-header--compact" : ""}`} ref={headerRef}>
       <div className="page nav">
         <a className="logo" href="/" aria-label={logoAlt}>
           {logo || logoSrc || logoSrcLight || logoSrcDark ? (
@@ -336,8 +380,8 @@ export function PortalHeader({
         </a>
 
         <nav className="nav-links" aria-label="Navegación principal">
-          {visibleLinks.map((link) => (
-            <a href={link.href} key={link.href}>
+          {links.map((link) => (
+            <a href={link.href} key={link.href} aria-current={normalizePath(link.href) === normalizedCurrentPath ? "page" : undefined}>
               {link.label}
             </a>
           ))}
@@ -409,8 +453,8 @@ export function PortalHeader({
             </div>
           ) : null}
 
-          {isMobile ? (
             <button
+              ref={toggleRef}
               type="button"
               className="button secondary nav-toggle"
               aria-label={
@@ -422,31 +466,38 @@ export function PortalHeader({
             >
               <MenuIcon open={isMenuOpen} />
             </button>
-          ) : null}
         </div>
       </div>
 
-      {isMobile ? (
         <>
           <button
             type="button"
             className={`mobile-overlay ${isMenuOpen ? "is-open" : ""}`}
             aria-label="Cerrar menu principal"
             aria-hidden={!isMenuOpen}
-            tabIndex={isMenuOpen ? 0 : -1}
+            tabIndex={-1}
             onClick={() => setIsMenuOpen(false)}
           />
 
           <div
+            ref={panelRef}
             id={mobileMenuId}
             className={`mobile-panel ${isMenuOpen ? "is-open" : ""}`}
-            aria-hidden={!isMenuOpen}
+            hidden={!isMenuOpen}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú principal"
+            tabIndex={-1}
           >
+            <button type="button" className="button secondary mobile-panel-close" onClick={() => setIsMenuOpen(false)}>
+              Cerrar menú
+            </button>
             <nav className="mobile-nav" aria-label="Navegación movil">
-              {visibleLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   href={link.href}
                   key={`${link.href}-mobile`}
+                  aria-current={normalizePath(link.href) === normalizedCurrentPath ? "page" : undefined}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
@@ -509,7 +560,6 @@ export function PortalHeader({
             </div>
           </div>
         </>
-      ) : null}
     </header>
   );
 }

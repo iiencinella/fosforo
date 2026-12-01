@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import EcosystemFooter from "@repo/ui/astro/EcosystemFooter.astro";
 import { getAccessTokenFromRequest, getUserProfileById } from "@repo/auth";
 import { listConsents } from "@/lib/consents";
 
@@ -110,5 +109,4 @@ const noticeParam = Astro.url.searchParams.get("notice");
     }
   </main>
 
-  <EcosystemFooter leftText="Fosforo · Logueo" rightText="Fase 1 · 2026" />
 </BaseLayout>

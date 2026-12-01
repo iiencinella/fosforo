@@ -288,8 +288,37 @@
 
 .cancionero-lyrics-chord {
   cursor: pointer;
+  pointer-events: auto;
   border-radius: 0.25rem;
   padding: 0.1rem 0.2rem;
+}
+
+.cancionero-chord-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.cancionero-chord-actions button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  justify-content: center;
+}
+
+.cancionero-chord-keyboard__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--spacing-3);
+}
+
+.cancionero-chord-keyboard__fields input {
+  width: 7rem;
+}
+
+.cancionero-chord-keyboard summary,
+.cancionero-chord-keyboard button {
+  min-height: var(--touch-target);
 }
 
 .cancionero-lyrics-chord:hover,
@@ -306,6 +335,10 @@
   padding: 0.75rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
+}
+
+.cancionero-diagram-strip[hidden] {
+  display: none;
 }
 
 .cancionero-diagram-strip figure {
@@ -334,9 +367,12 @@
 .cancionero-chord-dialog {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-bg-elevated);
   color: var(--color-text);
   padding: 1rem;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
 }
 
 .cancionero-chord-editor {

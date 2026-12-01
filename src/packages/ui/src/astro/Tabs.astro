@@ -43,6 +43,7 @@ const activeTab = tabs.find((tab) => tab.active) ?? tabs[0];
             role="tab"
             href={tab.href ?? `#${tab.id}`}
             aria-selected={isActive ? "true" : "false"}
+            aria-controls={isActive ? `${idPrefix}-panel-${tab.id}` : undefined}
             tabindex={isActive ? 0 : -1}
             data-tab={tab.id}
           >
@@ -92,6 +93,12 @@ const activeTab = tabs.find((tab) => tab.active) ?? tabs[0];
         const keyEvent = event;
         const currentIndex = tabs.indexOf(document.activeElement);
         if (currentIndex === -1) return;
+        if (keyEvent.key === " ") {
+          keyEvent.preventDefault();
+          const current = tabs[currentIndex];
+          if (current instanceof HTMLAnchorElement) current.click();
+          return;
+        }
         let nextIndex = currentIndex;
         if (keyEvent.key === "ArrowRight") {
           nextIndex = (currentIndex + 1) % tabs.length;

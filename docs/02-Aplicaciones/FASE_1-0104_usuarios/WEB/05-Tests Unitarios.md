@@ -23,6 +23,7 @@ related:
 
 ## 2. Estrategia
 
+- Pendiente: verificar el fragmento de recuperación, teclado virtual, expiración y tabla administrativa en dispositivos reales.
 - Framework: Vitest
 - Alcance unitario: servicios de autenticación (UserService), validación de formularios, lógica de roles y permisos, reglas de negocio de asignación de roles, auditoría de eventos.
 - Exclusiones justificadas: integración real con Supabase Auth (se mockea el cliente), pruebas end-to-end de flujo completo (post-MVP), pruebas de UI de componentes (alcance de integración).

@@ -133,6 +133,21 @@ const apiLinks = [
           <p class="horarios-subtitle">
             Busqueda por templo o ciudad, filtros por tipo y horario, y estado de actualizacion visible para reducir la incertidumbre.
           </p>
+          <form method="GET" action="/" class="horarios-quick-search" aria-label="Búsqueda rápida de celebraciones">
+            <label class="form-row" for="quick-q">
+              <span>Templo o ciudad</span>
+              <input id="quick-q" name="q" type="search" value={parsed.q ?? ""} placeholder="Ej: Catedral, Paraná, Rosario" />
+            </label>
+            {parsed.city && <input type="hidden" name="city" value={parsed.city} />}
+            {parsed.type && <input type="hidden" name="type" value={parsed.type} />}
+            {parsed.range && <input type="hidden" name="range" value={parsed.range} />}
+            {parsed.date && <input type="hidden" name="date" value={parsed.date} />}
+            {typeof parsed.lat === "number" && <input type="hidden" name="lat" value={String(parsed.lat)} />}
+            {typeof parsed.lng === "number" && <input type="hidden" name="lng" value={String(parsed.lng)} />}
+            <input type="hidden" name="sort" value={parsed.sort ?? "relevance"} />
+            <input type="hidden" name="pageSize" value={String(parsed.pageSize)} />
+            <button type="submit" class="button">Buscar</button>
+          </form>
           <div class="horarios-meta">
             <span class="pill">Sin login</span>
             <span class="pill">Cobertura inicial AR</span>
@@ -228,6 +243,9 @@ const apiLinks = [
 
             <input type="hidden" name="page" value="1" />
             <input type="hidden" name="pageSize" value={String(parsed.pageSize)} />
+            {parsed.date && <input type="hidden" name="date" value={parsed.date} />}
+            {typeof parsed.lat === "number" && <input type="hidden" name="lat" value={String(parsed.lat)} />}
+            {typeof parsed.lng === "number" && <input type="hidden" name="lng" value={String(parsed.lng)} />}
             <div class="form-row horarios-filters__submit">
               <button class="button" type="submit">Aplicar filtros</button>
             </div>

@@ -7,7 +7,7 @@ type: app-readme
 area: aplicaciónes
 status: vigente
 created: 2026-05-26
-updated: 2026-06-19
+updated: 2026-12-01
 related:
   - "[[../00-README|Indice de aplicaciónes]]"
 ---
@@ -22,7 +22,7 @@ related:
 - Owner tecnico: Iván Ezequiel Iencinella
 - QA owner: Iván Ezequiel Iencinella
 - Seguridad owner: Iván Ezequiel Iencinella
-- Fecha ultima actualización: 2026-05-26
+- Fecha ultima actualización: 2026-12-01
 
 ## Descripcion
 
@@ -45,7 +45,7 @@ La experiencia actual en produccion prioriza uso sin autenticacion, consulta vel
 
 ## Estado de implementación
 
-- **Completado:** implementacion funcional completa del MVP:
+- **Base implementada:** capacidades existentes del MVP, sujetas a la migración en curso:
   - Busqueda de celebraciones por texto, ciudad y filtros (tipo, fecha, franja horaria)
   - Orden por cercania geografica con calculo de distancia (haversine)
   - Detalle de templo con direccion, proximas celebraciones y estado de actualizacion
@@ -58,8 +58,9 @@ La experiencia actual en produccion prioriza uso sin autenticacion, consulta vel
   - Integracion con `@repo/ui` (PortalHeader, EcosystemFooter, SectionIntro, ActionLinkList, InfoPanel)
   - Tema claro/oscuro con persistencia en localStorage
   - View transitions via ClientRouter de Astro
-- **En curso:** validacion de cobertura de datos reales, ampliacion de catalogo de templos
-- **Pendiente:** tests unitarios automatizados (matriz definida en 05-Tests Unitarios.md)
+- **En curso:** migración de Horarios, validación de cobertura de datos reales y ampliación del catálogo de templos. La rama `feat/experiencia-movil-inmersiva` incorpora ajustes web móviles todavía pendientes de validación en dispositivos.
+- **Pruebas existentes:** `pnpm --filter horarios test:unit` ejecutó 25 pruebas correctamente el 2026-12-01; esto no acredita funcionamiento con datos reales ni en dispositivos. Ver [05-Tests Unitarios](05-Tests%20Unitarios.md).
+- **Pendiente de la migración:** investigar el HTTP 500 observado en SSR local al procesar un `startTime` nulo y validar la búsqueda y el detalle con datos de migración. No se modificaron los datos ni las reglas de negocio para esta adaptación; ver [09-Especificación Técnica](09-Especificacion%20Tecnica.md).
 
 ## Ubicación del codigo
 
@@ -113,4 +114,4 @@ Notas:
 
 - `07-ERM.md` se conserva como documento obligatorio del ecosistema y complementa el tramo de datos/arquitectura con riesgos, runbooks y continuidad operativa.
 - El prefijo numerico define el orden de lectura, elaboración y mantenimiento de la documentación de la app.
-- La implementacion actual en `src/apps/horarios/` es funcional completa del MVP. Esta documentacion refleja el estado real del codigo a junio 2026.
+- La migración sigue abierta: los ajustes visuales de esta rama y las pruebas unitarias no equivalen a validación funcional completa ni a cierre del MVP.

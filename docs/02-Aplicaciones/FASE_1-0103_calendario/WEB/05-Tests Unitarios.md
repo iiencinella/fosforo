@@ -23,6 +23,7 @@ related:
 
 ## 2. Estrategia
 
+- Validación móvil pendiente: fechas entre meses y años, parámetros `date`, controles táctiles y widget independiente en iOS y Android.
 - Framework: Vitest para validadores, mapeos, utilidades, servicios y endpoints desacoplados; pruebas de componentes aislados si la implementación lo justifica.
 - Alcance unitario: validación de fechas y rango mensual, mapeo de filas SQL a DTOs públicos, composición de links ecosistema, fallback exacto y por `MM-DD`, metadata enriquecida (`rank`, `is_marian`, `is_argentina`, `source_note`), resúmenes mensuales (`metadataSummary`) y manejo de errores esperados.
 - Exclusiones justificadas: integración real con Supabase, navegación end-to-end y rendering full page; esas coberturas corresponden a integración o smoke tests posteriores.

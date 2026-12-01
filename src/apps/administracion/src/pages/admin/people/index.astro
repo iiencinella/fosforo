@@ -63,7 +63,9 @@ const messageByCode: Record<string, string> = {
     <h2 id="people-list-title">Perfiles</h2>
 
     <form method="get" class="actions-row" action="/admin/people">
+      <label for="people-search">Buscar por email</label>
       <input
+        id="people-search"
         type="search"
         name="search"
         placeholder="Buscar por email"
@@ -74,7 +76,7 @@ const messageByCode: Record<string, string> = {
     </form>
 
     {people.users.length > 0 ? (
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Perfiles" tabindex="0">
         <table>
           <thead>
             <tr>

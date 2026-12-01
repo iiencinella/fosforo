@@ -37,6 +37,7 @@ related:
 | TC-0102-BIBLIA-004 | FR-0102-BIBLIA-004, NFR-0102-BIBLIA-005 | Integración   | Parcial |
 | TC-0102-BIBLIA-005 | FR-0102-BIBLIA-005, NFR-0102-BIBLIA-004 | Seguridad/E2E | Parcial |
 | TC-0102-BIBLIA-006 | FR-0102-BIBLIA-006                      | Unitario      | Parcial |
+| TC-0102-BIBLIA-007 | FR-0102-BIBLIA-007                      | DOM           | Parcial: cambio de modo, URL, atrás y fullscreen en `@repo/ui`; falta validación en dispositivos |
 
 ## 4. Cobertura objetivo
 

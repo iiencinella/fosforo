@@ -37,6 +37,8 @@ Definir los requisitos verificables del calendario litúrgico web de Fósforo. E
 
 ## 4. Requisitos funcionales
 
+- FR-0103-CALENDARIO-010: La vista móvil debe permitir navegar por día conservando `date`; la grilla mensual permanece en los breakpoints documentados y el widget sigue siendo independiente.
+
 | ID                     | Requisito                                                                                                                  | Criterio verificable                                                                                                             |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | FR-0103-CALENDARIO-001 | La app debe mostrar la jornada actual con celebración principal, tiempo litúrgico, color y referencias de lecturas.        | La home resuelve la fecha actual y renderiza esos campos desde un contrato de lectura estable.                                   |

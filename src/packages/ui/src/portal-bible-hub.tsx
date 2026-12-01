@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { CardCarousel, CarouselCard } from "./carousel.js";
+import { FullscreenControl } from "./fullscreen-control.js";
 import { useHideHydrationSkeleton } from "./hydration-skeleton.js";
 import { Modal } from "./modal.js";
 import type {
@@ -74,6 +75,16 @@ type LiturgyApiResponse = {
 };
 
 type LiturgySlotKey = "primera" | "salmo" | "segunda" | "evangelio";
+type HubModal = "chapter" | "search" | LiturgySlotKey | null;
+type HubContext = {
+  mode: BibleHubMode;
+  versionCode: string;
+  bookSlug: string;
+  chapter: number;
+  query: string;
+  date: string;
+};
+type HubHistory = { owner: string; modal: HubModal; context: HubContext };
 
 const LITURGY_SLOTS: Array<{ key: LiturgySlotKey; label: string }> = [
   { key: "primera", label: "Primera lectura" },
@@ -139,7 +150,6 @@ export function PortalBibleHub({
   const [verses, setVerses] = useState<ReadApiVerse[]>([]);
   const [chapterLoading, setChapterLoading] = useState(false);
   const [chapterError, setChapterError] = useState("");
-  const [chapterModalOpen, setChapterModalOpen] = useState(false);
 
   const [query, setQuery] = useState(defaultQuery);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -148,8 +158,8 @@ export function PortalBibleHub({
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [normalizedReference, setNormalizedReference] = useState("");
-  const [searchResultsModalOpen, setSearchResultsModalOpen] = useState(
-    defaultQuery.trim().length >= 2,
+  const [modal, setModal] = useState<HubModal>(
+    defaultQuery.trim().length >= 2 ? "search" : null,
   );
 
   const [date, setDate] = useState(defaultDate);
@@ -162,6 +172,64 @@ export function PortalBibleHub({
   const [slotVerses, setSlotVerses] = useState<SearchResult[]>([]);
   const [slotLoading, setSlotLoading] = useState(false);
   const [slotError, setSlotError] = useState("");
+  const historyOwner = useRef(`bible-${Math.random().toString(36).slice(2)}`);
+  const chapterModalOpen = modal === "chapter";
+  const searchResultsModalOpen = modal === "search";
+
+  function currentContext(): HubContext {
+    return { mode, versionCode, bookSlug, chapter, query, date };
+  }
+
+  function openModal(nextModal: Exclude<HubModal, null>, context = currentContext()) {
+    const historyState: HubHistory = { owner: historyOwner.current, modal: nextModal, context };
+    window.history.pushState({ ...window.history.state, bibleHub: historyState }, "", window.location.href);
+    setModal(nextModal);
+  }
+
+  function closeModal() {
+    const state = window.history.state?.bibleHub as HubHistory | undefined;
+    if (state?.owner === historyOwner.current && state.modal) {
+      window.history.back();
+    } else {
+      setModal(null);
+    }
+  }
+
+  function changeMode(nextMode: BibleHubMode) {
+    if (modal) closeModal();
+    setMode(nextMode);
+  }
+
+  useEffect(() => {
+    const owner = historyOwner.current;
+    const context: HubContext = {
+      mode: defaultMode, versionCode: defaultVersionCode, bookSlug: defaultBookSlug,
+      chapter: defaultChapter, query: defaultQuery, date: defaultDate,
+    };
+    const initialModal: HubModal = defaultQuery.trim().length >= 2 ? "search" : null;
+    const base: HubHistory = { owner, modal: null, context };
+    window.history.replaceState({ ...window.history.state, bibleHub: base }, "", window.location.href);
+    if (initialModal) {
+      window.history.pushState({ ...window.history.state, bibleHub: { ...base, modal: initialModal } }, "", window.location.href);
+    }
+
+    function onPopState(event: PopStateEvent) {
+      const state = event.state?.bibleHub as HubHistory | undefined;
+      if (!state || state.owner !== owner) return;
+      setMode(state.context.mode);
+      setVersionCode(state.context.versionCode);
+      setBookSlug(state.context.bookSlug);
+      setChapter(state.context.chapter);
+      setQuery(state.context.query);
+      setDate(state.context.date);
+      if (state.modal && state.modal !== "search" && state.modal !== "chapter") {
+        setActiveSlot(state.modal);
+      }
+      setModal(state.modal);
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [defaultMode, defaultVersionCode, defaultBookSlug, defaultChapter, defaultQuery, defaultDate]);
 
   const selectedBook = useMemo(() => {
     return (
@@ -305,7 +373,7 @@ export function PortalBibleHub({
 
   useEffect(() => {
     const nextUrl = new URL(window.location.href);
-    nextUrl.search = "";
+    for (const key of ["modo", "version", "book", "chapter", "q", "date"]) nextUrl.searchParams.delete(key);
     nextUrl.searchParams.set("modo", mode);
 
     if (mode === "lectura") {
@@ -322,11 +390,11 @@ export function PortalBibleHub({
     }
 
     window.history.replaceState(
-      {},
+      { ...window.history.state, bibleHub: { owner: historyOwner.current, modal, context: { mode, versionCode, bookSlug, chapter, query, date } } satisfies HubHistory },
       "",
       `${nextUrl.pathname}?${nextUrl.searchParams.toString()}${nextUrl.hash}`,
     );
-  }, [mode, versionCode, bookSlug, chapter, query, date]);
+  }, [mode, versionCode, bookSlug, chapter, query, date, modal]);
 
   function handleBookChange(nextBookSlug: string) {
     setBookSlug(nextBookSlug);
@@ -383,7 +451,7 @@ export function PortalBibleHub({
       setSearchError("Ingresa al menos 2 caracteres para buscar.");
       return;
     }
-    setSearchResultsModalOpen(true);
+    openModal("search");
     void runSearch(trimmed);
   }
 
@@ -391,7 +459,7 @@ export function PortalBibleHub({
     setBookSlug(item.bookSlug);
     setChapter(item.chapter);
     setMode("lectura");
-    setChapterModalOpen(true);
+    openModal("chapter", { ...currentContext(), mode: "lectura", bookSlug: item.bookSlug, chapter: item.chapter });
   }
 
   async function openLiturgySlot(slotKey: LiturgySlotKey) {
@@ -400,6 +468,7 @@ export function PortalBibleHub({
     if (!reference) return;
 
     setActiveSlot(slotKey);
+    openModal(slotKey);
     setSlotReference(reference);
     setSlotVerses([]);
     setSlotError("");
@@ -438,8 +507,7 @@ export function PortalBibleHub({
     setBookSlug(first.bookSlug);
     setChapter(first.chapter);
     setMode("lectura");
-    setActiveSlot(null);
-    setChapterModalOpen(true);
+    openModal("chapter", { ...currentContext(), mode: "lectura", bookSlug: first.bookSlug, chapter: first.chapter });
   }
 
   return (
@@ -453,7 +521,7 @@ export function PortalBibleHub({
             title={card.title}
             description={card.description}
             selected={mode === card.mode}
-            onSelect={() => setMode(card.mode)}
+            onSelect={() => changeMode(card.mode)}
           />
         ))}
       </CardCarousel>
@@ -537,7 +605,7 @@ export function PortalBibleHub({
                 className="button"
                 type="button"
                 disabled={chapterLoading}
-                onClick={() => setChapterModalOpen(true)}
+                onClick={() => openModal("chapter")}
               >
                 {chapterLoading
                   ? "Cargando..."
@@ -693,11 +761,24 @@ export function PortalBibleHub({
         <a className="bible-hub-status-link" href="/estado">
           Estado operativo
         </a>
+        <FullscreenControl showEnter={mode === "lectura"} />
       </footer>
+
+      <nav className="ecosystem-bottom-nav ecosystem-bottom-nav--contained bible-hub-bottom-nav" aria-label="Modos de Biblia">
+        {MODE_CARDS.map((card) => (
+          <button key={card.mode} type="button" aria-current={mode === card.mode ? "page" : undefined} onClick={() => changeMode(card.mode)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {card.mode === "lectura" ? <><path d="M12 7v14" /><path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 3 5 5 0 0 1 5-3h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-3a5 5 0 0 0-5 2 5 5 0 0 0-5-2H4a1 1 0 0 1-1-1Z" /></> : card.mode === "busqueda" ? <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></> : <><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>}
+            </svg>
+            <span>{card.title}</span>
+          </button>
+        ))}
+      </nav>
 
       <Modal
         open={chapterModalOpen}
-        onClose={() => setChapterModalOpen(false)}
+        onClose={closeModal}
+        presentation="sheet"
         title={`${selectedBook.name} ${chapter}`}
         description={activeVersionName}
         footer={
@@ -774,7 +855,7 @@ export function PortalBibleHub({
 
       <Modal
         open={searchResultsModalOpen}
-        onClose={() => setSearchResultsModalOpen(false)}
+        onClose={closeModal}
         title={
           isReferenceResult ? normalizedReference : "Resultados de busqueda"
         }
@@ -817,7 +898,6 @@ export function PortalBibleHub({
                 className="button"
                 type="button"
                 onClick={() => {
-                  setSearchResultsModalOpen(false);
                   const first = results[0];
                   if (first) openResultInReader(first);
                 }}
@@ -880,7 +960,6 @@ export function PortalBibleHub({
                       type="button"
                       className="bible-hub-result-verse"
                       onClick={() => {
-                        setSearchResultsModalOpen(false);
                         openResultInReader(item);
                       }}
                     >
@@ -901,8 +980,8 @@ export function PortalBibleHub({
       </Modal>
 
       <Modal
-        open={activeSlot !== null}
-        onClose={() => setActiveSlot(null)}
+        open={modal !== null && modal !== "chapter" && modal !== "search"}
+        onClose={closeModal}
         title={activeSlotLabel}
         description={`${slotReference}${reading ? ` · ${reading.nombre ?? reading.tipo ?? reading.fecha}` : ""}`}
         footer={

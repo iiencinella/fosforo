@@ -43,6 +43,7 @@ related: []
 - [07-SRS-Maestro](00-General/07-SRS-Maestro.md)
 - [08-FRD-Maestro](00-General/08-FRD-Maestro.md)
 - [09-Guia-UI-UX-Base](00-General/09-Guia-UI-UX-Base.md)
+- [Matriz de validación web móvil](plans/2026-12-01-matriz-validacion-movil.md)
 - [10-Matriz-de-Trazabilidad](00-General/10-Matriz-de-Trazabilidad.md)
 - [17-Control-de-Versiones-y-Releases](00-General/17-Control-de-Versiones-y-Releases.md)
 - [18-Guia-Despliegue-Vercel-Monorepo](00-General/18-Guia-Despliegue-Vercel-Monorepo.md)

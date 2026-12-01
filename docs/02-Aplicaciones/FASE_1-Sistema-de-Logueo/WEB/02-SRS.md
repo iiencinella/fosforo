@@ -44,6 +44,8 @@ El alcance técnico del MVP incluye: autenticación con email/password y magic l
 
 ## 4. Requisitos funcionales
 
+- FR-AUTH-009: En móvil, acceso y registro usan cabecera simplificada y formularios accesibles; la cuenta mantiene navegación compartida sin alterar sesiones.
+
 | ID          | Requisito                                                                  | Criterio verificable                                                                                                                                                         |
 | ----------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-AUTH-001 | SSO con Supabase Auth: autenticación con email/password y magic link       | Un usuario puede iniciar sesión con email/password o magic link; al autenticarse recibe un JWT válido para todas las apps del ecosistema sin re-autenticación.               |

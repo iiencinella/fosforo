@@ -214,6 +214,8 @@ interface RumVitalPayload {
 
 ## Consideraciones UI/UX
 
+- El detalle recibe `returnTo` validado como ruta local `/logs`. Los gráficos incluyen alternativa textual y las tablas son regiones desplazables con teclado.
+- La implementación actual restringe el dashboard operativo a `ops`; la diferencia con el alcance documentado para `dev/ops` queda fuera de esta entrega.
 - Navegación principal: Sidebar con secciones Logs, Dashboard (operativo), Dashboard de Producto, Sampling Config (admin).
 - Tema claro/oscuro segun ecosistema.
 - Estados de interfaz: loading (skeleton), empty (mensaje + CTA), error (mensaje + retry), success.

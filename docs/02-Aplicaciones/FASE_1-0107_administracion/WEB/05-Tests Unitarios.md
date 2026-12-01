@@ -40,6 +40,7 @@ related:
 | TC-0107-ADMINISTRACION-006 | FR-0107-ADMINISTRACION-005 - Registro de auditoria en operaciones CRUD                                                                 | Unitario | Implementado |
 | TC-0107-ADMINISTRACION-007 | FR-0107-ADMINISTRACION-006 - Deteccion de iglesia duplicada                                                                            | Unitario | Implementado |
 | TC-0107-ADMINISTRACION-008 | FR-0107-ADMINISTRACION-007 - Busqueda de iglesias por nombre, ciudad o provincia                                                       | Unitario | Implementado |
+| TC-0107-ADMINISTRACION-009 | FR-0107-ADMINISTRACION-008 - Drawer móvil, Escape y foco                                                                               | Manual   | Pendiente en dispositivos |
 
 Implementacion: `src/lib/validators.test.ts` y `src/pages/api/routes.test.ts` (29 tests). Los contratos de validacion operan sobre el esquema consolidado `horarios_temples`/`horarios_celebrations` (ver migracion de consolidacion de templos); el tipo de celebracion queda acotado al catalogo que consume la app publica y la unicidad nombre+ciudad se detecta con pre-chequeo mas indice unico en DB.
 

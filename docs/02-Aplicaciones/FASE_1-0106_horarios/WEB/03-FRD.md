@@ -57,6 +57,7 @@ related:
 
 ## 5. Estados funcionales
 
+- La búsqueda rápida conserva filtros y coordenadas ya recibidas; no solicita permisos de ubicación. El control de geolocalización descrito en la documentación previa no está implementado en la página actual.
 - Estado `loading`: skeletons de buscador, listado y ficha de templo.
 - Estado `empty`: mensaje "No encontramos celebraciones con esos filtros" + accion para limpiar filtros.
 - Estado `error`: alerta recuperable con detalle minimo tecnico y boton de reintento.

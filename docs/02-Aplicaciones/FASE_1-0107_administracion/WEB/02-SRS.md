@@ -45,6 +45,7 @@ Sistema web de administracion central para el ecosistema Fosforo. Provee una int
 | FR-0107-ADMINISTRACION-005 | El sistema debe registrar en un log de auditoria las operaciones de creacion, modificacion y desactivacion de registros                                              | Cada operacion CRUD genera un registro con usuario, accion, recurso y timestamp |
 | FR-0107-ADMINISTRACION-006 | El sistema debe validar que no existan iglesias duplicadas por nombre y ciudad antes de crear una nueva                                                              | Alerta visual si ya existe una iglesia con el mismo nombre en la misma ciudad   |
 | FR-0107-ADMINISTRACION-007 | El sistema debe permitir buscar iglesias por nombre, ciudad o provincia                                                                                              | Resultados de busqueda visibles en menos de 2 segundos                          |
+| FR-0107-ADMINISTRACION-008 | El panel web debe ofrecer navegacion movil accesible sin alterar las rutas ni los permisos existentes                                                                | Menu modal con cierre por Escape, retorno del foco y enlaces existentes          |
 
 ## 5. Requisitos no funcionales
 
@@ -82,3 +83,4 @@ Sistema web de administracion central para el ecosistema Fosforo. Provee una int
 | PRD-0107-ADMINISTRACION-003 | FR-0107-ADMINISTRACION-003 |
 | PRD-0107-ADMINISTRACION-004 | FR-0107-ADMINISTRACION-004 |
 | PRD-0107-ADMINISTRACION-005 | FR-0107-ADMINISTRACION-005 |
+| PRD-0107-ADMINISTRACION-006 | FR-0107-ADMINISTRACION-008 |

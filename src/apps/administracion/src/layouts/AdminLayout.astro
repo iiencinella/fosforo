@@ -26,7 +26,8 @@ const currentPath = Astro.url.pathname;
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070707" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <ClientRouter />
@@ -34,6 +35,7 @@ const currentPath = Astro.url.pathname;
       (() => {
         const theme = localStorage.getItem("fosforo-theme");
         document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f2ebe2" : "#070707";
       })();
     </script>
   </head>

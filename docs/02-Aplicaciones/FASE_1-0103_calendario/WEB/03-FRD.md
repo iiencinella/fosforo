@@ -56,6 +56,7 @@ related:
 
 ## 5. Estados funcionales
 
+- En pantallas menores a 720 px se usan controles de día anterior y siguiente sin navegación inferior; las fechas y recursos relacionados mantienen sus URLs.
 - Estado `loading`: skeleton para hero, grilla mensual y panel de detalle mientras se resuelven servicios.
 - Estado `empty`: mensaje claro cuando una fecha o un mes no tienen datos disponibles dentro del rango cargado.
 - Estado `error`: mensaje recuperable con opción de reintentar o volver al día actual cuando falle la consulta.

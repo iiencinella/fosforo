@@ -8,6 +8,7 @@ export type ModalProps = {
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
+  presentation?: "dialog" | "sheet";
 };
 
 function CloseIcon() {
@@ -32,6 +33,7 @@ export function Modal({
   children,
   footer,
   className,
+  presentation = "dialog",
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
@@ -50,7 +52,7 @@ export function Modal({
   return (
     <dialog
       ref={dialogRef}
-      className={`overlay-modal${className ? ` ${className}` : ""}`}
+      className={`overlay-modal${presentation === "sheet" ? " overlay-modal--sheet" : ""}${className ? ` ${className}` : ""}`}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();

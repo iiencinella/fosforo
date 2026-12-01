@@ -53,6 +53,7 @@ related:
 
 ## 5. Estados funcionales
 
+- En mobile la navegacion de modulos se presenta en un drawer modal; Escape, el fondo o el boton de cierre lo cierran. No cambia la sesion ni los permisos.
 - Estado `loading`: indicador de carga mientras se procesan datos de iglesias, horarios o dashboard (server-rendered, sin skeleton client-side en MVP).
 - Estado `empty`: mensaje amigable "Aun no hay iglesias registradas" con llamado a accion "Crear primera iglesia".
 - Estado `error`: notificacion toast con descripcion del error y opcion de reintentar.

@@ -8,6 +8,7 @@ import { getSessionFromToken } from "@/lib/auth-supabase";
 import type { UserRole } from "@/lib/auth-supabase";
 import { createLogRepository } from "@/lib/log-repository";
 import { formatLogMetadata } from "@/lib/log-data";
+import { getLogsReturnPath } from "@/lib/list-return";
 
 const token = getAccessTokenFromRequest(Astro.request);
 let role: UserRole = null;
@@ -24,9 +25,10 @@ if (token) {
 const canAccess = role === "dev" || role === "ops";
 const repository = createLogRepository();
 const entry = canAccess && Astro.params.id ? await repository.getById(Astro.params.id) : null;
+const returnPath = getLogsReturnPath(Astro.url.searchParams.get("returnTo"));
 
 if (canAccess && !entry) {
-  return Astro.redirect("/logs");
+  return Astro.redirect(returnPath);
 }
 ---
 
@@ -48,7 +50,7 @@ if (canAccess && !entry) {
           <section class="log-detail-grid">
             <article class="surface-card">
               <p class="surface-card__label">Metadata</p>
-              <pre class="json-block">{formatLogMetadata(entry.metadata)}</pre>
+              <pre class="json-block" role="region" tabindex="0" aria-label="Metadata del evento">{formatLogMetadata(entry.metadata)}</pre>
             </article>
 
             <article class="surface-card">
@@ -63,14 +65,14 @@ if (canAccess && !entry) {
               entry.stack_trace ? (
                 <article class="surface-card">
                   <p class="surface-card__label">Stack trace</p>
-                  <pre class="stack-block">{entry.stack_trace}</pre>
+                  <pre class="stack-block" role="region" tabindex="0" aria-label="Stack trace del evento">{entry.stack_trace}</pre>
                 </article>
               ) : null
             }
           </section>
 
           <section class="inline-actions">
-            <a class="button secondary" href="/logs">Volver al listado</a>
+            <a class="button secondary" href={returnPath}>Volver al listado</a>
             <a class="button" href="/dashboard">Ir al dashboard</a>
           </section>
         </>

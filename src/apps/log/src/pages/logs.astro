@@ -231,7 +231,7 @@ function levelClass(level: LogLevel) {
           </section>
 
           <section class="surface-card">
-            <div class="log-table-wrap" data-log-table aria-busy="false">
+            <div class="log-table-wrap" role="region" aria-label="Listado de eventos" tabindex="0" data-log-table aria-busy="false">
               <div class="log-table-skeleton" data-log-skeleton hidden aria-hidden="true">
                 {Array.from({ length: 5 }).map(() => (
                   <div class="skeleton-pulse skeleton-bar" />
@@ -258,7 +258,7 @@ function levelClass(level: LogLevel) {
                         </td>
                         <td class="log-row-message">{item.message}</td>
                         <td>
-                          <a class="button secondary" href={`/logs/${item.id}`}>Ver</a>
+                          <a class="button secondary" href={`/logs/${item.id}?returnTo=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`}>Ver</a>
                         </td>
                       </tr>
                     ))}

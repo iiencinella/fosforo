@@ -78,6 +78,7 @@ related:
 
 ## 5. Estados funcionales
 
+- Los botones de acordes del detalle se activan con teclado o tacto y acompañan la transposición; si falta un diagrama se muestra un mensaje en el diálogo.
 - **Estado `loading`:** Esqueleto de lista de resultados mientras se ejecuta la búsqueda; indicador de carga en panel de moderación al procesar una decisión.
 - **Estado `empty`:** Mensaje "No se encontraron canciones" con sugerencia de ajustar filtros; en contribuciones vacías: "Aún no hay canciones para este tiempo litúrgico. ¡Sé el primero en contribuir!"
 - **Estado `error`:** Notificación de error con mensaje específico y acción de reintento cuando la API de Calendario Litúrgico no responde o hay un error de red.

@@ -38,6 +38,7 @@ related:
 | TC-0101-PORTAL-005 | FR-0101-PORTAL-006                      | Unitario | Pendiente |
 | TC-0101-PORTAL-006 | FR-0101-PORTAL-007, FR-0101-PORTAL-008  | Unitario | Pendiente |
 | TC-0101-PORTAL-007 | FR-0101-PORTAL-009, NFR-0101-PORTAL-004 | Unitario | Pendiente |
+| TC-0101-PORTAL-008 | FR-0101-PORTAL-010                      | DOM      | Parcial: foco y Escape en `@repo/ui`; falta validación en dispositivos |
 
 ## 4. Cobertura objetivo
 

@@ -135,6 +135,8 @@ Notas sobre el endpoint `/api/cancionero/search`:
 
 ## Consideraciónes UI/UX
 
+- En consumo, `@repo/ui/astro/BottomNav.astro` muestra Inicio, Buscar, Liturgia y Contribuir solo cuando el rol SSR permite el acceso; auth y moderación no muestran barra inferior.
+- El editor de contribuciones ofrece selección de línea y posición para operar acordes por teclado, además de la interacción sobre la letra.
 - **Navegación principal:** Header con logo, campo de búsqueda global, selector de tiempo litúrgico y acceso a "Contribuir". Footer con links a otras apps del ecosistema. El `PortalHeader` consume `@repo/ui` y soporta estado autenticado (`user`, `onLogout`) y desautenticado (`loginHref`, `registerHref`); Cancionero lo configura con `loginHref="/auth/login"`, `registerHref="/auth/register"` y `onLogout={ endpoint: "/api/cancionero/auth/logout", redirectTo: "/" }`.
 - **Estados de interfaz:** Loading (skeleton de cards), Empty (mensaje + CTA a contribuir), Error (notificación + reintento), Success (confirmación visual).
 - **Accesibilidad base:** Navegación por teclado en buscador y selectores; roles ARIA en panel de moderación; contraste suficiente en letras con acordes.

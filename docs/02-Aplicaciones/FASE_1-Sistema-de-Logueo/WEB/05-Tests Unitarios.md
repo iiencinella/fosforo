@@ -27,6 +27,7 @@ related:
 
 ## 2. Estrategia
 
+- Pendiente: verificar formularios, consentimiento RUM y sesión con teclado virtual, zoom y dispositivos reales.
 - **Framework:** Vitest + React Testing Library para componentes; Vitest para lógica de `@repo/auth` y utilidades.
 - **Alcance unitario:** Lógica de autenticación (`@repo/auth`), validación de roles, gestión de consentimientos, serialización de perfiles, endpoints de API (`/api/auth/*`), y reglas RLS de PostgreSQL.
 - **Exclusiones justificadas:** Supabase Auth como servicio externo se mockea en tests unitarios; se cubre con tests de integración en entorno de staging. La app Log (RUM) se prueba en su propio conjunto de tests.

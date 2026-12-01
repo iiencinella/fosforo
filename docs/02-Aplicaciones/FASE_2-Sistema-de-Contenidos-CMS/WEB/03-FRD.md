@@ -69,6 +69,7 @@ related:
 
 ## 5. Estados funcionales
 
+- El guardado del editor informa conflictos y errores sin reemplazar el contenido escrito; la preview se solicita de forma explícita y se muestra inline.
 - Estado `draft` (borrador): entrada creada, editable por editor, no visible via API.
 - Estado `review` (revisión): entrada enviada a revisión, no editable por editor, visible para revisores.
 - Estado `published` (publicado): entrada visible via API y en apps consumidoras.

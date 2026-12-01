@@ -382,6 +382,27 @@ Base **4px**, escala: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96.
 - **Bottom nav** (mobile): maximo 5 items con icono + label.
 - El usuario debe reconocer que esta dentro del mismo ecosistema al cambiar de aplicación.
 
+#### Web móvil inmersiva
+
+La experiencia móvil es una web responsive, no una aplicación nativa ni una PWA. Usa
+viewport dinámico con fallback y respeta las áreas seguras del dispositivo sin impedir
+el zoom, la selección de texto o el scroll natural. Las barras y overlays no deben
+ocultar contenido, foco ni feedback.
+
+- Lectura y consumo: app bar y menú; navegación inferior contextual solo con destinos
+  existentes, hasta cinco, con icono, etiqueta y estado accesible.
+- Backoffice: app bar y drawer accesible; tablas, filtros y formularios adaptables,
+  sin exigir navegación inferior.
+- Acceso y recuperación: shell simplificada sin navegación inferior. Los widgets
+  mantienen sus documentos independientes.
+- El menú móvil debe permitir cierre con Escape, restaurar el foco y dejar accesibles
+  sus acciones incluso en pantallas bajas. El punto inicial de navegación es 900 px,
+  sujeto a validación en el piloto.
+- La pantalla completa del navegador es opcional, solo por acción explícita y donde
+  exista soporte. El modo CSS sigue funcionando si falla o no está disponible.
+- La ejecución y evidencia por app, navegador y dispositivo se registran en la
+  [matriz de validación móvil](../plans/2026-12-01-matriz-validacion-movil.md).
+
 ### 6.6 Estados de interfaz
 
 | Estado       | Patron                         | Elementos                                          |
