@@ -1,5 +1,16 @@
 # biblia
 
+## 0.2.0
+
+### Minor Changes
+
+- 864d96e: Agrega navegación contextual y pantalla completa opcional a la lectura móvil.
+
+### Patch Changes
+
+- Updated dependencies [864d96e]
+  - @repo/ui@0.3.0
+
 ## 0.1.1
 
 ### Patch Changes

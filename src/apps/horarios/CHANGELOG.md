@@ -1,5 +1,16 @@
 # horarios
 
+## 0.1.0
+
+### Minor Changes
+
+- 864d96e: Inicia la adaptación de las aplicaciones a áreas seguras y navegación web móvil coherente.
+
+### Patch Changes
+
+- Updated dependencies [864d96e]
+  - @repo/ui@0.3.0
+
 ## 0.0.3
 
 ### Patch Changes

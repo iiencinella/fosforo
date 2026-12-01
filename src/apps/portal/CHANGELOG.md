@@ -1,5 +1,16 @@
 # portal
 
+## 1.1.0
+
+### Minor Changes
+
+- 864d96e: Adapta la cabecera y el hero del portal a la experiencia web móvil.
+
+### Patch Changes
+
+- Updated dependencies [864d96e]
+  - @repo/ui@0.3.0
+
 ## 1.0.3
 
 ### Patch Changes

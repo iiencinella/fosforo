@@ -1,5 +1,11 @@
 # @repo/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 864d96e: Mejora el menú móvil compartido y agrega presentación de sheet y control voluntario de pantalla completa.
+
 ## 0.2.0
 
 ### Minor Changes

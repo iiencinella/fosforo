@@ -1,5 +1,16 @@
 # administracion
 
+## 0.1.0
+
+### Minor Changes
+
+- 864d96e: Adapta la navegación del panel web de administración a dispositivos móviles.
+
+### Patch Changes
+
+- Updated dependencies [864d96e]
+  - @repo/ui@0.3.0
+
 ## 0.0.3
 
 ### Patch Changes
