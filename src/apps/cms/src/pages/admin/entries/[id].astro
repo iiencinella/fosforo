@@ -106,7 +106,7 @@ const dataJson = entry ? JSON.stringify(entry.data, null, 2) : "{}";
             <>
               <section class="surface-card">
                 <p class="surface-card__label">Contenido (JSON de campos)</p>
-                <form class="cms-form" method="post" action={`/api/admin/entries/${entry.id}`}>
+                <form class="cms-form" method="post" action={`/api/admin/entries/${entry.id}`} data-entry-editor>
                   <FormField
                     label="Data"
                     name="data"
@@ -117,6 +117,7 @@ const dataJson = entry ? JSON.stringify(entry.data, null, 2) : "{}";
                   />
                   <input type="hidden" name="expected_updated_at" value={entry.updatedAt} />
                   <button class="button" type="submit">Guardar (crea revision)</button>
+                  <p class="form-status" role="status" aria-live="polite" data-entry-status hidden></p>
                 </form>
                 <p class="cms-hero__subtitle">
                   Si otra persona edito despues de que cargaste la pagina, el guardado se
@@ -269,6 +270,34 @@ const dataJson = entry ? JSON.stringify(entry.data, null, 2) : "{}";
             const textarea = document.querySelector<HTMLTextAreaElement>(
               'textarea[name="data"]',
             );
+            const form = document.querySelector<HTMLFormElement>("[data-entry-editor]");
+            const saveStatus = document.querySelector<HTMLElement>("[data-entry-status]");
+
+            form?.addEventListener("submit", async (event) => {
+              event.preventDefault();
+              if (!saveStatus) return;
+              saveStatus.hidden = false;
+              saveStatus.className = "form-status pending";
+              saveStatus.textContent = "Guardando revisión...";
+              const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+              if (submit) submit.disabled = true;
+              try {
+                const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+                if (response.ok && response.redirected) {
+                  window.location.assign(response.url);
+                  return;
+                }
+                saveStatus.className = "form-status error";
+                saveStatus.textContent = response.status === 409
+                  ? "La entrada cambió en otra sesión. Copiá tu contenido antes de recargar y revisar la versión actual."
+                  : "No se pudo guardar. Revisá los datos e intentá nuevamente; tu contenido sigue aquí.";
+              } catch {
+                saveStatus.className = "form-status error";
+                saveStatus.textContent = "No se pudo conectar. Tu contenido sigue aquí; intentá nuevamente.";
+              } finally {
+                if (submit) submit.disabled = false;
+              }
+            });
 
             button?.addEventListener("click", async () => {
               if (!textarea || !target) return;

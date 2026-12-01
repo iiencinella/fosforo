@@ -60,6 +60,7 @@ related:
 
 ## 5. Estados funcionales
 
+- La recuperación mantiene el fragmento temporal hasta completar correctamente la actualización; la tabla de administración permite desplazamiento por teclado.
 - Estado `loading`: skeleton para formularios de login/registro, perfil y listados de administración mientras se procesa la solicitud.
 - Estado `empty`: mensaje claro cuando no hay usuarios registrados (panel admin), o cuando el listado de aplicaciones asignadas está vacío.
 - Estado `error`: mensaje de fallo con opción de reintentar o canal alternativo cuando la autenticación o persistencia no responde.

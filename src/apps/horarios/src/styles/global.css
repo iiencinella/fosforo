@@ -72,6 +72,20 @@
   line-height: 1.65;
 }
 
+.horarios-quick-search {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.horarios-quick-search input {
+  width: 100%;
+}
+
+.horarios-quick-search button {
+  min-height: var(--touch-target);
+  justify-content: center;
+}
+
 .horarios-meta {
   display: flex;
   flex-wrap: wrap;

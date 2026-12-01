@@ -48,6 +48,7 @@ Definir los requisitos verificables del portal web que actúa como punto de entr
 | FR-0101-PORTAL-007 | El portal debe resolver catálogo y envíos desde una fuente auditable, y las novedades desde archivos versionados del repositorio.                       | El catálogo/envíos se obtienen de contratos definidos y las novedades se renderizan desde archivos manuales del portal.     |
 | FR-0101-PORTAL-008 | El portal debe registrar eventos operativos básicos de navegación crítica y creación de envíos.                                                         | La telemetría captura al menos evento de visualización del catálogo y resultado de cada submit.                             |
 | FR-0101-PORTAL-009 | El portal debe contemplar estados `loading`, `empty`, `error` y `success` en vistas y formularios.                                                      | Cada pantalla y formulario maneja esos estados con patrón visual consistente y accesible.                                   |
+| FR-0101-PORTAL-010 | La navegación móvil debe conservar los destinos existentes y ofrecer un menú accesible. | El menú identifica la página actual, limita el foco y admite cierre por Escape y por su control de cierre. |
 
 ## 5. Requisitos no funcionales
 

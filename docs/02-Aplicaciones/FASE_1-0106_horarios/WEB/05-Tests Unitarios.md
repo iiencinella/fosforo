@@ -8,7 +8,7 @@ type: app-tests
 area: aplicaciónes
 status: vigente
 created: 2026-05-26
-updated: 2026-06-19
+updated: 2026-12-01
 related:
   - "[[00-README|0106 Horarios]]"
   - "[[04-Flujos y Secuencias|Flujos Horarios]]"
@@ -24,6 +24,8 @@ related:
 
 ## 2. Estrategia
 
+- Ejecutar `pnpm --filter horarios test:unit`; quedan pendientes las pruebas de búsqueda móvil, retorno con filtros y validación en dispositivos.
+- Resultado del 2026-12-01: 25 pruebas aprobadas en dos archivos con Node 26; no se ejecutaron pruebas con datos reales ni de navegador. La ejecución advierte que Node 26 no coincide con los engines declarados.
 - Framework: Vitest (unidad) + pruebas de integracion de API con entorno controlado.
 - Alcance unitario: validacion de query params, logica de filtros, orden por cercania, mapeo de DTOs y componentes puros.
 - Alcance de integracion: endpoints de busqueda y detalle contra repositorio de datos (mock o Supabase local).

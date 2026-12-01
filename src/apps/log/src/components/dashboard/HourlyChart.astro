@@ -19,7 +19,7 @@ const bars = series.map((point) => ({
 
 <section class="surface-card" aria-label="Grafico de evolucion por hora">
   <p class="surface-card__label">Evolucion 12h</p>
-  <div class="hourly-chart" role="img" aria-label="Cantidad de eventos por hora">
+  <div class="hourly-chart" role="img" aria-label="Cantidad de eventos por hora" tabindex="0">
     {
       bars.map((item) => (
         <div class="hourly-chart__item">
@@ -35,5 +35,8 @@ const bars = series.map((point) => ({
       ))
     }
   </div>
+  <ul class="sr-only" aria-label="Valores de evolución">
+    {series.map((item) => <li>{item.label}: {item.count} eventos</li>)}
+  </ul>
   <p class="surface-card__meta">Maximo de referencia: {maxCount} eventos/hora</p>
 </section>

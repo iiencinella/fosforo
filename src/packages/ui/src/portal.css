@@ -7,6 +7,7 @@
   backdrop-filter: blur(14px);
   background: color-mix(in srgb, var(--color-bg) 82%, transparent);
   border-bottom: 1px solid var(--color-line);
+  padding-top: var(--safe-area-top, 0px);
 }
 
 .nav {
@@ -466,7 +467,7 @@ html[data-theme="light"] .site-header .nav-cta {
   box-shadow: 0 10px 24px color-mix(in srgb, var(--color-bg) 12%, transparent);
 }
 
-.nav-toggle {
+.site-header .nav-toggle {
   display: none;
   align-items: center;
   justify-content: center;
@@ -482,6 +483,21 @@ html[data-theme="light"] .site-header .nav-cta {
 
 .mobile-panel {
   display: none;
+}
+
+.mobile-panel[hidden] {
+  display: none;
+}
+
+.mobile-panel-close {
+  min-height: var(--touch-target, 44px);
+  margin: 0 14px 10px;
+}
+
+.mobile-nav a[aria-current="page"],
+.nav-links a[aria-current="page"] {
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
 .mobile-overlay {
@@ -763,6 +779,11 @@ html[data-theme="light"] .site-header .nav-cta {
 }
 
 @media (max-width: 900px) {
+  /* Un filtro en el header convertiría el backdrop fijo en relativo al header. */
+  .site-header {
+    backdrop-filter: none;
+  }
+
   .hero {
     grid-template-columns: 1fr;
   }
@@ -771,7 +792,7 @@ html[data-theme="light"] .site-header .nav-cta {
     display: none;
   }
 
-  .nav-toggle {
+  .site-header .nav-toggle {
     display: inline-flex;
   }
 
@@ -821,17 +842,23 @@ html[data-theme="light"] .site-header .nav-cta {
   }
 
   .mobile-panel.is-open {
-    max-height: 28rem;
+    max-height: calc(100vh - 7rem - var(--safe-area-top, 0px));
+    max-height: calc(100dvh - 7rem - var(--safe-area-top, 0px));
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
-    padding: 12px 0 14px;
+    padding: 12px var(--safe-area-right, 0px) max(14px, var(--safe-area-bottom, 0px)) var(--safe-area-left, 0px);
+    overflow-y: auto;
     border-color: var(--color-line);
     width: min(
       var(--container-max-width),
       calc(100% - var(--container-padding-inline))
     );
     margin-inline: auto;
+  }
+
+  .mobile-panel[hidden] {
+    display: none;
   }
 
   .mobile-panel.is-open .mobile-nav,
@@ -949,4 +976,13 @@ html[data-theme="light"] .site-header .nav-cta {
 
 .markdown-content strong {
   font-weight: 600;
+}
+
+/* Acceso y recuperación: identidad y tema sin navegación de aplicación. */
+.site-header--compact .nav-links,
+.site-header--compact .nav-cta,
+.site-header--compact .nav-auth,
+.site-header--compact .nav-user,
+.site-header--compact .nav-toggle {
+  display: none;
 }

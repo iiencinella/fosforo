@@ -68,6 +68,7 @@ related:
 
 ## Consideraciónes UI/UX
 
+- La navegación implementada usa cabecera compartida, no el sidebar descrito más abajo. No se agrega `ClientRouter`; la preview actual es inline y bajo demanda.
 - Navegación principal: Sidebar con secciones Content Types, Entries, Taxonomies, Media, Settings.
 - Estados de interfaz: loading (skeleton), empty (ilustración + CTA), error (mensaje + retry), success (toast).
 - Accesibilidad base: navegación por teclado, ARIA labels, contraste AA, focus visible.

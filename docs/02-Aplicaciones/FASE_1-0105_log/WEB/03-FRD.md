@@ -108,6 +108,7 @@ related:
 
 ## 5. Estados funcionales
 
+- El retorno del detalle conserva la consulta del listado y se valida como ruta local `/logs`; las tablas ofrecen scroll horizontal accesible.
 ### Logs operativos
 
 - Estado `loading`: Skeleton de tabla mientras se cargan los logs. Skeleton de cards en dashboard.

@@ -68,6 +68,8 @@ related:
 
 ## Consideraciónes UI/UX
 
+- La shell simplificada aplica solo a `/login` y `/register`; no se agrega `ClientRouter`. El banner RUM usa estilos compartidos con CMS y respeta áreas seguras.
+- El código actual no expone en esta app todos los flujos de magic link, recuperación o retorno a origen descritos arriba; no se amplían en esta entrega.
 - **Navegación principal:** Páginas de auth (`/auth/login`, `/auth/register`, `/auth/reset`, `/auth/profile`, `/auth/consents`, `/auth/sessions`) accesibles desde cualquier app via redirect. Navegación con Astro View Transitions (ClientRouter) para transiciones fluidas.
 - **Estados de interfaz:**
   - `loading`: Skeletons de `@repo/ui` durante verificación de sesión, carga de perfil o envío de formularios.

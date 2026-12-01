@@ -38,6 +38,8 @@ Definir los requisitos verificables del sistema de gestión de usuarios del ecos
 
 ## 4. Requisitos funcionales
 
+- FR-0104-USUARIOS-012: Acceso y recuperación usan shell móvil simplificada; perfil y administración conservan navegación y controles accesibles.
+
 | ID                   | Requisito                                                                                                 | Criterio verificable                                                                                                                      |
 | -------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-0104-USUARIOS-001 | El sistema debe permitir el registro de un nuevo usuario con email y contraseña.                          | Un visitante completa el formulario de registro, el sistema crea la cuenta en Supabase Auth y la tabla profiles, y retorna sesión activa. |

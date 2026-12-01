@@ -3,6 +3,7 @@ export { Card } from "./card.js";
 export { CardCarousel, CarouselCard } from "./carousel.js";
 export type { CardCarouselProps, CarouselCardProps } from "./carousel.js";
 export { Gradient } from "./gradient.js";
+export { FullscreenControl } from "./fullscreen-control.js";
 export { Modal } from "./modal.js";
 export type { ModalProps } from "./modal.js";
 export { PortalAppCard } from "./portal-app-card.js";

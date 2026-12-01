@@ -50,7 +50,7 @@ const canEdit = auth.session?.role === "admin" || auth.session?.role === "editor
 
   <section class="admin-section">
     <h2>Datos generales</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Datos de la iglesia" tabindex="0">
       <table>
         <tbody>
           <tr><th>Ciudad</th><td>{church.city}</td></tr>
@@ -78,7 +78,7 @@ const canEdit = auth.session?.role === "admin" || auth.session?.role === "editor
   <section class="admin-section">
     <h2>Horarios</h2>
     {schedules.length > 0 ? (
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Horarios de la iglesia" tabindex="0">
         <table>
           <thead>
             <tr>

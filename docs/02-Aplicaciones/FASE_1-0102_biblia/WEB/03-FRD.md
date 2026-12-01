@@ -54,6 +54,8 @@ related:
 
 ## 5. Estados funcionales
 
+- En mobile, Lectura, Búsqueda y Liturgia se seleccionan desde la barra inferior de la vista. La pantalla completa se ofrece en Lectura, requiere una acción del usuario y no sustituye la navegación web; si ya está activa, la salida sigue disponible al cambiar de modo.
+- Atrás cierra el modal superior y restaura el contexto anterior sin cambiar las rutas canónicas; una búsqueda abierta desde un enlace conserva su URL compartible.
 - Estado `loading`: skeleton de capítulos, resultados de búsqueda y panel de lecturas del día.
 - Estado `empty`: mensaje claro cuando no hay resultados de búsqueda o lecturas para la fecha.
 - Estado `error`: error recuperable con opción de reintentar o cambiar referencia/fecha.

@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check-types": "astro check",
+    "test:unit": "vitest run",
     "astro": "astro"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

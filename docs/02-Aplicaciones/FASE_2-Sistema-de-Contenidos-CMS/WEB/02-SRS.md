@@ -39,6 +39,8 @@ El CMS es un servicio web que gestiona contenido estructurado del ecosistema Fó
 
 ## 4. Requisitos funcionales
 
+- FR-CMS-012: La edición móvil debe mantener accesibles tablas y formularios y conservar el texto editado ante un conflicto de versión.
+
 | ID         | Requisito                                                                                                                         | Criterio verificable                                                                                                                      |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-CMS-001 | El sistema debe permitir definir tipos de contenido con campos personalizados (texto, número, fecha, markdown, referencia, media) | Un administrador puede crear un content type "oración" con campos título, cuerpo, autor, liturgia_ref                                     |

@@ -44,6 +44,7 @@ Definir los requisitos verificables de la app web Biblia para un MVP interno pri
 | FR-0102-BIBLIA-004 | El sistema debe mantener catálogo de versiones en Supabase con estado de habilitación.                               | La API lista versiones con bandera `is_enabled`; en MVP sólo una aparece habilitada para consulta.                   |
 | FR-0102-BIBLIA-005 | El sistema debe ejecutar ingestión y actualización de contenido bíblico y litúrgico sólo para uso interno.           | Los endpoints/superficies públicas de contenido permanecen restringidos a entorno interno mientras no haya licencia. |
 | FR-0102-BIBLIA-006 | El sistema debe exponer estados de interfaz `loading`, `empty`, `error` y `success` en lectura, búsqueda y liturgia. | Cada vista maneja estados sin bloqueo del usuario y con mensajes claros de recuperación.                             |
+| FR-0102-BIBLIA-007 | La vista móvil debe permitir cambiar entre los modos existentes y ofrecer pantalla completa únicamente donde esté soportada y por acción voluntaria. | Los modos conservan sus parámetros de URL y la app sigue funcionando si fullscreen no está disponible o se rechaza. |
 
 ## 5. Requisitos no funcionales
 

@@ -105,6 +105,15 @@
   --container-max-width: 1120px;
   --container-padding-inline: 4vw;
 
+  /* Superficies móviles: valores reutilizables con fallback para navegadores antiguos. */
+  --touch-target: 44px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --z-navigation: 20;
+  --z-overlay: 30;
+
   /* Alias de compatibilidad para apps existentes */
   --bg-dark: var(--color-bg);
   --bg-dark-2: var(--color-bg-elevated);

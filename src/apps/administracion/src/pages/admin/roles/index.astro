@@ -73,7 +73,7 @@ const messageByCode: Record<string, string> = {
   <section class="admin-section" aria-labelledby="roles-list-title">
     <h2 id="roles-list-title">Catálogo</h2>
     {roles.length > 0 ? (
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Catálogo de roles" tabindex="0">
         <table>
           <thead>
             <tr>

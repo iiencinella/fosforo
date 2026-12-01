@@ -12,6 +12,7 @@ const links = [
 ];
 
 const currentPath = Astro.url.pathname;
+const compact = currentPath.startsWith("/auth/");
 ---
 
 <PortalHeader
@@ -21,5 +22,6 @@ const currentPath = Astro.url.pathname;
   logoAlt="Logo de Usuarios Fósforo"
   links={links}
   currentPath={currentPath}
+  compact={compact}
   client:load
 />

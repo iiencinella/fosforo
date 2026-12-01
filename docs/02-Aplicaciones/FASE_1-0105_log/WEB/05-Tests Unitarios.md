@@ -27,6 +27,7 @@ related:
 
 ## 2. Estrategia
 
+- `src/lib/list-return.test.ts` cubre retornos locales y rechazo de destinos externos. Pendiente: probar tablas, filtros y gráficos con roles reales en dispositivos.
 - **Framework:** Vitest (configuracion del monorepo)
 - **Alcance unitario:** Validacion de payloads, logica de filtros, formateo de datos, transformacion de queries, componentes React puros (sin integracion), SDK RUM (anonimización, sampling, captura de vitals, sendBeacon mock)
 - **Alcance de integracion:** API endpoints de ingesta y consulta (con Supabase local), SDK RUM con DOM mock

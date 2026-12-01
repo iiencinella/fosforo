@@ -30,6 +30,7 @@ related:
 
 ## 2. Estrategia
 
+- `src/lib/mobile-navigation.test.ts` cubre destinos por rol y sección activa; quedan pendientes pruebas de teclado del editor de acordes y dispositivos reales.
 - **Framework:** Vitest
 - **Alcance unitario:** Servicios de búsqueda (libre, por tiempo+momento), lógica de validación de contribuciones, reglas de negocio de moderación y parseo de letras con acordes.
 - **Exclusiones justificadas:** Pruebas de integración con API de Calendario Litúrgico (se cubren en tests de integración post-MVP); componentes UI visuales (se cubren con tests de componentes post-MVP).

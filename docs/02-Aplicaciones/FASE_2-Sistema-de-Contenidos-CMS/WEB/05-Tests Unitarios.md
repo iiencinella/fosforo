@@ -25,6 +25,7 @@ related:
 
 ## 2. Estrategia
 
+- Pendiente: validar en navegador móvil la conservación del JSON ante conflicto 409, preview, medios y roles editoriales.
 - Framework: Vitest + React Testing Library para componentes; Supabase local para tests de integración.
 - Alcance unitario: validación de content types, transiciones de estado, serialización de API, cache, permisos RLS.
 - Exclusiones justificadas: tests E2E de navegador (post-MVP); tests de carga de API (post-MVP).

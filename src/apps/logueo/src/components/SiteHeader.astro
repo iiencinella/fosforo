@@ -8,6 +8,7 @@ const links = [
 ];
 
 const currentPath = Astro.url.pathname;
+const compact = currentPath === "/login" || currentPath === "/register";
 ---
 
 <PortalHeader
@@ -17,5 +18,6 @@ const currentPath = Astro.url.pathname;
   ctaHref="/"
   ctaLabel="Mi cuenta"
   logoAlt="Logo de Fosforo Logueo"
+  compact={compact}
   client:load
 />

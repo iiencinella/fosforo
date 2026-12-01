@@ -36,6 +36,8 @@ Definir requisitos verificables para la app web de consulta de celebraciones lit
 
 ## 4. Requisitos funcionales
 
+- FR-0106-HORARIOS-010: La búsqueda móvil debe mantener accesibles la consulta rápida, filtros y detalle conservando los parámetros existentes.
+
 | ID                   | Requisito                                                                                                                | Criterio verificable                                                                                              |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | FR-0106-HORARIOS-001 | La app debe permitir buscar celebraciones por nombre de templo y ciudad.                                                 | El usuario ingresa texto y obtiene lista de resultados relevantes con paginacion o carga incremental.             |

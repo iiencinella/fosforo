@@ -69,8 +69,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--touch-target, 44px);
+  height: var(--touch-target, 44px);
   padding: 0;
   border-radius: var(--radius-sm);
 }
@@ -235,7 +235,22 @@
 
 @media (max-width: 640px) {
   .overlay-modal {
-    padding: var(--spacing-2);
+    padding: max(var(--spacing-2), var(--safe-area-top, 0px))
+      max(var(--spacing-2), var(--safe-area-right, 0px))
+      max(var(--spacing-2), var(--safe-area-bottom, 0px))
+      max(var(--spacing-2), var(--safe-area-left, 0px));
+  }
+
+  .overlay-modal--sheet {
+    align-items: end;
+    padding-bottom: 0;
+  }
+
+  .overlay-modal--sheet .overlay-modal-surface {
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: var(--safe-area-bottom, 0px);
   }
 
   .overlay-modal-surface {
@@ -251,6 +266,9 @@
 
   .overlay-modal-footer {
     padding-inline: var(--spacing-4);
+    max-height: 40vh;
+    max-height: 40dvh;
+    overflow-y: auto;
   }
 
   .card-carousel-track {

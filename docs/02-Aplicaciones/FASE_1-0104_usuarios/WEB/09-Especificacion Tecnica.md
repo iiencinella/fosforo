@@ -75,6 +75,7 @@ El flujo de recovery recibe el `access_token` temporal en el fragmento de la URL
 
 ## Consideraciónes UI/UX
 
+- Las rutas `/auth/*` usan cabecera compacta; perfil y administración mantienen la cabecera existente. El foco de recuperación se dirige al campo de nueva contraseña.
 - Navegación principal: formularios de registro/login como páginas independientes; perfil como sección dentro de cada app; panel admin como ruta protegida `/admin/usuarios`.
 - Estados de interfaz (loading/empty/error/success): skeleton loading en formularios y listados; mensajes vacíos con CTA cuando no hay datos; errores con mensaje claro y opción de reintento; confirmaciones con feedback visual inmediato.
 - Accesibilidad base: WCAG 2.1 AA en formularios (labels asociados, errores descriptivos, foco manejado), contraste suficiente, navegación por teclado, roles ARIA en componentes críticos.

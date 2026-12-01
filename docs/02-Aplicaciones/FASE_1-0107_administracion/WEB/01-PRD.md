@@ -48,6 +48,7 @@ Construir el panel de administracion central del ecosistema Fosforo que permita 
 | PRD-0107-ADMINISTRACION-003 | Dashboard general con metricas: total de iglesias activas, horarios registrados, actividad reciente, distribucion geografica basica              | Should    | Proporciona visibilidad del estado del ecosistema sin ser bloqueante para las operaciones CRUD |
 | PRD-0107-ADMINISTRACION-004 | Autenticacion y control de acceso basado en roles (admin, editor, viewer)                                                                        | Must      | El panel maneja datos sensibles del ecosistema; solo personal autorizado debe acceder          |
 | PRD-0107-ADMINISTRACION-005 | Registro de auditoria basico (quien creo/modifico cada registro y cuando)                                                                        | Should    | Trazabilidad minima necesaria para operaciones administrativas                                 |
+| PRD-0107-ADMINISTRACION-006 | Panel web responsive utilizable desde dispositivos moviles, con navegacion y controles accesibles                                                | Must      | Permite consultar y gestionar los datos existentes sin requerir una aplicacion nativa           |
 
 ## 6. No alcance MVP
 
@@ -55,7 +56,7 @@ Construir el panel de administracion central del ecosistema Fosforo que permita 
 - Gestion de contenido liturgico (calendario, lecturas, celebraciones)
 - Automatizacion de notificaciones basadas en cambios de datos
 - Reportes avanzados, exportacion a PDF/Excel o graficos complejos
-- Panel de administracion mobile
+- Aplicacion nativa de administracion para mobile
 - Integracion con sistemas externos de gestion parroquial
 
 ## 7. KPI y criterios de exito

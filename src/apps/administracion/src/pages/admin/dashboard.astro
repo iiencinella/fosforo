@@ -37,7 +37,7 @@ const metrics = await getDashboardMetrics();
     {metrics.recentActivity.length === 0 ? (
       <p class="app-desc">Sin actividad registrada todavía.</p>
     ) : (
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Actividad del panel" tabindex="0">
         <table>
           <thead>
             <tr>

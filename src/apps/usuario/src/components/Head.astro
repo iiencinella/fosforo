@@ -20,9 +20,9 @@ const {
 <head>
   <ClientRouter />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#070707" />
   <link rel="icon" href={logoDark.src} />
   <link rel="canonical" href={canonicalUrl} />
   <title>{title}</title>
@@ -38,6 +38,7 @@ const {
       function applyTheme(theme, persist = false) {
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f2ebe2" : "#070707");
 
         if (persist) {
           try {

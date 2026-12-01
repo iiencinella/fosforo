@@ -74,7 +74,7 @@ const groupedApps = CATEGORY_ORDER.map((category) => ({
         </div>
 
         <div class="catalog-filter-bar" data-catalog-filters>
-          <a class="catalog-filter-chip is-active" href="/apps#catalog-top" data-filter="all">
+          <a class="catalog-filter-chip is-active" href="/apps#catalog-top" data-filter="all" aria-current="true">
             Ver todo
           </a>
           {
@@ -136,7 +136,7 @@ const groupedApps = CATEGORY_ORDER.map((category) => ({
       const selector = filter === "all" ? "#catalog-top" : `#group-${filter}`;
       const target = document.querySelector<HTMLElement>(selector);
 
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     };
 
     const updateUrl = (filter: string) => {
@@ -150,7 +150,7 @@ const groupedApps = CATEGORY_ORDER.map((category) => ({
         url.hash = `group-${filter}`;
       }
 
-      history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
     };
 
     const getFilterFromLocation = () => {
@@ -172,6 +172,8 @@ const groupedApps = CATEGORY_ORDER.map((category) => ({
     const setActiveFilter = (filter: string) => {
       chips.forEach((chip) => {
         chip.classList.toggle("is-active", chip.dataset.filter === filter);
+        if (chip.dataset.filter === filter) chip.setAttribute("aria-current", "true");
+        else chip.removeAttribute("aria-current");
       });
 
       groups.forEach((group) => {
