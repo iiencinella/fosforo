@@ -43,12 +43,13 @@ related:
 | TC-0101-PORTAL-010 | UC-0101-PORTAL-001                                          | Unitario            | `whatsapp.test.ts`                                                 | Aprobado: codificación única y normalización del número                                                                     |
 | TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                                         | Unitario            | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`       | Aprobado: fallos de auditoría/email no revierten el envío                                                                   |
 | TC-0101-PORTAL-012 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, NFR-0101-PORTAL-004 | DOM                 | `portal-forms.test.tsx`                                            | Aprobado: checkbox de privacidad visible, errores accesibles, foco inicial, éxito/limpieza y banners iniciales              |
+| TC-0101-PORTAL-013 | FR-0101-PORTAL-011                                          | Unitario            | `privacidad.test.ts`                                               | Aprobado: canal `contacto@fosforo.com.ar`, plazo de 12 meses, leyenda AAIP y no exposición del correo personal              |
 
 ### 3.1 Suite actual
 
-- Portal: 7 archivos (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`) y 38 tests.
+- Portal: 8 archivos (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`, `privacidad.test.ts`) y 40 tests.
 - UI compartida: 2 archivos (`mobile-surfaces.test.tsx`, `portal-forms.test.tsx`) y 16 tests.
-- Evidencia de ejecución 2026-12-29: `pnpm --filter portal test:unit` → 7 archivos, 38 tests en verde; `pnpm --filter @repo/ui test:unit` → 2 archivos, 16 tests en verde.
+- Evidencia de ejecución 2026-12-29: `pnpm --filter portal test:unit` → 8 archivos, 40 tests en verde; `pnpm --filter @repo/ui test:unit` → 2 archivos, 16 tests en verde.
 - Comando de verificación de tipos: `pnpm --filter portal check-types` y `pnpm --filter @repo/ui check-types` → 0 errores.
 
 ## 4. Cobertura objetivo

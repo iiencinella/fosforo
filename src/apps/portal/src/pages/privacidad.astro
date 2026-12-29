@@ -7,7 +7,7 @@ import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
 
 <BaseLayout
   title="Privacidad · Portal Fósforo"
-  description="Aviso de privacidad del Portal Fósforo: qué datos usamos, para qué y cómo ejercer tus derechos."
+  description="Aviso de privacidad del Portal Fósforo: qué datos usamos, cómo los conservamos y cómo ejercer tus derechos."
 >
   <SiteHeader />
   <main class="section">
@@ -24,65 +24,189 @@ import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
             <p>
               El responsable del tratamiento de los datos recopilados en este
               portal es Iván Ezequiel Iencinella, titular del proyecto Fósforo.
-              Podés comunicarte con el responsable a través del{" "}
-              <a href="/contacto">formulario de contacto</a>.
+              Podés comunicarte con el responsable escribiendo a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >.
             </p>
           </section>
 
           <section>
-            <h2 class="card-title">Datos que recopilamos</h2>
+            <h2 class="card-title">Qué datos recopilamos y para qué</h2>
             <p>
-              A través de los formularios de contacto y feedback recopilamos el
-              nombre, el email o medio de contacto, el mensaje y, en el caso de
-              feedback, la categoría elegida. También pueden registrarse datos
-              técnicos de seguridad, como la dirección IP y registros de acceso
-              generados por los proveedores de infraestructura, para prevenir
-              abuso y mantener la trazabilidad operativa del servicio.
+              Usamos los datos que nos proporcionás únicamente para gestionar y
+              responder tu envío:
             </p>
-          </section>
-
-          <section>
-            <h2 class="card-title">Finalidad</h2>
             <ul>
-              <li>Responder consultas de soporte, contacto general o colaboración.</li>
-              <li>Revisar y clasificar las sugerencias recibidas por feedback.</li>
-              <li>Mantener la trazabilidad operativa y de auditoría de los envíos.</li>
-              <li>Prevenir abuso, spam y uso indebido de los formularios públicos.</li>
+              <li>
+                <strong>Formulario de contacto:</strong> nombre, apellido, email
+                y mensaje. Los usamos para responder consultas, soporte o
+                propuestas de colaboración.
+              </li>
+              <li>
+                <strong>Formulario de feedback:</strong> nombre, email o medio
+                de contacto, categoría y mensaje. Los usamos para revisar,
+                clasificar y responder sugerencias.
+              </li>
+              <li>
+                <strong>Datos técnicos:</strong> dirección IP y registros de
+                acceso que pueden quedar en los logs de nuestros proveedores de
+                infraestructura. Los usamos para mantener la seguridad del
+                portal, prevenir abuso y conservar trazabilidad operativa.
+              </li>
             </ul>
-          </section>
-
-          <section>
-            <h2 class="card-title">Servicios que intervienen</h2>
             <p>
-              Para operar el portal utilizamos Supabase como base de datos,
-              Resend para enviar notificaciones por email y Vercel como
-              plataforma de alojamiento y registro de accesos técnicos.
+              Los datos se registran en una base administrada por el responsable
+              y alojada en Supabase.
             </p>
           </section>
 
           <section>
-            <h2 class="card-title">Conservación de los datos</h2>
+            <h2 class="card-title">Obligatoriedad y consecuencias</h2>
             <p>
-              Conservamos los envíos durante el tiempo necesario para
-              responderlos y mantener la trazabilidad operativa, con un máximo
-              de 12 meses, salvo que una obligación legal requiera conservarlos
-              por más tiempo.
+              Los campos de ambos formularios son obligatorios para poder
+              gestionar tu envío. Si no los proporcionás o los ingresás de forma
+              inexacta, no podremos procesar o responder tu consulta.
+            </p>
+            <p>
+              No solicitamos datos sensibles. Si decidís incluir datos sensibles
+              o de terceros en el mensaje, los usaremos solo para responder tu
+              consulta y los eliminaremos cuando ya no sean necesarios.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Consentimiento y finalidad</h2>
+            <p>
+              Al marcar la casilla de privacidad y enviar un formulario, prestás
+              tu consentimiento libre, expreso e informado para que Fósforo
+              trate tus datos con las finalidades indicadas. No usamos tus datos
+              para enviarte novedades, publicidad ni comunicaciones
+              comerciales.
+            </p>
+            <p>
+              Podés retirar tu consentimiento en cualquier momento escribiendo a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >. Esto no afecta el tratamiento que ya se hubiera realizado antes
+              del retiro.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Con quién compartimos los datos</h2>
+            <p>
+              Para operar el portal nos apoyamos en proveedores que actúan como
+              encargados del tratamiento:
+            </p>
+            <ul>
+              <li>
+                <strong>Supabase:</strong> almacenamiento de los envíos en la
+                base de datos.
+              </li>
+              <li>
+                <strong>Resend:</strong> envío de notificaciones por correo
+                electrónico.
+              </li>
+              <li>
+                <strong>Vercel:</strong> alojamiento del portal y registros
+                técnicos de acceso.
+              </li>
+            </ul>
+            <p>
+              El contenido del formulario —nombre, email o medio de contacto,
+              categoría cuando corresponde y mensaje— se envía por correo
+              electrónico a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >, que se reenvía a una casilla del responsable alojada en
+              Outlook/Microsoft. Ese correo no incluye la IP ni los registros
+              técnicos.
+            </p>
+            <p>
+              Estos proveedores pueden procesar datos fuera de Argentina. No
+              vendemos ni cedemos tus datos a terceros con fines publicitarios.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cuánto tiempo los conservamos</h2>
+            <p>
+              Conservamos los envíos hasta 12 meses desde su recepción y luego
+              los eliminamos, salvo que una obligación legal requiera
+              conservarlos por más tiempo. Los registros técnicos de los
+              proveedores pueden conservarse según sus propios plazos de
+              seguridad.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cómo los protegemos</h2>
+            <p>
+              Usamos conexión cifrada HTTPS, acceso restringido a la base de
+              datos y credenciales de servicio solo del lado del servidor.
+              Ningún sistema es completamente seguro, pero adoptamos medidas
+              razonables para proteger la información.
             </p>
           </section>
 
           <section>
             <h2 class="card-title">Tus derechos</h2>
             <p>
-              Podés solicitar el acceso, la rectificación o la eliminación de
-              tus datos personales escribiendo desde el{" "}
-              <a href="/contacto">formulario de contacto</a> e indicando
-              "Solicitud de datos personales" en el mensaje.
+              Podés solicitar el acceso, la rectificación, la actualización o la
+              supresión de tus datos personales escribiendo a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >{" "}
+              o usando el <a href="/contacto">formulario de contacto</a> con el
+              asunto “Solicitud de datos personales”.
+            </p>
+            <p>
+              Vamos a responder en los plazos previstos por la Ley N° 25.326: 10
+              días corridos para solicitudes de acceso y 5 días hábiles para
+              rectificación o supresión.
+            </p>
+            <p>
+              También podés presentar una denuncia o reclamo ante la Agencia de
+              Acceso a la Información Pública (AAIP):{" "}
+              <a
+                href="https://www.argentina.gob.ar/aaip/datospersonales/derechos"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                argentina.gob.ar/aaip/datospersonales/derechos
+              </a>.
             </p>
           </section>
 
           <section>
-            <h2 class="card-title">Actualización</h2>
-            <p>Última actualización: 29 de diciembre de 2026.</p>
+            <h2 class="card-title">Cookies y almacenamiento local</h2>
+            <p>
+              Este sitio no usa cookies propias de analítica ni publicidad.
+              Guardamos tu preferencia de tema (claro u oscuro) en el
+              almacenamiento local de tu navegador; no la usamos para
+              identificarte ni para otros fines.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Autoridad de control</h2>
+            <p>
+              “LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de
+              Órgano de Control de la Ley N° 25.326, tiene la atribución de
+              atender las denuncias y reclamos que interpongan quienes resulten
+              afectados en sus derechos por incumplimiento de las normas
+              vigentes en materia de protección de datos personales”.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cambios</h2>
+            <p>
+              Última actualización: 29 de diciembre de 2026. Si cambiamos este
+              aviso, publicaremos la versión actualizada en esta página e
+              indicaremos la fecha.
+            </p>
           </section>
         </div>
       </div>
