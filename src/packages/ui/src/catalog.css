@@ -493,8 +493,12 @@
     transform 0.2s ease,
     box-shadow 0.2s ease;
   display: grid;
+  grid-template-rows: auto 1fr auto;
   gap: 14px;
   min-height: 190px;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: app-card;
 }
 
 .app-card > * {
@@ -535,20 +539,28 @@
 }
 
 .app-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 12px;
+  min-width: 0;
   font-weight: 600;
 }
 
 .app-name {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  min-width: 0;
+}
+
+.app-name-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .app-icon {
+  flex: 0 0 auto;
   width: 28px;
   height: 28px;
   border-radius: 8px;
@@ -556,17 +568,33 @@
   padding: 6px;
 }
 
+.app-card .app-desc {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .app-meta {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 6px 12px;
+  min-width: 0;
   font-size: 0.8rem;
   color: var(--color-muted);
 }
 
+.app-meta > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .app-detail-hint {
+  flex-shrink: 0;
   color: var(--color-accent);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .app-card {
@@ -587,18 +615,31 @@
 
 .status {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.65rem;
+  white-space: nowrap;
 }
 
 .status-dot {
+  flex: 0 0 auto;
   width: 8px;
   height: 8px;
   border-radius: 999px;
+}
+
+@container app-card (max-width: 16rem) {
+  .app-title {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .status {
+    justify-self: start;
+  }
 }
 
 .status-stable .status-dot {

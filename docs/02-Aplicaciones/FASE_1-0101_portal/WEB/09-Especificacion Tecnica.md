@@ -57,6 +57,7 @@ La colaboración técnica del MVP no requiere endpoint propio: el portal debe en
 ## Consideraciónes UI/UX
 
 - El menú compartido se presenta sin navegación inferior; los chips de categoría respetan movimiento reducido y el estado de historial existente.
+- Las tarjetas de aplicación (`PortalAppCard` en `@repo/ui`) ajustan su cabecera según el ancho real de la tarjeta mediante una container query: en tarjetas estrechas el estado baja debajo del título. El contenido envuelve sin recortarse y el pie de tarjeta se mantiene alineado al fondo.
 - Navegación principal: landing con acceso visible a catálogo, novedades, soporte y colaboración, reutilizando shell del ecosistema y patrón móvil con hamburguesa.
 - Estados de interfaz (loading/empty/error/success): skeleton, vacío informativo, error recuperable y confirmación breve coherentes con el ecosistema.
 - Error pages: la experiencia pública incluye `src/pages/404.astro` con shell compartido, CTAs de recuperación y acceso directo a inicio, catálogo, novedades y contacto.
