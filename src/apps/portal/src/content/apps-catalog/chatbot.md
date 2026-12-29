@@ -2,7 +2,7 @@
 slug: "chatbot"
 name: "Chatbot"
 resume: "Asistente conversaciónal para resolver dudas y ayudarte a encontrar recursos dentro del ecosistema."
-category: "tecnologia"
+category: "herramienta"
 status: "proximamente"
 image: "../../assets/apps/chatbot.png"
 url: ""

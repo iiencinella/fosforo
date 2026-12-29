@@ -1,3 +1,4 @@
+import { log } from "@/lib/log";
 import { getPortalSupabaseServerClient } from "@/lib/supabase-server";
 
 export type ContactSubmission = {
@@ -30,16 +31,24 @@ async function recordAudit(
   submissionType: "contact" | "feedback",
   submissionId: string,
 ): Promise<void> {
-  const { error } = await getPortalSupabaseServerClient()
-    .from("portal_submission_audit")
-    .insert({
-      submission_type: submissionType,
-      submission_id: submissionId,
-      event_type: "created",
-      actor: "portal",
-    });
+  try {
+    const { error } = await getPortalSupabaseServerClient()
+      .from("portal_submission_audit")
+      .insert({
+        submission_type: submissionType,
+        submission_id: submissionId,
+        event_type: "created",
+        actor: "portal",
+      });
 
-  if (error) throw error;
+    if (error) throw error;
+  } catch (error) {
+    log.error("[portal-submissions] audit failed", {
+      submissionType,
+      submissionId,
+      error: error instanceof Error ? error.message : "unknown_error",
+    });
+  }
 }
 
 export async function createContactSubmission(

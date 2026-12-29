@@ -71,31 +71,43 @@ function buildContactEmailHtml(payload: {
   `;
 }
 
-async function sendContactEmail(payload: {
-  name: string;
-  email: string;
-  message: string;
-}): Promise<void> {
-  const env = getPortalEnv();
-  if (!env.resendApiKey || !env.feedbackEmailTo) {
-    log.warn(
-      "[portal-contact] Resend no configurado (falta RESEND_API_KEY o FEEDBACK_EMAIL_TO). Mensaje solo logueado.",
-    );
-    return;
-  }
+async function sendContactEmail(
+  payload: {
+    name: string;
+    email: string;
+    message: string;
+  },
+  submissionId: string,
+): Promise<void> {
+  try {
+    const env = getPortalEnv();
+    if (!env.resendApiKey || !env.feedbackEmailTo) {
+      log.warn(
+        "[portal-contact] Resend no configurado (falta RESEND_API_KEY o FEEDBACK_EMAIL_TO). Mensaje solo logueado.",
+        { submissionId },
+      );
+      return;
+    }
 
-  const resend = new Resend(env.resendApiKey);
+    const resend = new Resend(env.resendApiKey);
 
-  const { error } = await resend.emails.send({
-    from: "Contacto Portal <onboarding@resend.dev>",
-    to: [env.feedbackEmailTo],
-    subject: `[Contacto] ${payload.name}`,
-    html: buildContactEmailHtml(payload),
-  });
+    const { error } = await resend.emails.send({
+      from: "Contacto Portal <onboarding@resend.dev>",
+      to: [env.feedbackEmailTo],
+      subject: `[Contacto] ${payload.name}`,
+      html: buildContactEmailHtml(payload),
+    });
 
-  if (error) {
-    log.error("[portal-contact] Error al enviar email:", {
-      error: error.message,
+    if (error) {
+      log.error("[portal-contact] Error al enviar email:", {
+        submissionId,
+        error: error.message,
+      });
+    }
+  } catch (error) {
+    log.error("[portal-contact] Error inesperado al enviar email", {
+      submissionId,
+      error: error instanceof Error ? error.message : "unknown_error",
     });
   }
 }
@@ -164,7 +176,7 @@ export async function handleContactPost(request: Request): Promise<Response> {
 
     log.info("[portal-contact] submission persisted", { submissionId });
 
-    await sendContactEmail({ name, email, message });
+    await sendContactEmail({ name, email, message }, submissionId);
 
     return jsonResponse({
       success: true,
@@ -209,7 +221,7 @@ export async function handleContactPost(request: Request): Promise<Response> {
 
   log.info("[portal-contact] submission persisted", { submissionId });
 
-  await sendContactEmail({ name, email, message });
+  await sendContactEmail({ name, email, message }, submissionId);
 
   return new Response(null, {
     status: 303,

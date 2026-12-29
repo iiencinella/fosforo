@@ -58,6 +58,7 @@ related:
 ## 5. Estados funcionales
 
 - En móvil el catálogo usa chips desplazables con estado activo accesible y conserva `categoria` y el fragmento; la navegación principal no agrega barra inferior.
+- Las tarjetas del catálogo permiten que títulos, descripciones y metadatos envuelvan sin recortarse. Cuando la tarjeta es estrecha, el estado de la aplicación se muestra debajo del título.
 - Estado `loading`: skeleton para catálogo, novedades y formularios en procesamiento.
 - Estado `empty`: mensaje claro cuando todavía no existen apps publicadas, novedades o resultados para una sección.
 - Estado `error`: mensaje de fallo con opción de reintentar o canal alternativo cuando la carga o persistencia no responde.

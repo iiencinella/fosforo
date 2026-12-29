@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import packageJson from "../../../package.json";
 
 const checkPortalSupabaseMock = vi.fn();
 
@@ -25,6 +26,7 @@ describe("health del portal", () => {
 
     expect(response.status).toBe(200);
     expect(body.status).toBe("ok");
+    expect(body.version).toBe(packageJson.version);
     expect(body.dependencies.supabase).toBe("ok");
   });
 
@@ -36,6 +38,7 @@ describe("health del portal", () => {
 
     expect(response.status).toBe(503);
     expect(body.status).toBe("degraded");
+    expect(body.version).toBe(packageJson.version);
     expect(body.dependencies.supabase).toBe("unavailable");
   });
 
@@ -49,5 +52,6 @@ describe("health del portal", () => {
 
     expect(response.status).toBe(503);
     expect(body.status).toBe("degraded");
+    expect(body.version).toBe(packageJson.version);
   });
 });

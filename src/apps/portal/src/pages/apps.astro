@@ -4,8 +4,8 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import {
   CATEGORY_ORDER,
-  getCategoryDescription,
   getCategoryLabel,
+  groupCatalogEntries,
   sortAppsCatalogEntries,
 } from "@/lib/apps-catalog";
 import { getCollection } from "astro:content";
@@ -43,12 +43,7 @@ const allApps = await Promise.all(
 
 const apps = allApps.filter((app) => app.visible !== false);
 
-const groupedApps = CATEGORY_ORDER.map((category) => ({
-  key: category,
-  label: getCategoryLabel(category),
-  description: getCategoryDescription(category),
-  apps: apps.filter((app) => app.categoryKey === category),
-})).filter((group) => group.apps.length > 0);
+const groupedApps = groupCatalogEntries(apps);
 ---
 
 <BaseLayout title="Aplicaciones · Portal Fósforo" description="Catálogo inicial del ecosistema Fósforo.">

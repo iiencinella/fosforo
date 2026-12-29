@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "zod";
+import { CATEGORY_ORDER } from "./lib/catalog-categories";
 
 const appsCatalog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/apps-catalog" }),
@@ -9,7 +10,7 @@ const appsCatalog = defineCollection({
       slug: z.string().min(2),
       name: z.string().min(2),
       resume: z.string().min(10),
-      category: z.string().min(2),
+      category: z.enum(CATEGORY_ORDER),
       status: z.enum(["disponible", "en-desarrollo", "proximamente"]),
       visible: z.boolean().default(true),
       image: image().optional(),

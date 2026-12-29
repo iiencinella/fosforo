@@ -63,7 +63,7 @@ export function PortalAppCard({
               loading="lazy"
             />
           ) : null}
-          <span>{name}</span>
+          <span className="app-name-text">{name}</span>
         </span>
         <span className={`status ${STATUS_CLASS[status]}`}>
           <span className="status-dot" aria-hidden="true" />

@@ -4,6 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { getCategoryLabel } from "@/lib/apps-catalog";
+import { buildWhatsAppHelpHref } from "@/lib/whatsapp";
 import { getCollection, render } from "astro:content";
 import { getImage } from "astro:assets";
 import { ExternalLinkButton } from "@repo/ui";
@@ -30,8 +31,6 @@ const coverImage = app.data.image
 const categoryLabel = getCategoryLabel(app.data.category);
 const appUrl = app.data.url?.trim() ?? "";
 
-const normalizedWhatsappNumber = whatsappNumber;
-
 const statusLabel =
   app.data.status === "disponible"
     ? "Disponible"
@@ -39,13 +38,7 @@ const statusLabel =
       ? "En desarrollo"
       : "Proximamente";
 const isAvailable = app.data.status === "disponible";
-const message = [
-    `Hola.`,
-    `Vi la aplicación ${encodeURIComponent(app.data.name)} en el Portal Fósforo y me gustaría colaborar con su desarrollo.`,
-    `¿Cómo puedo contribuir?`
-  ].join("\n");
-
-const appHelpHref = `https://wa.me/${normalizedWhatsappNumber}?text=${encodeURIComponent(message)}`;
+const appHelpHref = buildWhatsAppHelpHref(app.data.name, whatsappNumber);
 ---
 
 <BaseLayout

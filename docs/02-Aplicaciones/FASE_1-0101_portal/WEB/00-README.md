@@ -7,7 +7,7 @@ type: app-readme
 area: aplicaciónes
 status: vigente
 created: 2026-05-08
-updated: 2026-05-09
+updated: 2026-12-29
 related:
   - "[[../00-README|Indice de aplicaciónes]]"
 ---
@@ -22,7 +22,7 @@ related:
 - Owner tecnico: Iván Ezequiel Iencinella
 - QA owner: Iván Ezequiel Iencinella
 - Seguridad owner: Iván Ezequiel Iencinella
-- Fecha ultima actualización: 2026-05-09
+- Fecha ultima actualización: 2026-12-29
 
 ## Descripcion
 
@@ -45,7 +45,7 @@ El portal debe servir tanto a usuarios finales como a contribuidores: permite de
 
 ## Estado de implementación
 
-- **Completado:** scaffolding documental y workspace web base en `src/apps/portal/` con landing, catálogo, novedades, contacto, feedback y guía para desarrolladores. Integración server-side con Supabase para persistencia de envíos y auditoría (tablas `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit` creadas y aplicadas en producción). Rate limiting de formularios de contacto y feedback (5 req/min por IP, ventana fija). Health endpoint resiliente: sin configuración de Supabase degrada a 503 en lugar de fallar con 500.
+- **Completado:** scaffolding documental y workspace web base en `src/apps/portal/` con landing, catálogo, novedades, contacto, feedback y guía para desarrolladores. Integración server-side con Supabase para persistencia de envíos y auditoría (tablas `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit` creadas y aplicadas en producción). Rate limiting de formularios de contacto y feedback (5 req/min por IP, ventana fija). Health endpoint resiliente: sin configuración de Supabase degrada a 503 en lugar de fallar con 500 y expone la versión real de `package.json` en ambos estados. Catálogo con categorías canónicas validadas por schema (Chatbot incluido en Herramienta) y enlace de WhatsApp con codificación única. Auditoría y email best-effort después de persistir, con logs correlacionados por `submissionId`.
 - **En curso:** cierre operativo del despliegue (variables `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` en Vercel; el health en producción reporta degradado hasta configurarlas).
 - **Pendiente:** anti-abuso distribuido (el limitador actual es en memoria por instancia de serverless), pruebas de integración E2E de formularios y observabilidad operativa (runbook disponible, alertas por conectar al panel de Log).
 

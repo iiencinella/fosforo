@@ -8,7 +8,7 @@ type: app-tests
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-05-08
+updated: 2026-12-29
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -19,7 +19,7 @@ related:
 
 - ID base: `TC-0101-PORTAL-*`
 - Owner QA: Iván Ezequiel Iencinella
-- Fecha: 2026-05-08
+- Fecha: 2026-12-29
 
 ## 2. Estrategia
 
@@ -29,16 +29,25 @@ related:
 
 ## 3. Matriz de pruebas
 
-| ID                 | Requisito trazado                       | Tipo     | Estado    |
-| ------------------ | --------------------------------------- | -------- | --------- |
-| TC-0101-PORTAL-001 | FR-0101-PORTAL-001, FR-0101-PORTAL-002  | Unitario | Pendiente |
-| TC-0101-PORTAL-002 | FR-0101-PORTAL-003                      | Unitario | Pendiente |
-| TC-0101-PORTAL-003 | FR-0101-PORTAL-004                      | Unitario | Pendiente |
-| TC-0101-PORTAL-004 | FR-0101-PORTAL-005                      | Unitario | Pendiente |
-| TC-0101-PORTAL-005 | FR-0101-PORTAL-006                      | Unitario | Pendiente |
-| TC-0101-PORTAL-006 | FR-0101-PORTAL-007, FR-0101-PORTAL-008  | Unitario | Pendiente |
-| TC-0101-PORTAL-007 | FR-0101-PORTAL-009, NFR-0101-PORTAL-004 | Unitario | Pendiente |
-| TC-0101-PORTAL-008 | FR-0101-PORTAL-010                      | DOM      | Parcial: foco y Escape en `@repo/ui`; falta validación en dispositivos |
+| ID                 | Requisito trazado                       | Tipo                     | Archivo(s)                                                       | Estado                                                     |
+| ------------------ | --------------------------------------- | ------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| TC-0101-PORTAL-001 | FR-0101-PORTAL-001, FR-0101-PORTAL-002  | Unitario                 | `apps-catalog.test.ts`                                           | Aprobado: agrupado, orden, categoría canónica y Chatbot    |
+| TC-0101-PORTAL-002 | FR-0101-PORTAL-003                      | Unitario                 | —                                                                | Pendiente                                                  |
+| TC-0101-PORTAL-003 | FR-0101-PORTAL-004                      | Integración liviana      | `contact.test.ts`, `submissions.test.ts`                         | Parcial: envío, email caído y persistencia                 |
+| TC-0101-PORTAL-004 | FR-0101-PORTAL-005                      | Integración liviana      | `feedback.test.ts`, `submissions.test.ts`                        | Parcial: envío, email caído y persistencia                 |
+| TC-0101-PORTAL-005 | FR-0101-PORTAL-006                      | Unitario                 | —                                                                | Pendiente                                                  |
+| TC-0101-PORTAL-006 | FR-0101-PORTAL-007, FR-0101-PORTAL-008  | Unitario                 | `submissions.test.ts`                                            | Parcial: persistencia y auditoría best-effort              |
+| TC-0101-PORTAL-007 | FR-0101-PORTAL-009, NFR-0101-PORTAL-004 | Unitario                 | `rate-limit.test.ts`                                             | Parcial: rate limit en memoria; falta UI/estados           |
+| TC-0101-PORTAL-008 | FR-0101-PORTAL-010                      | DOM                      | —                                                                | Pendiente: menú móvil y accesibilidad                      |
+| TC-0101-PORTAL-009 | NFR-0101-PORTAL-005                      | Unitario                 | `health.test.ts`                                                 | Aprobado: estados ok/degraded y versión de `package.json`  |
+| TC-0101-PORTAL-010 | UC-0101-PORTAL-001                       | Unitario                 | `whatsapp.test.ts`                                               | Aprobado: codificación única y normalización del número    |
+| TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                      | Unitario                 | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`     | Aprobado: fallos de auditoría/email no revierten el envío  |
+
+### 3.1 Suite actual
+
+- Archivos: 7 (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`).
+- Evidencia de ejecución 2026-12-29: `pnpm --filter portal test:unit` → 7 archivos, 25 tests en verde.
+- Comando de verificación de tipos: `pnpm --filter portal check-types` → 0 errores.
 
 ## 4. Cobertura objetivo
 
