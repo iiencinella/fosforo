@@ -104,7 +104,8 @@ button {
     inset: auto 0 0;
     display: flex;
     padding: var(--spacing-2) max(var(--spacing-2), var(--safe-area-right))
-      max(var(--spacing-2), var(--safe-area-bottom)) max(var(--spacing-2), var(--safe-area-left));
+      max(var(--spacing-2), var(--safe-area-bottom))
+      max(var(--spacing-2), var(--safe-area-left));
     border-top: 1px solid var(--color-line);
     background: var(--color-bg-elevated);
   }
@@ -169,8 +170,14 @@ button {
 @media (max-width: 900px) {
   .page {
     width: auto;
-    margin-left: max(calc(var(--container-padding-inline) / 2), var(--safe-area-left));
-    margin-right: max(calc(var(--container-padding-inline) / 2), var(--safe-area-right));
+    margin-left: max(
+      calc(var(--container-padding-inline) / 2),
+      var(--safe-area-left)
+    );
+    margin-right: max(
+      calc(var(--container-padding-inline) / 2),
+      var(--safe-area-right)
+    );
   }
 }
 
@@ -319,6 +326,58 @@ button {
 .form-row {
   display: grid;
   gap: 8px;
+}
+
+.form-field-error {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-danger-500) 75%, var(--color-text));
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: color-mix(
+    in srgb,
+    var(--color-danger-500) 55%,
+    var(--color-line)
+  );
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.form-check input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-brand-300);
+}
+
+.form-privacy-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: inherit;
 }
 
 label {

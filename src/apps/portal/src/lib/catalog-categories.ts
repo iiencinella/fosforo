@@ -18,15 +18,15 @@ export const CATEGORY_LABELS: Record<CatalogCategory, string> = {
 
 export const CATEGORY_DESCRIPTIONS: Record<CatalogCategory, string> = {
   contenido:
-    "Recursos para leer, rezar y descubrir contenidos que acompanan la vida diaria de la fe.",
+    "Recursos para leer, rezar y descubrir contenidos que acompañan la vida diaria de la fe.",
   formación:
-    "Propuestas para aprender, profundizar y crecer con mas claridad en el camino espiritual.",
+    "Propuestas para aprender, profundizar y crecer con más claridad en el camino espiritual.",
   comúnidad:
     "Experiencias pensadas para conectar personas, grupos y espacios de participación compartida.",
   servicio:
-    "Herramientas orientadas a resolver necesidades concretas con cercania, cuidado y acompanamiento.",
+    "Herramientas orientadas a resolver necesidades concretas con cercanía, cuidado y acompañamiento.",
   herramienta:
-    "Puertas de acceso y apoyos practicos para recorrer mejor todo el ecosistema Fósforo.",
+    "Puertas de acceso y apoyos prácticos para recorrer mejor todo el ecosistema Fósforo.",
 };
 
 export function isCatalogCategory(value: string): value is CatalogCategory {

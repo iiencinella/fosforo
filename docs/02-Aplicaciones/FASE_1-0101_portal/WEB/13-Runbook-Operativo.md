@@ -26,9 +26,11 @@ related:
 1. Health: `GET /api/health` → esperado `200 {"status":"ok","version":"<version de package.json>"}`.
    - `503 degraded` con `supabase: unavailable` y `version`: faltan variables de entorno o Supabase inalcanzable. Estado actual conocido hasta configurar `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` en Vercel.
    - La versión se toma de `src/apps/portal/package.json`; si no coincide con el release esperado, verificar que el build se haya hecho con el `package.json` actualizado.
-2. Formulario contacto: POST a `/api/contact` con JSON válido → `200 {"success":true}` y fila nueva en `portal_contact_requests`.
-3. Formulario feedback: POST a `/api/feedback` → `200 {"success":true}` y fila en `portal_feedback_items`.
-4. Si el envío persiste pero falla email o auditoría, la respuesta sigue siendo exitosa. Revisar en logs `[portal-contact] Error inesperado al enviar email`, `[portal-feedback] Error inesperado al enviar email` o `[portal-submissions] audit failed`, correlacionando por `submissionId`.
+2. Formulario contacto: POST a `/api/contact` con JSON válido (incluyendo `"privacy": true`) → `200 {"success":true}` y fila nueva en `portal_contact_requests`. Sin `privacy` o con `privacy: false` debe responder `400` con `code: "PORTAL_VALIDATION_ERROR"` y `fieldErrors.privacy`.
+3. Formulario feedback: POST a `/api/feedback` con JSON válido (incluyendo `"privacy": true` y mensaje de al menos 20 caracteres) → `200 {"success":true}` y fila en `portal_feedback_items`.
+4. Si el envío persiste pero falla email o auditoría, la respuesta sigue siendo exitosa. Revisar en logs `[portal-contact] Error inesperado al enviar email`, `[portal-contact] Error al enviar email:`, `[portal-feedback] Error inesperado al enviar email`, `[portal-feedback] Error al enviar email:` o `[portal-submissions] audit failed`, correlacionando por `submissionId`.
+5. Página de privacidad: `GET /privacidad` → `200` con el aviso de privacidad y enlaces desde el footer y ambos formularios. Revisar que los datos de responsable, contacto y plazo de conservación sigan vigentes.
+6. Fallback sin JavaScript: desactivar JS en el navegador, enviar `/contacto` o `/feedback` con campos válidos y privacidad aceptada → redirección `303` a `?ok=1` con confirmación visible; enviar inválido → `?error=validacion` con mensaje amigable y sin perder el formulario en la URL.
 
 ## Protección anti-abuso
 

@@ -34,7 +34,7 @@ describe("menú móvil compartido", () => {
         <main>Contenido</main>
       </>,
     );
-    const trigger = screen.getByRole("button", { name: "Abrir menu principal" });
+    const trigger = screen.getByRole("button", { name: "Abrir menú principal" });
     fireEvent.click(trigger);
 
     const panel = screen.getByRole("dialog", { name: "Menú principal" });

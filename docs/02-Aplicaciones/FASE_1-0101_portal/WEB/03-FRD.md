@@ -8,7 +8,7 @@ type: app-frd
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-05-08
+updated: 2026-12-29
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/08-FRD-Maestro|FRD Maestro]]"
@@ -35,41 +35,46 @@ related:
 
 ## 3. Reglas de negocio
 
-| ID                 | Regla                                                                                                                                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción. |
-| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                      |
-| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                |
-| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                |
-| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.         |
-| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                    |
+| ID                 | Regla                                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción.                               |
+| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                                                    |
+| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                                              |
+| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                                              |
+| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                       |
+| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                  |
+| RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; sin aceptación no se persiste el envío. |
 
 ## 4. Validaciónes y errores esperados
 
-| Contexto                     | Validación                                                                                       | Error                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Catálogo de apps             | Cada app debe incluir `slug`, `name`, `resume`, `category` y `status` en frontmatter versionado. | `PORTAL_APPS_INVALID_DATA` - El catálogo no pudo renderizarse por datos incompletos.  |
-| Novedades                    | Sólo se renderizan posteos con `fecha_creación` <= fecha local del dispositivo del visitante.    | `PORTAL_NEWS_NOT_PUBLISHED_YET` - La novedad aún no está publicada para tu fecha.     |
-| Formulario de contacto       | `nombre`, `email` o medio de respuesta, `motivo` y `mensaje` son obligatorios.                   | `PORTAL_CONTACT_INVALID_INPUT` - Revisá los campos obligatorios e intentá nuevamente. |
-| Feedback general             | `categoria` y `mensaje` deben existir; el mensaje debe superar un mínimo de contenido útil.      | `PORTAL_FEEDBACK_INVALID_INPUT` - Falta contexto para registrar el aporte.            |
-| Sección para desarrolladores | Debe exponer repositorio, expectativas mínimas de contribución y referencia al flujo de PR.      | `PORTAL_DEV_GUIDE_UNAVAILABLE` - No se pudo cargar la guía de contribución técnica.   |
-| Envíos públicos              | Se valida rate limiting y anti spam antes de persistir.                                          | `PORTAL_RATE_LIMITED` - Esperá unos instantes antes de volver a enviar.               |
+| Contexto                     | Validación                                                                                                  | Error                                                                                                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Catálogo de apps             | Cada app debe incluir `slug`, `name`, `resume`, `category` y `status` en frontmatter versionado.            | `PORTAL_APPS_INVALID_DATA` - El catálogo no pudo renderizarse por datos incompletos.                                                                   |
+| Novedades                    | Sólo se renderizan posteos con `fecha_creación` <= fecha local del dispositivo del visitante.               | `PORTAL_NEWS_NOT_PUBLISHED_YET` - La novedad aún no está publicada para tu fecha.                                                                      |
+| Formulario de contacto       | `nombre`, `email`, `mensaje` y `privacidad` son obligatorios.                                               | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                       |
+| Feedback general             | `nombre`, `contact_channel`, `categoria`, `mensaje` (mínimo 20 caracteres) y `privacidad` son obligatorios. | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                       |
+| Sección para desarrolladores | Debe exponer repositorio, expectativas mínimas de contribución y referencia al flujo de PR.                 | `PORTAL_DEV_GUIDE_UNAVAILABLE` - No se pudo cargar la guía de contribución técnica.                                                                    |
+| Envíos públicos              | Se valida rate limiting y anti spam antes de persistir.                                                     | `PORTAL_RATE_LIMITED` (429) con `Retry-After` y `retryAfterSeconds`; mensaje: "Recibimos varios envíos seguidos. Esperá un minuto y volvé a intentar." |
+| Persistencia de envíos       | La fila principal del envío es la fuente de verdad; auditoría y email son best-effort.                      | `PORTAL_PERSISTENCE_ERROR` (503) solo si falla guardar; `PORTAL_UNEXPECTED_ERROR` (500) ante fallo no controlado.                                      |
+
+Nota de homologación: los códigos anteriores `PORTAL_CONTACT_INVALID_INPUT` y `PORTAL_FEEDBACK_INVALID_INPUT` quedan reemplazados por `PORTAL_VALIDATION_ERROR`; la validación por campo se expone en `fieldErrors` y los detalles técnicos solo se registran en logs del servidor.
 
 ## 5. Estados funcionales
 
 - En móvil el catálogo usa chips desplazables con estado activo accesible y conserva `categoria` y el fragmento; la navegación principal no agrega barra inferior.
 - Las tarjetas del catálogo permiten que títulos, descripciones y metadatos envuelvan sin recortarse. Cuando la tarjeta es estrecha, el estado de la aplicación se muestra debajo del título.
-- Estado `loading`: skeleton para catálogo, novedades y formularios en procesamiento.
+- Estado `loading`: skeleton para catálogo, novedades y formularios en procesamiento; en formularios el botón se deshabilita y cambia a "Enviando tu mensaje...".
 - Estado `empty`: mensaje claro cuando todavía no existen apps publicadas, novedades o resultados para una sección.
-- Estado `error`: mensaje de fallo con opción de reintentar o canal alternativo cuando la carga o persistencia no responde.
-- Estado `success`: confirmación breve con identificación contextual del tipo de envío realizado.
+- Estado `error`: mensaje amigable con opción de reintentar; los errores por campo se asocian con `aria-invalid` y `aria-describedby`, se enfoca el primer campo inválido y el resumen se anuncia con `role="alert"`/`aria-live`.
+- Estado `success`: confirmación breve con identificación contextual del tipo de envío realizado, anunciada con `role="status"`/`aria-live="polite"`.
+- Mejora progresiva: con JavaScript, `PortalContactForm` y `PortalFeedbackForm` (en `@repo/ui`) envían por `fetch` y conservan los valores ante errores. Sin JavaScript, ambos formularios hacen POST nativo y el backend redirige con `303` a `?ok=1` o `?error=validacion|limite|persistencia|inesperado`; las páginas `/contacto` y `/feedback` se renderizan en servidor para mostrar el aviso correspondiente.
 
 ## 6. Trazabilidad FRD -> SRS
 
-| FRD                                     | SRS                                    |
-| --------------------------------------- | -------------------------------------- |
-| UC-0101-PORTAL-001 / RB-0101-PORTAL-001 | FR-0101-PORTAL-001, FR-0101-PORTAL-002 |
-| UC-0101-PORTAL-002 / RB-0101-PORTAL-002 | FR-0101-PORTAL-003                     |
-| UC-0101-PORTAL-003 / RB-0101-PORTAL-003 | FR-0101-PORTAL-004                     |
-| UC-0101-PORTAL-004 / RB-0101-PORTAL-004 | FR-0101-PORTAL-005                     |
-| UC-0101-PORTAL-005 / RB-0101-PORTAL-005 | FR-0101-PORTAL-006, FR-0101-PORTAL-009 |
+| FRD                                                         | SRS                                    |
+| ----------------------------------------------------------- | -------------------------------------- |
+| UC-0101-PORTAL-001 / RB-0101-PORTAL-001                     | FR-0101-PORTAL-001, FR-0101-PORTAL-002 |
+| UC-0101-PORTAL-002 / RB-0101-PORTAL-002                     | FR-0101-PORTAL-003                     |
+| UC-0101-PORTAL-003 / RB-0101-PORTAL-003, RB-0101-PORTAL-007 | FR-0101-PORTAL-004, FR-0101-PORTAL-011 |
+| UC-0101-PORTAL-004 / RB-0101-PORTAL-004, RB-0101-PORTAL-007 | FR-0101-PORTAL-005, FR-0101-PORTAL-011 |
+| UC-0101-PORTAL-005 / RB-0101-PORTAL-005                     | FR-0101-PORTAL-006, FR-0101-PORTAL-009 |

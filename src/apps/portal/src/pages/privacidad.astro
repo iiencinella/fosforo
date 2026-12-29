@@ -1,0 +1,92 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
+---
+
+<BaseLayout
+  title="Privacidad · Portal Fósforo"
+  description="Aviso de privacidad del Portal Fósforo: qué datos usamos, para qué y cómo ejercer tus derechos."
+>
+  <SiteHeader />
+  <main class="section">
+    <div class="page">
+      <div class="mw-720">
+        <SectionIntro
+          title="Aviso de privacidad"
+          description="Cómo tratamos los datos personales que compartís en los formularios del Portal Fósforo."
+        />
+
+        <div class="privacy-content mt-24">
+          <section>
+            <h2 class="card-title">Responsable del tratamiento</h2>
+            <p>
+              El responsable del tratamiento de los datos recopilados en este
+              portal es Iván Ezequiel Iencinella, titular del proyecto Fósforo.
+              Podés comunicarte con el responsable a través del{" "}
+              <a href="/contacto">formulario de contacto</a>.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Datos que recopilamos</h2>
+            <p>
+              A través de los formularios de contacto y feedback recopilamos el
+              nombre, el email o medio de contacto, el mensaje y, en el caso de
+              feedback, la categoría elegida. También pueden registrarse datos
+              técnicos de seguridad, como la dirección IP y registros de acceso
+              generados por los proveedores de infraestructura, para prevenir
+              abuso y mantener la trazabilidad operativa del servicio.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Finalidad</h2>
+            <ul>
+              <li>Responder consultas de soporte, contacto general o colaboración.</li>
+              <li>Revisar y clasificar las sugerencias recibidas por feedback.</li>
+              <li>Mantener la trazabilidad operativa y de auditoría de los envíos.</li>
+              <li>Prevenir abuso, spam y uso indebido de los formularios públicos.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="card-title">Servicios que intervienen</h2>
+            <p>
+              Para operar el portal utilizamos Supabase como base de datos,
+              Resend para enviar notificaciones por email y Vercel como
+              plataforma de alojamiento y registro de accesos técnicos.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Conservación de los datos</h2>
+            <p>
+              Conservamos los envíos durante el tiempo necesario para
+              responderlos y mantener la trazabilidad operativa, con un máximo
+              de 12 meses, salvo que una obligación legal requiera conservarlos
+              por más tiempo.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Tus derechos</h2>
+            <p>
+              Podés solicitar el acceso, la rectificación o la eliminación de
+              tus datos personales escribiendo desde el{" "}
+              <a href="/contacto">formulario de contacto</a> e indicando
+              "Solicitud de datos personales" en el mensaje.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Actualización</h2>
+            <p>Última actualización: 29 de diciembre de 2026.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

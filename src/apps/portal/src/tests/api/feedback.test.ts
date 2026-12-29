@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   logInfo: vi.fn(),
   logWarn: vi.fn(),
   logError: vi.fn(),
+  rateLimited: false,
 }));
 
 vi.mock("resend", () => ({
@@ -32,7 +33,7 @@ vi.mock("@/lib/log", () => ({
 
 vi.mock("@/lib/rate-limit", () => ({
   getIp: () => "203.0.113.10",
-  isRateLimited: () => false,
+  isRateLimited: () => mocks.rateLimited,
 }));
 
 vi.mock("@/lib/submissions", () => ({
@@ -41,8 +42,37 @@ vi.mock("@/lib/submissions", () => ({
 
 import { POST as feedbackPOST } from "@/pages/api/feedback";
 
+function jsonRequest(body: Record<string, unknown>) {
+  return new Request("https://portal.test/api/feedback", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+function formRequest(values: Record<string, string>) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(values)) {
+    form.set(key, value);
+  }
+
+  return new Request("https://portal.test/api/feedback", {
+    method: "POST",
+    body: form,
+  });
+}
+
+const validPayload = {
+  name: "Luis",
+  contact_channel: "luis@example.com",
+  category: "ux",
+  message: "La navegación móvil necesita mejorar",
+  privacy: true,
+};
+
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.rateLimited = false;
   mocks.createFeedbackSubmission.mockResolvedValue({ id: "feedback-1" });
   mocks.sendEmail.mockRejectedValue(new Error("resend down"));
 });
@@ -50,22 +80,13 @@ beforeEach(() => {
 describe("POST /api/feedback", () => {
   it("responde éxito si el email lanza una excepción después de persistir", async () => {
     const response = await feedbackPOST({
-      request: new Request("https://portal.test/api/feedback", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: "Luis",
-          contact_channel: "luis@example.com",
-          category: "ux",
-          message: "La navegación móvil necesita mejorar",
-        }),
-      }),
+      request: jsonRequest(validPayload),
     } as never);
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       success: true,
-      message: "Feedback enviado correctamente.",
+      message: "¡Gracias! Recibimos tu opinión y la vamos a revisar.",
     });
     expect(mocks.logError).toHaveBeenCalledWith(
       "[portal-feedback] Error inesperado al enviar email",
@@ -74,20 +95,126 @@ describe("POST /api/feedback", () => {
   });
 
   it("redirige con 303 en el formulario HTML aunque el email falle", async () => {
-    const form = new FormData();
-    form.set("name", "Luis");
-    form.set("contact_channel", "luis@example.com");
-    form.set("category", "ux");
-    form.set("message", "La navegación móvil necesita mejorar");
-
     const response = await feedbackPOST({
-      request: new Request("https://portal.test/api/feedback", {
-        method: "POST",
-        body: form,
+      request: formRequest({
+        name: "Luis",
+        contact_channel: "luis@example.com",
+        category: "ux",
+        message: "La navegación móvil necesita mejorar",
+        privacy: "true",
       }),
     } as never);
 
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("/feedback?ok=1");
+  });
+
+  it("devuelve errores por campo con código estable para mensaje corto, categoría y privacidad", async () => {
+    const response = await feedbackPOST({
+      request: jsonRequest({
+        ...validPayload,
+        category: "",
+        message: "Muy corto",
+        privacy: false,
+      }),
+    } as never);
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      success: false,
+      code: "PORTAL_VALIDATION_ERROR",
+      message: "Revisá los campos marcados para continuar.",
+      fieldErrors: {
+        category: "Elegí una categoría para tu sugerencia.",
+        message: "Contanos un poco más sobre tu idea (mínimo 20 caracteres).",
+        privacy:
+          "Para enviar el formulario, tenés que aceptar el aviso de privacidad.",
+      },
+    });
+    expect(mocks.createFeedbackSubmission).not.toHaveBeenCalled();
+  });
+
+  it("responde error amigable ante JSON malformado", async () => {
+    const response = await feedbackPOST({
+      request: new Request("https://portal.test/api/feedback", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{",
+      }),
+    } as never);
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      success: false,
+      code: "PORTAL_INVALID_REQUEST",
+      message:
+        "No pudimos leer el formulario. Recargá la página y probá de nuevo.",
+    });
+  });
+
+  it("redirige al error de validación en el formulario HTML sin privacidad", async () => {
+    const response = await feedbackPOST({
+      request: formRequest({
+        name: "Luis",
+        contact_channel: "luis@example.com",
+        category: "ux",
+        message: "La navegación móvil necesita mejorar",
+      }),
+    } as never);
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/feedback?error=validacion");
+  });
+
+  it("devuelve 429 con Retry-After y código estable al exceder el límite", async () => {
+    mocks.rateLimited = true;
+
+    const response = await feedbackPOST({
+      request: jsonRequest(validPayload),
+    } as never);
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(await response.json()).toEqual({
+      success: false,
+      code: "PORTAL_RATE_LIMITED",
+      message:
+        "Recibimos varios envíos seguidos. Esperá un minuto y volvé a intentar.",
+      retryAfterSeconds: 60,
+    });
+    expect(mocks.createFeedbackSubmission).not.toHaveBeenCalled();
+  });
+
+  it("redirige al error de límite en el formulario HTML", async () => {
+    mocks.rateLimited = true;
+
+    const response = await feedbackPOST({
+      request: formRequest({
+        name: "Luis",
+        contact_channel: "luis@example.com",
+        category: "ux",
+        message: "La navegación móvil necesita mejorar",
+        privacy: "true",
+      }),
+    } as never);
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/feedback?error=limite");
+  });
+
+  it("devuelve 503 amigable si falla la persistencia", async () => {
+    mocks.createFeedbackSubmission.mockRejectedValue(new Error("db down"));
+
+    const response = await feedbackPOST({
+      request: jsonRequest(validPayload),
+    } as never);
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      success: false,
+      code: "PORTAL_PERSISTENCE_ERROR",
+      message: "No pudimos guardar tu mensaje. Probá de nuevo en unos minutos.",
+    });
+    expect(mocks.sendEmail).not.toHaveBeenCalled();
   });
 });

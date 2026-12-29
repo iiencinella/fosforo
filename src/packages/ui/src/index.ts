@@ -23,6 +23,17 @@ export { ExternalLinkButton } from "./external-link-button.js";
 export type { ExternalLinkButtonProps } from "./external-link-button.js";
 export type { PortalBlogCardProps } from "./portal-blog-card.js";
 export { PortalContactForm } from "./portal-contact-form.js";
+export { PortalFeedbackForm } from "./portal-feedback-form.js";
+export {
+  PORTAL_FORM_MESSAGES,
+  getPortalFormBanner,
+} from "./portal-form-utils.js";
+export type {
+  PortalFieldErrors,
+  PortalFormBanner,
+  PortalFormKind,
+  PortalFormStatus,
+} from "./portal-form-utils.js";
 export { PortalEngagement } from "./portal-engagement.js";
 export { PortalHeader } from "./portal-header.js";
 export type { PortalHeaderProps } from "./portal-header.js";
