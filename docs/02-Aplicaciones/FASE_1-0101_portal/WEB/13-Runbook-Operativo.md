@@ -8,7 +8,7 @@ type: app-runbook
 area: aplicaciones
 status: vigente
 created: 2026-08-25
-updated: 2026-08-25
+updated: 2026-12-29
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -23,10 +23,12 @@ related:
 
 ## Verificación diaria (o post-alerta)
 
-1. Health: `GET /api/health` → esperado `200 {"status":"ok"}`.
-   - `503 degraded` con `supabase: unavailable`: faltan variables de entorno o Supabase inalcanzable. Estado actual conocido hasta configurar `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` en Vercel.
+1. Health: `GET /api/health` → esperado `200 {"status":"ok","version":"<version de package.json>"}`.
+   - `503 degraded` con `supabase: unavailable` y `version`: faltan variables de entorno o Supabase inalcanzable. Estado actual conocido hasta configurar `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` en Vercel.
+   - La versión se toma de `src/apps/portal/package.json`; si no coincide con el release esperado, verificar que el build se haya hecho con el `package.json` actualizado.
 2. Formulario contacto: POST a `/api/contact` con JSON válido → `200 {"success":true}` y fila nueva en `portal_contact_requests`.
 3. Formulario feedback: POST a `/api/feedback` → `200 {"success":true}` y fila en `portal_feedback_items`.
+4. Si el envío persiste pero falla email o auditoría, la respuesta sigue siendo exitosa. Revisar en logs `[portal-contact] Error inesperado al enviar email`, `[portal-feedback] Error inesperado al enviar email` o `[portal-submissions] audit failed`, correlacionando por `submissionId`.
 
 ## Protección anti-abuso
 
@@ -37,6 +39,8 @@ related:
 
 - Health 500 histórico resuelto: ahora cualquier falta de configuración degrada a 503 (ver `src/pages/api/health.ts`).
 - Emails desde dominio `onboarding@resend.dev`: migrar a dominio propio cuando Resend esté verificado para fosforo.
+- Categoría de catálogo inválida: el build falla o el agrupado lanza error; revisar `src/lib/catalog-categories.ts` y el frontmatter de la app afectada.
+- Auditoría o email caídos: el envío queda persistido; buscar el `submissionId` en logs y reprocesar la notificación manualmente si hiciera falta.
 
 ## Escalado
 

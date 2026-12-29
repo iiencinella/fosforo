@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { log } from "@/lib/log";
 import { checkPortalSupabase } from "@/lib/submissions";
+import { PORTAL_VERSION } from "@/lib/version";
 
 export const GET: APIRoute = async () => {
   let supabaseConfigured = false;
@@ -20,6 +21,7 @@ export const GET: APIRoute = async () => {
         success: false,
         status: "degraded",
         service: "portal",
+        version: PORTAL_VERSION,
         dependencies: { supabase: "unavailable" },
         timestamp: new Date().toISOString(),
       }),
@@ -39,7 +41,7 @@ export const GET: APIRoute = async () => {
       success: true,
       status: "ok",
       service: "portal",
-      version: "0.0.1",
+      version: PORTAL_VERSION,
       dependencies: { supabase: "ok" },
       timestamp: new Date().toISOString(),
     }),

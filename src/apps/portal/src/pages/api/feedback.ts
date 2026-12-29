@@ -62,32 +62,44 @@ function buildEmailHtml(payload: {
   `;
 }
 
-async function sendEmail(payload: {
-  name: string;
-  contact_channel: string;
-  category: string;
-  message: string;
-}): Promise<void> {
-  const env = getPortalEnv();
-  if (!env.resendApiKey || !env.feedbackEmailTo) {
-    log.warn(
-      "[portal-feedback] Resend no configurado (falta RESEND_API_KEY o FEEDBACK_EMAIL_TO). Feedback solo logueado.",
-    );
-    return;
-  }
+async function sendEmail(
+  payload: {
+    name: string;
+    contact_channel: string;
+    category: string;
+    message: string;
+  },
+  submissionId: string,
+): Promise<void> {
+  try {
+    const env = getPortalEnv();
+    if (!env.resendApiKey || !env.feedbackEmailTo) {
+      log.warn(
+        "[portal-feedback] Resend no configurado (falta RESEND_API_KEY o FEEDBACK_EMAIL_TO). Feedback solo logueado.",
+        { submissionId },
+      );
+      return;
+    }
 
-  const resend = new Resend(env.resendApiKey);
+    const resend = new Resend(env.resendApiKey);
 
-  const { error } = await resend.emails.send({
-    from: "Feedback Portal <onboarding@resend.dev>",
-    to: [env.feedbackEmailTo],
-    subject: `[Feedback] ${payload.category} - ${payload.name}`,
-    html: buildEmailHtml(payload),
-  });
+    const { error } = await resend.emails.send({
+      from: "Feedback Portal <onboarding@resend.dev>",
+      to: [env.feedbackEmailTo],
+      subject: `[Feedback] ${payload.category} - ${payload.name}`,
+      html: buildEmailHtml(payload),
+    });
 
-  if (error) {
-    log.error("[portal-feedback] Error al enviar email:", {
-      error: error.message,
+    if (error) {
+      log.error("[portal-feedback] Error al enviar email:", {
+        submissionId,
+        error: error.message,
+      });
+    }
+  } catch (error) {
+    log.error("[portal-feedback] Error inesperado al enviar email", {
+      submissionId,
+      error: error instanceof Error ? error.message : "unknown_error",
     });
   }
 }
@@ -143,7 +155,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     log.info("[portal-feedback] submission persisted", { submissionId });
 
-    await sendEmail(validated);
+    await sendEmail(validated, submissionId);
 
     return jsonResponse({
       success: true,
@@ -182,7 +194,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   log.info("[portal-feedback] submission persisted", { submissionId });
 
-  await sendEmail(validated);
+  await sendEmail(validated, submissionId);
 
   return new Response(null, {
     status: 303,

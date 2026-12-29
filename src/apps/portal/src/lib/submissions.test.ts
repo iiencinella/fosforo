@@ -5,9 +5,14 @@ import {
 } from "@/lib/submissions";
 
 const from = vi.fn();
+const { logErrorMock } = vi.hoisted(() => ({ logErrorMock: vi.fn() }));
 
 vi.mock("@/lib/supabase-server", () => ({
   getPortalSupabaseServerClient: () => ({ from }),
+}));
+
+vi.mock("@/lib/log", () => ({
+  log: { info: vi.fn(), warn: vi.fn(), error: logErrorMock },
 }));
 
 function mockInsert(id = "submission-id") {
@@ -20,6 +25,7 @@ function mockInsert(id = "submission-id") {
 describe("portal submissions", () => {
   beforeEach(() => {
     from.mockReset();
+    logErrorMock.mockReset();
   });
 
   it("persists contact and audit records", async () => {
@@ -45,6 +51,56 @@ describe("portal submissions", () => {
       event_type: "created",
       actor: "portal",
     });
+  });
+
+  it("logs and continues when the audit insert returns an error", async () => {
+    const contact = mockInsert("contact-id");
+    const audit = {
+      insert: vi.fn().mockResolvedValue({
+        error: new Error("audit unavailable"),
+      }),
+    };
+    from.mockReturnValueOnce(contact).mockReturnValueOnce(audit);
+
+    const result = await createContactSubmission({
+      name: "Ana",
+      email: "ana@example.com",
+      message: "Necesito ayuda con el portal",
+    });
+
+    expect(result).toEqual({ id: "contact-id" });
+    expect(logErrorMock).toHaveBeenCalledWith(
+      "[portal-submissions] audit failed",
+      {
+        submissionType: "contact",
+        submissionId: "contact-id",
+        error: "audit unavailable",
+      },
+    );
+  });
+
+  it("logs and continues when the audit insert rejects", async () => {
+    const contact = mockInsert("contact-id");
+    const audit = {
+      insert: vi.fn().mockRejectedValue(new Error("network down")),
+    };
+    from.mockReturnValueOnce(contact).mockReturnValueOnce(audit);
+
+    const result = await createContactSubmission({
+      name: "Ana",
+      email: "ana@example.com",
+      message: "Necesito ayuda con el portal",
+    });
+
+    expect(result).toEqual({ id: "contact-id" });
+    expect(logErrorMock).toHaveBeenCalledWith(
+      "[portal-submissions] audit failed",
+      {
+        submissionType: "contact",
+        submissionId: "contact-id",
+        error: "network down",
+      },
+    );
   });
 
   it("propagates persistence errors", async () => {

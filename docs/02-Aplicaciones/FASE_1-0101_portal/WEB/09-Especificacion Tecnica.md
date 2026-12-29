@@ -9,7 +9,7 @@ type: app-tech-spec
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-05-08
+updated: 2026-12-29
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -32,11 +32,12 @@ related:
 
 ## Modelos de datos
 
-- Modelo 1: catálogo de aplicaciónes manual en `src/content/apps-catalog/` con frontmatter versionado (`slug`, `name`, `resume`, `category`, `status`) y cuerpo Markdown por app.
+- Modelo 1: catálogo de aplicaciónes manual en `src/content/apps-catalog/` con frontmatter versionado (`slug`, `name`, `resume`, `category`, `status`) y cuerpo Markdown por app. `category` se valida con `z.enum` contra las categorías canónicas de `src/lib/catalog-categories.ts`; `groupCatalogEntries` agrupa en el orden editorial y falla explícitamente ante una categoría desconocida en lugar de ocultar la app. Chatbot pertenece a `herramienta`.
 - Modelo 2: novedades editoriales manuales en `src/content/novedades/` con frontmatter versionado (`titulo`, `slug`, `autor`, `fecha_creación`, `fecha_modificación`, `tags`) y cuerpo Markdown.
 - Modelo 3: modelos de envíos (`portal_contact_requests`, `portal_feedback_items`) y auditoría de procesamiento (`portal_submission_audit`).
 - La escritura de los modelos de envíos se realiza únicamente desde endpoints server-side mediante `SUPABASE_SERVICE_ROLE_KEY`; las claves privilegiadas nunca se exponen al navegador.
 - El catálogo y las novedades continúan siendo contenido versionado en Git durante el MVP; `portal_app_registry` queda reservado para una futura necesidad de administración operativa y no se usa como segunda fuente de verdad.
+- El enlace de ayuda por WhatsApp del detalle de app se construye con `buildWhatsAppHelpHref` (`src/lib/whatsapp.ts`): normaliza el número a dígitos e interpola el nombre de la app antes de codificar el mensaje una sola vez.
 
 ## Endpoints (si aplica)
 
@@ -47,7 +48,7 @@ related:
 | POST   | `/api/feedback` | Recibir ideas, sugerencias o feedback general.                                                 |
 | GET    | `/api/health`   | Exponer salud básica y versión desplegada del portal.                                          |
 
-Los endpoints de escritura persisten primero el envío y su evento `created` en `portal_submission_audit`. Un resultado exitoso sólo se devuelve después de completar ambas operaciones. Resend se ejecuta como notificación opcional posterior y no reemplaza la persistencia.
+Los endpoints de escritura persisten primero el envío principal (`portal_contact_requests` o `portal_feedback_items`), que es la fuente de verdad de la respuesta. El evento `created` en `portal_submission_audit` y la notificación por Resend se ejecutan después como operaciones best-effort: si fallan, se registra un log con `submissionId` y el envío igual responde éxito. Solo un fallo de persistencia devuelve error. `/api/health` expone `version` leída de `package.json` mediante `src/lib/version.ts` tanto en `200 ok` como en `503 degraded`.
 
 El catálogo y las novedades del MVP pueden renderizarse directamente desde archivos locales sin endpoint dedicado adicional, salvo que en implementación se justifique exponer rutas de lectura internas.
 

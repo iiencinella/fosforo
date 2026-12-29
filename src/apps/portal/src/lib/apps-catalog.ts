@@ -1,61 +1,17 @@
-import type { CollectionEntry } from "astro:content";
+import {
+  CATEGORY_ORDER,
+  getCategoryDescription,
+  getCategoryLabel,
+  getCategoryRank,
+  isCatalogCategory,
+  type CatalogCategory,
+} from "./catalog-categories";
 
-export const CATEGORY_ORDER = [
-  "contenido",
-  "formación",
-  "comúnidad",
-  "servicio",
-  "herramienta",
-] as const;
+export * from "./catalog-categories";
 
-export const CATEGORY_LABELS: Record<(typeof CATEGORY_ORDER)[number], string> =
-  {
-    contenido: "Contenido",
-    formación: "Formación",
-    comúnidad: "Comunidad",
-    servicio: "Servicio",
-    herramienta: "Herramienta",
-  };
-
-export const CATEGORY_DESCRIPTIONS: Record<
-  (typeof CATEGORY_ORDER)[number],
-  string
-> = {
-  contenido:
-    "Recursos para leer, rezar y descubrir contenidos que acompanan la vida diaria de la fe.",
-  formación:
-    "Propuestas para aprender, profundizar y crecer con mas claridad en el camino espiritual.",
-  comúnidad:
-    "Experiencias pensadas para conectar personas, grupos y espacios de participación compartida.",
-  servicio:
-    "Herramientas orientadas a resolver necesidades concretas con cercania, cuidado y acompanamiento.",
-  herramienta:
-    "Puertas de acceso y apoyos practicos para recorrer mejor todo el ecosistema Fósforo.",
-};
-
-export function getCategoryRank(category: string): number {
-  const rank = CATEGORY_ORDER.indexOf(
-    category as (typeof CATEGORY_ORDER)[number],
-  );
-  return rank === -1 ? CATEGORY_ORDER.length : rank;
-}
-
-export function getCategoryLabel(category: string): string {
-  return (
-    CATEGORY_LABELS[category as (typeof CATEGORY_ORDER)[number]] ?? category
-  );
-}
-
-export function getCategoryDescription(category: string): string {
-  return (
-    CATEGORY_DESCRIPTIONS[category as (typeof CATEGORY_ORDER)[number]] ??
-    "Aplicaciones relaciónadas dentro del ecosistema Fósforo."
-  );
-}
-
-export function sortAppsCatalogEntries(
-  entries: CollectionEntry<"appsCatalog">[],
-) {
+export function sortAppsCatalogEntries<
+  T extends { data: { category: string; name: string } },
+>(entries: readonly T[]): T[] {
   return [...entries].sort((a, b) => {
     const rankDiff =
       getCategoryRank(a.data.category) - getCategoryRank(b.data.category);
@@ -64,5 +20,46 @@ export function sortAppsCatalogEntries(
     }
 
     return a.data.name.localeCompare(b.data.name, "es");
+  });
+}
+
+export type CatalogGroup<T> = {
+  key: CatalogCategory;
+  label: string;
+  description: string;
+  apps: T[];
+};
+
+export function groupCatalogEntries<T extends { categoryKey: string }>(
+  entries: readonly T[],
+): CatalogGroup<T>[] {
+  const groups = new Map<CatalogCategory, T[]>(
+    CATEGORY_ORDER.map((category) => [category, []] as const),
+  );
+
+  for (const entry of entries) {
+    if (!isCatalogCategory(entry.categoryKey)) {
+      throw new Error(
+        `Categoría de catálogo desconocida: "${entry.categoryKey}". Debe declararse en CATEGORY_ORDER.`,
+      );
+    }
+
+    groups.get(entry.categoryKey)?.push(entry);
+  }
+
+  return CATEGORY_ORDER.flatMap((category) => {
+    const apps = groups.get(category) ?? [];
+    if (apps.length === 0) {
+      return [];
+    }
+
+    return [
+      {
+        key: category,
+        label: getCategoryLabel(category),
+        description: getCategoryDescription(category),
+        apps,
+      },
+    ];
   });
 }
