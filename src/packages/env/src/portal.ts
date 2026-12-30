@@ -4,6 +4,8 @@ export type PortalEnv = {
   whatsappNumber: string;
   resendApiKey: string;
   feedbackEmailTo: string;
+  emailFrom: string;
+  rateLimitHashSecret: string;
 };
 
 export function getPortalEnv(): PortalEnv {
@@ -11,8 +13,16 @@ export function getPortalEnv(): PortalEnv {
     readEnv("PUBLIC_PORTAL_WHATSAPP_NUMBER") || "543434708954";
   const resendApiKey = readEnv("RESEND_API_KEY");
   const feedbackEmailTo = readEnv("FEEDBACK_EMAIL_TO");
+  const emailFrom = readEnv("PORTAL_EMAIL_FROM");
+  const rateLimitHashSecret = readEnv("PORTAL_RATE_LIMIT_HASH_SECRET");
 
-  return { whatsappNumber, resendApiKey, feedbackEmailTo };
+  return {
+    whatsappNumber,
+    resendApiKey,
+    feedbackEmailTo,
+    emailFrom,
+    rateLimitHashSecret,
+  };
 }
 
 export function requirePortalEnv(): PortalEnv {
@@ -20,6 +30,14 @@ export function requirePortalEnv(): PortalEnv {
     readEnv("PUBLIC_PORTAL_WHATSAPP_NUMBER") || "543434708954";
   const resendApiKey = requireEnv("RESEND_API_KEY");
   const feedbackEmailTo = requireEnv("FEEDBACK_EMAIL_TO");
+  const emailFrom = requireEnv("PORTAL_EMAIL_FROM");
+  const rateLimitHashSecret = requireEnv("PORTAL_RATE_LIMIT_HASH_SECRET");
 
-  return { whatsappNumber, resendApiKey, feedbackEmailTo };
+  return {
+    whatsappNumber,
+    resendApiKey,
+    feedbackEmailTo,
+    emailFrom,
+    rateLimitHashSecret,
+  };
 }

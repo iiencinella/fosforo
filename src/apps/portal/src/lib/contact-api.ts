@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { log } from "@/lib/log";
 import { createContactSubmission } from "@/lib/submissions";
-import { getIp, isRateLimited } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   PORTAL_ERROR_CODES,
   errorResponse,
@@ -62,10 +62,10 @@ function buildContactEmailHtml(payload: {
 
 export async function handleContactPost(request: Request): Promise<Response> {
   try {
-    const ip = getIp(request);
-    if (isRateLimited(ip)) {
+    const rateLimit = await checkRateLimit({ request });
+    if (!rateLimit.allowed) {
       return isJsonRequest(request)
-        ? rateLimitJsonError()
+        ? rateLimitJsonError(rateLimit.retryAfterSeconds)
         : errorResponse(request, "/contacto", PORTAL_ERROR_CODES.rateLimited);
     }
 
@@ -109,7 +109,6 @@ export async function handleContactPost(request: Request): Promise<Response> {
       await sendPortalEmail({
         logTag: "portal-contact",
         logLabel: "Mensaje",
-        from: "Contacto Portal <onboarding@resend.dev>",
         subject: `[Contacto] ${name}`,
         html: buildContactEmailHtml({ name, email, message }),
         submissionId,
@@ -181,7 +180,6 @@ export async function handleContactPost(request: Request): Promise<Response> {
     await sendPortalEmail({
       logTag: "portal-contact",
       logLabel: "Mensaje",
-      from: "Contacto Portal <onboarding@resend.dev>",
       subject: `[Contacto] ${name}`,
       html: buildContactEmailHtml({ name, email, message }),
       submissionId,

@@ -8,7 +8,7 @@ type: app-frd
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-30
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/08-FRD-Maestro|FRD Maestro]]"
@@ -35,27 +35,28 @@ related:
 
 ## 3. Reglas de negocio
 
-| ID                 | Regla                                                                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción.                               |
-| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                                                    |
-| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                                              |
-| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                                              |
-| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                       |
-| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                  |
-| RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; sin aceptación no se persiste el envío. |
+| ID                 | Regla                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción.                                                                     |
+| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                                                                                          |
+| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                                                                                    |
+| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                                                                                    |
+| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                                                             |
+| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                                                        |
+| RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; sin aceptación no se persiste el envío.                                       |
+| RB-0101-PORTAL-008 | Los endpoints de escritura comparten un cupo de 5 solicitudes/min por IP con ventana fija de 60 s; si falta IP válida usan un bucket global de 20/min y si el store falla aplican un fallback local acotado. |
 
 ## 4. Validaciónes y errores esperados
 
-| Contexto                     | Validación                                                                                                  | Error                                                                                                                                                  |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Catálogo de apps             | Cada app debe incluir `slug`, `name`, `resume`, `category` y `status` en frontmatter versionado.            | `PORTAL_APPS_INVALID_DATA` - El catálogo no pudo renderizarse por datos incompletos.                                                                   |
-| Novedades                    | Sólo se renderizan posteos con `fecha_creación` <= fecha local del dispositivo del visitante.               | `PORTAL_NEWS_NOT_PUBLISHED_YET` - La novedad aún no está publicada para tu fecha.                                                                      |
-| Formulario de contacto       | `nombre`, `email`, `mensaje` y `privacidad` son obligatorios.                                               | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                       |
-| Feedback general             | `nombre`, `contact_channel`, `categoria`, `mensaje` (mínimo 20 caracteres) y `privacidad` son obligatorios. | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                       |
-| Sección para desarrolladores | Debe exponer repositorio, expectativas mínimas de contribución y referencia al flujo de PR.                 | `PORTAL_DEV_GUIDE_UNAVAILABLE` - No se pudo cargar la guía de contribución técnica.                                                                    |
-| Envíos públicos              | Se valida rate limiting y anti spam antes de persistir.                                                     | `PORTAL_RATE_LIMITED` (429) con `Retry-After` y `retryAfterSeconds`; mensaje: "Recibimos varios envíos seguidos. Esperá un minuto y volvé a intentar." |
-| Persistencia de envíos       | La fila principal del envío es la fuente de verdad; auditoría y email son best-effort.                      | `PORTAL_PERSISTENCE_ERROR` (503) solo si falla guardar; `PORTAL_UNEXPECTED_ERROR` (500) ante fallo no controlado.                                      |
+| Contexto                     | Validación                                                                                                                                                        | Error                                                                                                                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catálogo de apps             | Cada app debe incluir `slug`, `name`, `resume`, `category` y `status` en frontmatter versionado.                                                                  | `PORTAL_APPS_INVALID_DATA` - El catálogo no pudo renderizarse por datos incompletos.                                                                                                            |
+| Novedades                    | Sólo se renderizan posteos con `fecha_creación` <= fecha local del dispositivo del visitante.                                                                     | `PORTAL_NEWS_NOT_PUBLISHED_YET` - La novedad aún no está publicada para tu fecha.                                                                                                               |
+| Formulario de contacto       | `nombre`, `email`, `mensaje` y `privacidad` son obligatorios.                                                                                                     | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                                                                |
+| Feedback general             | `nombre`, `contact_channel`, `categoria`, `mensaje` (mínimo 20 caracteres) y `privacidad` son obligatorios.                                                       | `PORTAL_VALIDATION_ERROR` (400) con `fieldErrors` y copy amigable; `PORTAL_INVALID_REQUEST` (400) si el cuerpo no se puede leer.                                                                |
+| Sección para desarrolladores | Debe exponer repositorio, expectativas mínimas de contribución y referencia al flujo de PR.                                                                       | `PORTAL_DEV_GUIDE_UNAVAILABLE` - No se pudo cargar la guía de contribución técnica.                                                                                                             |
+| Envíos públicos              | Se valida rate limit distribuido (5/min por IP en ventana fija de 60 s) y anti spam antes de persistir; IP hasheada con HMAC y bucket global para IP desconocida. | `PORTAL_RATE_LIMITED` (429) con `Retry-After` y `retryAfterSeconds` reales; mensaje: "Recibimos varios envíos seguidos. Esperá un minuto y volvé a intentar." En HTML: `303` a `?error=limite`. |
+| Persistencia de envíos       | La fila principal del envío es la fuente de verdad; auditoría y email son best-effort.                                                                            | `PORTAL_PERSISTENCE_ERROR` (503) solo si falla guardar; `PORTAL_UNEXPECTED_ERROR` (500) ante fallo no controlado.                                                                               |
 
 Nota de homologación: los códigos anteriores `PORTAL_CONTACT_INVALID_INPUT` y `PORTAL_FEEDBACK_INVALID_INPUT` quedan reemplazados por `PORTAL_VALIDATION_ERROR`; la validación por campo se expone en `fieldErrors` y los detalles técnicos solo se registran en logs del servidor.
 

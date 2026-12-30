@@ -9,7 +9,7 @@ type: app-tech-spec
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-30
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -34,7 +34,10 @@ related:
 
 - Modelo 1: catálogo de aplicaciónes manual en `src/content/apps-catalog/` con frontmatter versionado (`slug`, `name`, `resume`, `category`, `status`) y cuerpo Markdown por app. `category` se valida con `z.enum` contra las categorías canónicas de `src/lib/catalog-categories.ts`; `groupCatalogEntries` agrupa en el orden editorial y falla explícitamente ante una categoría desconocida en lugar de ocultar la app. Chatbot pertenece a `herramienta`.
 - Modelo 2: novedades editoriales manuales en `src/content/novedades/` con frontmatter versionado (`titulo`, `slug`, `autor`, `fecha_creación`, `fecha_modificación`, `tags`) y cuerpo Markdown.
-- Modelo 3: modelos de envíos (`portal_contact_requests`, `portal_feedback_items`) y auditoría de procesamiento (`portal_submission_audit`).
+- Modelo 3: modelos de envíos (`portal_contact_requests`, `portal_feedback_items`), auditoría de procesamiento (`portal_submission_audit`) y rate limit distribuido (`portal_rate_limits` con `rate_key`, `window_started_at`, `request_count`, `updated_at`).
+- El rate limit usa la RPC `check_portal_rate_limit` con lock de fila, ventana fija de 60 s y cupo compartido de 5/min por IP para `/api/contact`, `/api/v1/contact` y `/api/feedback`; la IP se guarda como HMAC-SHA256 con `PORTAL_RATE_LIMIT_HASH_SECRET` y nunca en claro. IP ausente/inválida usa el bucket global `portal:submissions:unknown` (20/min); si la RPC falla se usa un fallback local acotado con TTL.
+- `pg_cron` habilita dos jobs: limpieza de `portal_rate_limits` cada 15 min (filas de más de 1 h) y purga diaria de envíos y auditoría con más de 12 meses.
+- Variables de entorno nuevas del portal: `PORTAL_EMAIL_FROM` (remitente verificado de Resend) y `PORTAL_RATE_LIMIT_HASH_SECRET` (secreto server-only para HMAC de IP).
 - La escritura de los modelos de envíos se realiza únicamente desde endpoints server-side mediante `SUPABASE_SERVICE_ROLE_KEY`; las claves privilegiadas nunca se exponen al navegador.
 - El catálogo y las novedades continúan siendo contenido versionado en Git durante el MVP; `portal_app_registry` queda reservado para una futura necesidad de administración operativa y no se usa como segunda fuente de verdad.
 - El enlace de ayuda por WhatsApp del detalle de app se construye con `buildWhatsAppHelpHref` (`src/lib/whatsapp.ts`): normaliza el número a dígitos e interpola el nombre de la app antes de codificar el mensaje una sola vez.
@@ -66,13 +69,13 @@ Los endpoints de escritura persisten primero el envío principal (`portal_contac
 }
 ```
 
-| Codigo                     | HTTP | Cuando                                         | Extras                             |
-| -------------------------- | ---- | ---------------------------------------------- | ---------------------------------- |
-| `PORTAL_VALIDATION_ERROR`  | 400  | Falla validación de campos (incluye `privacy`) | `fieldErrors` por campo            |
-| `PORTAL_INVALID_REQUEST`   | 400  | JSON malformado o cuerpo ilegible              | —                                  |
-| `PORTAL_RATE_LIMITED`      | 429  | Límite de envíos excedido                      | `Retry-After`, `retryAfterSeconds` |
-| `PORTAL_PERSISTENCE_ERROR` | 503  | No se pudo guardar el envío                    | —                                  |
-| `PORTAL_UNEXPECTED_ERROR`  | 500  | Error no controlado                            | —                                  |
+| Codigo                     | HTTP | Cuando                                         | Extras                                    |
+| -------------------------- | ---- | ---------------------------------------------- | ----------------------------------------- |
+| `PORTAL_VALIDATION_ERROR`  | 400  | Falla validación de campos (incluye `privacy`) | `fieldErrors` por campo                   |
+| `PORTAL_INVALID_REQUEST`   | 400  | JSON malformado o cuerpo ilegible              | —                                         |
+| `PORTAL_RATE_LIMITED`      | 429  | Límite de envíos excedido (5/min por IP)       | `Retry-After`, `retryAfterSeconds` reales |
+| `PORTAL_PERSISTENCE_ERROR` | 503  | No se pudo guardar el envío                    | —                                         |
+| `PORTAL_UNEXPECTED_ERROR`  | 500  | Error no controlado                            | —                                         |
 
 - Los detalles técnicos (Zod, Supabase, Resend) solo se escriben en logs del servidor; nunca se envían al cliente.
 - Las ramas HTML sin JavaScript no devuelven texto plano: redirigen con `303` a `/contacto?ok=1` o `/feedback?ok=1` y, ante error, a `?error=validacion|limite|persistencia|inesperado`. Las páginas `/contacto` y `/feedback` usan `prerender = false` para leer el parámetro en servidor y renderizar el aviso.
@@ -89,7 +92,7 @@ La colaboración técnica del MVP no requiere endpoint propio: el portal debe en
 - Navegación principal: landing con acceso visible a catálogo, novedades, soporte y colaboración, reutilizando shell del ecosistema y patrón móvil con hamburguesa.
 - Estados de interfaz (loading/empty/error/success): skeleton, vacío informativo, error recuperable y confirmación breve coherentes con el ecosistema. En formularios, el botón se deshabilita y muestra "Enviando tu mensaje..." mientras procesa.
 - Formularios (`PortalContactForm` y `PortalFeedbackForm` en `@repo/ui`): checkbox de privacidad visible, obligatorio y vacío por defecto; label de consentimiento y texto cercano con enlace a `/privacidad`; `autocomplete` en nombre, apellido, email y medio de contacto; conservación de valores al fallar; errores por campo con `aria-invalid`, `aria-describedby`, foco en el primer campo inválido y anuncio con `role="alert"`/`aria-live`; éxito anunciado con `role="status"`/`aria-live="polite"`.
-- Aviso de privacidad: página `/privacidad` (`src/pages/privacidad.astro`) enlazada desde ambos formularios y el footer compartido (`EcosystemFooter` con prop opcional `links`). Detalla responsable, datos recopilados y finalidad, obligatoriedad, consentimiento, destinatarios (Supabase, Resend, Vercel y reenvío de la casilla `contacto@fosforo.com.ar` a Outlook/Microsoft), conservación de hasta 12 meses, seguridad, ausencia de cookies de analítica y almacenamiento local de tema.
-- Deudas legales/operativas del aviso: falta publicar el domicilio del responsable (art. 6 de la Ley 25.326) y automatizar la eliminación de envíos a los 12 meses. La página final no incluye una sección de derechos ni la leyenda de autoridad de control de la AAIP; hasta implementar la purga, el plazo debe considerarse una obligación operativa pendiente.
+- Aviso de privacidad: página `/privacidad` (`src/pages/privacidad.astro`) enlazada desde ambos formularios y el footer compartido (`EcosystemFooter` con prop opcional `links`). Detalla responsable, datos recopilados y finalidad (incluida la IP seudonimizada con hash para rate limit), obligatoriedad, consentimiento, destinatarios (Supabase, Resend, Vercel y reenvío de la casilla `contacto@fosforo.com.ar` a Outlook/Microsoft), conservación de hasta 12 meses, seguridad, ausencia de cookies de analítica y almacenamiento local de tema.
+- Deudas legales/operativas del aviso: falta publicar el domicilio del responsable (art. 6 de la Ley 25.326) y la página final no incluye una sección de derechos ni la leyenda de autoridad de control de la AAIP. La purga de envíos a 12 meses ya está programada con `pg_cron` en la migración `202612300001_portal_rate_limits_retention.sql`.
 - Error pages: la experiencia pública incluye `src/pages/404.astro` con shell compartido, CTAs de recuperación y acceso directo a inicio, catálogo, novedades y contacto.
 - Accesibilidad base: foco visible, navegación por teclado, labels explícitos en formularios, contraste AA y soporte a `prefers-reduced-motion`.

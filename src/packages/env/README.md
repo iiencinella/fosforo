@@ -25,18 +25,18 @@ import { getPortalEnv } from "@repo/env";
 import { isProduction } from "@repo/env";
 ```
 
-| Getter                        | Variables que resuelve                                                                                     | Requiere             |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
-| `getSupabaseEnv()`            | `SUPABASE_URL` / `PUBLIC_SUPABASE_URL` + `SUPABASE_ANON_KEY` / `SUPABASE_KEY` / `PUBLIC_SUPABASE_ANON_KEY` | Sí                   |
-| `getSupabaseFullEnv()`        | Todo lo anterior + `SUPABASE_SERVICE_ROLE_KEY`                                                             | Sí                   |
-| `getSupabaseServiceRoleKey()` | Solo `SUPABASE_SERVICE_ROLE_KEY`                                                                           | Sí                   |
-| `readSupabaseEnv()`           | Mismas vars que `getSupabaseEnv()`                                                                         | No (devuelve `null`) |
-| `getAdminEnv()`               | `ADMIN_SESSION_COOKIE`, `ADMIN_SESSION_MAX_AGE_SECONDS`, `ADMIN_ALLOWED_EMAIL_DOMAIN` (todas con fallback) | No                   |
-| `requireAdminEnv()`           | Mismas vars que `getAdminEnv()`                                                                            | Sí                   |
-| `getBibliaEnv()`              | `BIBLIA_INTERNAL_INGESTION_KEY`                                                                            | No (devuelve `null`) |
-| `requireBibliaEnv()`          | Mismas vars que `getBibliaEnv()`                                                                           | Sí                   |
-| `getPortalEnv()`              | `PUBLIC_PORTAL_WHATSAPP_NUMBER` (con fallback)                                                             | No                   |
-| `isProduction()`              | `NODE_ENV === "production"`                                                                                | No                   |
+| Getter                        | Variables que resuelve                                                                                                                      | Requiere             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `getSupabaseEnv()`            | `SUPABASE_URL` / `PUBLIC_SUPABASE_URL` + `SUPABASE_ANON_KEY` / `SUPABASE_KEY` / `PUBLIC_SUPABASE_ANON_KEY`                                  | Sí                   |
+| `getSupabaseFullEnv()`        | Todo lo anterior + `SUPABASE_SERVICE_ROLE_KEY`                                                                                              | Sí                   |
+| `getSupabaseServiceRoleKey()` | Solo `SUPABASE_SERVICE_ROLE_KEY`                                                                                                            | Sí                   |
+| `readSupabaseEnv()`           | Mismas vars que `getSupabaseEnv()`                                                                                                          | No (devuelve `null`) |
+| `getAdminEnv()`               | `ADMIN_SESSION_COOKIE`, `ADMIN_SESSION_MAX_AGE_SECONDS`, `ADMIN_ALLOWED_EMAIL_DOMAIN` (todas con fallback)                                  | No                   |
+| `requireAdminEnv()`           | Mismas vars que `getAdminEnv()`                                                                                                             | Sí                   |
+| `getBibliaEnv()`              | `BIBLIA_INTERNAL_INGESTION_KEY`                                                                                                             | No (devuelve `null`) |
+| `requireBibliaEnv()`          | Mismas vars que `getBibliaEnv()`                                                                                                            | Sí                   |
+| `getPortalEnv()`              | `PUBLIC_PORTAL_WHATSAPP_NUMBER` (con fallback), `RESEND_API_KEY`, `FEEDBACK_EMAIL_TO`, `PORTAL_EMAIL_FROM`, `PORTAL_RATE_LIMIT_HASH_SECRET` | No                   |
+| `isProduction()`              | `NODE_ENV === "production"`                                                                                                                 | No                   |
 
 ## Schemas Zod
 

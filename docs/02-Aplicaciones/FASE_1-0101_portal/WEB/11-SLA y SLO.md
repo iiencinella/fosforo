@@ -9,7 +9,7 @@ type: app-sla-slo
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-05-08
+updated: 2026-12-30
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -47,4 +47,5 @@ related:
 
 - Dashboard principal: pendiente de configurar en staging/producción; `/api/health` ya comprueba la conectividad de Supabase.
 - Alertas P1/P2: pendientes de definir; mínimo requerido sobre caída total, submit fallido y degradación severa.
+- Rate limit: depende de Supabase Postgres y `pg_cron`; si el RPC falla, el fallback local acotado mantiene protección básica y se emite log de error. El store es una dependencia de disponibilidad para los POST, aunque su falla no impide la respuesta exitosa si la persistencia sigue operativa.
 - Owner de guardia: Iván Ezequiel Iencinella

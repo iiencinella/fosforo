@@ -8,7 +8,7 @@ type: app-srs
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-30
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/07-SRS-Maestro|SRS Maestro]]"
@@ -64,23 +64,24 @@ Definir los requisitos verificables del portal web que actúa como punto de entr
 
 ## 6. Integraciónes
 
-| ID                 | Integración                              | Contrato                                                                                      | Version |
-| ------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------------- | ------- |
-| IR-0101-PORTAL-001 | Archivos versionados del portal          | Catálogo y novedades manuales en `src/content/` o estructura equivalente dentro del workspace | v1      |
-| IR-0101-PORTAL-002 | Supabase PostgreSQL                      | Persistencia de envíos y trazabilidad operativa                                               | v1      |
-| IR-0101-PORTAL-003 | Vercel                                   | Despliegue web y ejecución de endpoints Astro                                                 | v1      |
-| IR-0101-PORTAL-004 | Sistema de observabilidad del ecosistema | Logs y eventos mínimos compatibles con la capacidad transversal de auditoría                  | v1      |
+| ID                 | Integración                              | Contrato                                                                                                   | Version |
+| ------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------- |
+| IR-0101-PORTAL-001 | Archivos versionados del portal          | Catálogo y novedades manuales en `src/content/` o estructura equivalente dentro del workspace              | v1      |
+| IR-0101-PORTAL-002 | Supabase PostgreSQL                      | Persistencia de envíos, rate limit distribuido, trazabilidad operativa y tareas de retención vía `pg_cron` | v1      |
+| IR-0101-PORTAL-003 | Vercel                                   | Despliegue web y ejecución de endpoints Astro                                                              | v1      |
+| IR-0101-PORTAL-004 | Sistema de observabilidad del ecosistema | Logs y eventos mínimos compatibles con la capacidad transversal de auditoría                               | v1      |
 
 ## 7. Criterios de aceptación
 
-| ID                 | Criterio                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                           |
-| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                  |
-| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                 |
-| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                  |
-| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                           |
-| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript. |
+| ID                 | Criterio                                                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                                                                   |
+| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                                                          |
+| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                                                         |
+| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                                                          |
+| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                                                                   |
+| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript.                                         |
+| CA-0101-PORTAL-007 | Los endpoints de escritura comparten un límite distribuido de 5 solicitudes/min por IP, responden `429` con `Retry-After` y degradan a un fallback local acotado si el store falla. |
 
 ## 8. Trazabilidad PRD -> SRS
 
