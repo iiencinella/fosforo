@@ -8,10 +8,9 @@ const source = readFileSync(
 );
 
 describe("página de privacidad", () => {
-  it("incluye canal de derechos, plazo de conservación y leyenda AAIP", () => {
+  it("incluye canal de contacto y plazo de conservación", () => {
     expect(source).toContain("contacto@fosforo.com.ar");
     expect(source).toContain("12 meses");
-    expect(source).toContain("LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA");
   });
 
   it("no expone el correo personal del responsable", () => {

@@ -43,7 +43,7 @@ related:
 | TC-0101-PORTAL-010 | UC-0101-PORTAL-001                                          | Unitario            | `whatsapp.test.ts`                                                 | Aprobado: codificación única y normalización del número                                                                     |
 | TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                                         | Unitario            | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`       | Aprobado: fallos de auditoría/email no revierten el envío                                                                   |
 | TC-0101-PORTAL-012 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, NFR-0101-PORTAL-004 | DOM                 | `portal-forms.test.tsx`                                            | Aprobado: checkbox de privacidad visible, errores accesibles, foco inicial, éxito/limpieza y banners iniciales              |
-| TC-0101-PORTAL-013 | FR-0101-PORTAL-011                                          | Unitario            | `privacidad.test.ts`                                               | Aprobado: canal `contacto@fosforo.com.ar`, plazo de 12 meses, leyenda AAIP y no exposición del correo personal              |
+| TC-0101-PORTAL-013 | FR-0101-PORTAL-011                                          | Unitario            | `privacidad.test.ts`                                               | Aprobado: canal `contacto@fosforo.com.ar`, plazo de 12 meses y no exposición del correo personal                            |
 
 ### 3.1 Suite actual
 
