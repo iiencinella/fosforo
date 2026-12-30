@@ -2,8 +2,12 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import { PortalContactForm } from "@repo/ui";
+import { PortalContactForm, getPortalFormBanner } from "@repo/ui";
 import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
+
+export const prerender = false;
+
+const initialBanner = getPortalFormBanner("contact", Astro.url.searchParams);
 ---
 
 <BaseLayout title="Contacto · Portal Fósforo" description="Canal de contacto y soporte inicial del portal.">
@@ -16,7 +20,7 @@ import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
           description="Escribinos para soporte, consultas o colaboración general sobre el ecosistema."
         />
         <div class="mt-24 mw-640">
-          <PortalContactForm client:load />
+          <PortalContactForm client:load initialBanner={initialBanner} />
         </div>
       </div>
     </div>

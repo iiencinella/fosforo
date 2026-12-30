@@ -1,64 +1,53 @@
 import { z } from "zod";
-import { Resend } from "resend";
-import { getPortalEnv } from "@repo/env";
 import { log } from "@/lib/log";
-import { getIp, isRateLimited } from "@/lib/rate-limit";
 import { createContactSubmission } from "@/lib/submissions";
+import { getIp, isRateLimited } from "@/lib/rate-limit";
+import {
+  PORTAL_ERROR_CODES,
+  errorResponse,
+  formSuccessRedirect,
+  getFieldErrors,
+  isJsonRequest,
+  jsonError,
+  jsonResponse,
+  rateLimitJsonError,
+} from "@/lib/portal-api";
+import { escapeHtml, sendPortalEmail } from "@/lib/portal-email";
 
 const contactSchema = z.object({
-  name: z.string().min(1).max(100),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Ingresá tu nombre.")
+    .max(100, "El nombre puede tener hasta 100 caracteres."),
   email: z
     .string()
-    .max(120)
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Email invalido"),
-  message: z.string().min(1).max(1000),
-  privacy: z.union([z.literal(true), z.literal("true")]),
+    .trim()
+    .min(1, "Ingresá un email para que podamos responderte.")
+    .max(120, "El email puede tener hasta 120 caracteres.")
+    .regex(
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+      "Revisá el email. Debe tener el formato nombre@correo.com.",
+    ),
+  message: z
+    .string()
+    .trim()
+    .min(1, "Escribí tu consulta.")
+    .max(1000, "El mensaje puede tener hasta 1000 caracteres."),
+  privacy: z.preprocess(
+    (value) => (value === "true" || value === "on" ? true : value),
+    z.literal(true, {
+      error:
+        "Para enviar el formulario, tenés que aceptar el aviso de privacidad.",
+    }),
+  ),
 });
-
-function getFieldErrors(error: z.ZodError): Record<string, string[]> {
-  return error.issues.reduce<Record<string, string[]>>((acc, issue) => {
-    const key = typeof issue.path[0] === "string" ? issue.path[0] : "form";
-
-    if (!acc[key]) {
-      acc[key] = [];
-    }
-
-    acc[key].push(issue.message);
-    return acc;
-  }, {});
-}
-
-export function jsonResponse(
-  body: Record<string, unknown>,
-  status = 200,
-): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    },
-  });
-}
 
 function buildContactEmailHtml(payload: {
   name: string;
   email: string;
   message: string;
 }): string {
-  const escapeHtml = (value: string) =>
-    value.replace(
-      /[&<>"']/g,
-      (character) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[character] ?? character,
-    );
-
   return `
     <h2>Nuevo mensaje de contacto</h2>
     <table border="0" cellpadding="8" cellspacing="0" style="font-family:sans-serif">
@@ -71,84 +60,99 @@ function buildContactEmailHtml(payload: {
   `;
 }
 
-async function sendContactEmail(
-  payload: {
-    name: string;
-    email: string;
-    message: string;
-  },
-  submissionId: string,
-): Promise<void> {
+export async function handleContactPost(request: Request): Promise<Response> {
   try {
-    const env = getPortalEnv();
-    if (!env.resendApiKey || !env.feedbackEmailTo) {
-      log.warn(
-        "[portal-contact] Resend no configurado (falta RESEND_API_KEY o FEEDBACK_EMAIL_TO). Mensaje solo logueado.",
-        { submissionId },
-      );
-      return;
+    const ip = getIp(request);
+    if (isRateLimited(ip)) {
+      return isJsonRequest(request)
+        ? rateLimitJsonError()
+        : errorResponse(request, "/contacto", PORTAL_ERROR_CODES.rateLimited);
     }
 
-    const resend = new Resend(env.resendApiKey);
+    if (isJsonRequest(request)) {
+      let payload: unknown;
+      try {
+        payload = await request.json();
+      } catch {
+        return jsonError(PORTAL_ERROR_CODES.invalidRequest);
+      }
 
-    const { error } = await resend.emails.send({
-      from: "Contacto Portal <onboarding@resend.dev>",
-      to: [env.feedbackEmailTo],
-      subject: `[Contacto] ${payload.name}`,
-      html: buildContactEmailHtml(payload),
-    });
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        return jsonError(PORTAL_ERROR_CODES.invalidRequest);
+      }
 
-    if (error) {
-      log.error("[portal-contact] Error al enviar email:", {
+      const parsed = contactSchema.safeParse(payload);
+      if (!parsed.success) {
+        return jsonError(PORTAL_ERROR_CODES.validation, {
+          fieldErrors: getFieldErrors(parsed.error),
+        });
+      }
+
+      const { name, email, message } = parsed.data;
+
+      let submissionId: string;
+      try {
+        ({ id: submissionId } = await createContactSubmission({
+          name,
+          email,
+          message,
+        }));
+      } catch (error) {
+        log.error("[portal-contact] persistence failed", {
+          error: error instanceof Error ? error.message : "unknown_error",
+        });
+        return jsonError(PORTAL_ERROR_CODES.persistence);
+      }
+
+      log.info("[portal-contact] submission persisted", { submissionId });
+
+      await sendPortalEmail({
+        logTag: "portal-contact",
+        logLabel: "Mensaje",
+        from: "Contacto Portal <onboarding@resend.dev>",
+        subject: `[Contacto] ${name}`,
+        html: buildContactEmailHtml({ name, email, message }),
         submissionId,
-        error: error.message,
+      });
+
+      return jsonResponse({
+        success: true,
+        message:
+          "¡Listo! Recibimos tu mensaje. Te vamos a responder al email que nos dejaste.",
       });
     }
-  } catch (error) {
-    log.error("[portal-contact] Error inesperado al enviar email", {
-      submissionId,
-      error: error instanceof Error ? error.message : "unknown_error",
-    });
-  }
-}
 
-export async function handleContactPost(request: Request): Promise<Response> {
-  const contentType = request.headers.get("content-type") || "";
-  const ip = getIp(request);
-  if (isRateLimited(ip)) {
-    return jsonResponse(
-      {
-        success: false,
-        message: "Demasiados intentos. Intenta nuevamente en un minuto.",
-      },
-      429,
-    );
-  }
-
-  if (contentType.includes("application/json")) {
-    let payload: unknown;
+    let form: FormData;
     try {
-      payload = await request.json();
+      form = await request.formData();
     } catch {
-      return jsonResponse(
-        {
-          success: false,
-          message: "Body JSON invalido",
-        },
-        400,
+      return errorResponse(
+        request,
+        "/contacto",
+        PORTAL_ERROR_CODES.invalidRequest,
       );
     }
+
+    const firstName = String(form.get("firstName") ?? "").trim();
+    const lastName = String(form.get("lastName") ?? "").trim();
+    const payload = {
+      name:
+        `${firstName} ${lastName}`.trim() ||
+        String(form.get("name") ?? "").trim(),
+      email: String(form.get("email") ?? "").trim(),
+      message:
+        String(form.get("message") ?? "").trim() ||
+        String(form.get("comment") ?? "").trim(),
+      privacy: String(form.get("privacy") ?? "").trim(),
+    };
 
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
-      const fieldErrors = getFieldErrors(parsed.error);
-      return jsonResponse(
-        {
-          success: false,
-          message: "Datos invalidos",
-          errors: fieldErrors,
-        },
-        400,
+      return errorResponse(
+        request,
+        "/contacto",
+        PORTAL_ERROR_CODES.validation,
+        getFieldErrors(parsed.error),
       );
     }
 
@@ -165,70 +169,31 @@ export async function handleContactPost(request: Request): Promise<Response> {
       log.error("[portal-contact] persistence failed", {
         error: error instanceof Error ? error.message : "unknown_error",
       });
-      return jsonResponse(
-        {
-          success: false,
-          message: "No pudimos registrar tu mensaje. Intenta nuevamente.",
-        },
-        503,
+      return errorResponse(
+        request,
+        "/contacto",
+        PORTAL_ERROR_CODES.persistence,
       );
     }
 
     log.info("[portal-contact] submission persisted", { submissionId });
 
-    await sendContactEmail({ name, email, message }, submissionId);
-
-    return jsonResponse({
-      success: true,
-      message: "Mensaje enviado correctamente.",
+    await sendPortalEmail({
+      logTag: "portal-contact",
+      logLabel: "Mensaje",
+      from: "Contacto Portal <onboarding@resend.dev>",
+      subject: `[Contacto] ${name}`,
+      html: buildContactEmailHtml({ name, email, message }),
+      submissionId,
     });
-  }
 
-  const form = await request.formData();
-  const firstName = String(form.get("firstName") ?? "").trim();
-  const lastName = String(form.get("lastName") ?? "").trim();
-  const payload = {
-    name:
-      `${firstName} ${lastName}`.trim() ||
-      String(form.get("name") ?? "").trim(),
-    email: String(form.get("email") ?? "").trim(),
-    message:
-      String(form.get("comment") ?? "").trim() ||
-      String(form.get("message") ?? "").trim(),
-    privacy: String(form.get("privacy") ?? "").trim(),
-  };
-
-  const parsed = contactSchema.safeParse(payload);
-  if (!parsed.success) {
-    return new Response("Datos invalidos", { status: 400 });
-  }
-
-  const { name, email, message } = parsed.data;
-
-  let submissionId: string;
-  try {
-    ({ id: submissionId } = await createContactSubmission({
-      name,
-      email,
-      message,
-    }));
+    return formSuccessRedirect("/contacto");
   } catch (error) {
-    log.error("[portal-contact] persistence failed", {
+    log.error("[portal-contact] unexpected error", {
       error: error instanceof Error ? error.message : "unknown_error",
     });
-    return new Response("No pudimos registrar tu mensaje", { status: 503 });
+    return errorResponse(request, "/contacto", PORTAL_ERROR_CODES.unexpected);
   }
-
-  log.info("[portal-contact] submission persisted", { submissionId });
-
-  await sendContactEmail({ name, email, message }, submissionId);
-
-  return new Response(null, {
-    status: 303,
-    headers: {
-      Location: "/contacto?ok=1",
-    },
-  });
 }
 
 export function handleContactGet(): Response {

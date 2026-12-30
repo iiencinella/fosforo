@@ -10,21 +10,21 @@ const journeyCopy: Record<
   colaborar: {
     title: "Ruta de colaboración",
     detail:
-      "Comparte en que area deseas aportar (contenido, desarrollo, diseno o comúnidad) y te conectamos con el equipo adecuado.",
-    nextStep: "Describe tu experiencia y disponibilidad en el formulario.",
+      "Compartí en qué área querés aportar (contenido, desarrollo, diseño o comunidad) y te conectamos con el equipo adecuado.",
+    nextStep: "Describí tu experiencia y disponibilidad en el formulario.",
   },
   feedback: {
     title: "Ruta de mejora",
     detail:
-      "Cuanto mas concreto sea tu comentario, mas rápido podemos convertirlo en mejoras para el portal y las aplicaciónes.",
-    nextStep: "Indica pagina, accion realizada y resultado esperado.",
+      "Cuanto más concreto sea tu comentario, más rápido podemos convertirlo en mejoras para el portal y las aplicaciones.",
+    nextStep: "Indicá página, acción realizada y resultado esperado.",
   },
   soporte: {
     title: "Ruta de soporte",
     detail:
       "Si algo no funciona, reportalo con el dispositivo y navegador para poder reproducir el problema.",
     nextStep:
-      "Comparte pasos para reproducir y si aparece un mensaje de error.",
+      "Compartí los pasos para reproducir y si aparece un mensaje de error.",
   },
 };
 
@@ -46,8 +46,8 @@ export function PortalEngagement() {
     <article className="card engagement-card" ref={rootRef}>
       <h3 className="card-title">Espacio interactivo</h3>
       <p className="app-desc">
-        Cuentanos que necesitas y te mostramos el mejor camino para participar
-        en Fósforo.
+        Contanos qué necesitás y te mostramos el mejor camino para participar en
+        Fósforo.
       </p>
 
       <form className="form" onSubmit={handleSubmit}>
@@ -64,7 +64,7 @@ export function PortalEngagement() {
         </div>
 
         <div className="form-row">
-          <label htmlFor="engagement-journey">Que quieres hacer hoy</label>
+          <label htmlFor="engagement-journey">Qué querés hacer hoy</label>
           <select
             id="engagement-journey"
             name="engagement-journey"

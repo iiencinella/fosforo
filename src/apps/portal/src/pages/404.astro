@@ -8,13 +8,13 @@ const attemptedPath = Astro.url.pathname !== "/404" ? Astro.url.pathname : null;
 const quickLinks = [
   {
     href: "/apps",
-    title: "Explorar aplicaciónes",
-    description: "Revisa el catalogo activo y entra a las experiencias disponibles del ecosistema.",
+    title: "Explorar aplicaciones",
+    description: "Revisá el catálogo activo y entrá a las experiencias disponibles del ecosistema.",
   },
   {
     href: "/novedades",
     title: "Ver novedades",
-    description: "Consulta avances, hitos y publicaciónes manuales del portal y sus apps relaciónadas.",
+    description: "Consultá avances, hitos y publicaciones manuales del portal y sus apps relacionadas.",
   },
   {
     href: "/contacto",
@@ -26,7 +26,7 @@ const quickLinks = [
 
 <BaseLayout
   title="404 · Portal Fósforo"
-  description="La pagina solicitada no existe o fue movida dentro del portal Fósforo."
+  description="La página solicitada no existe o fue movida dentro del portal Fósforo."
 >
   <SiteHeader />
 
@@ -37,9 +37,9 @@ const quickLinks = [
         <div class="not-found-grid">
           <div class="not-found-copy">
             <p class="not-found-code" aria-hidden="true">404</p>
-            <h1 class="section-title">Esta ruta no encontro hogar en el portal</h1>
+            <h1 class="section-title">Esta ruta no encontró hogar en el portal</h1>
             <p class="section-desc">
-              Puede que el enlace este desactualizado, la ruta haya cambiado o la pagina todavia no
+              Puede que el enlace esté desactualizado, la ruta haya cambiado o la página todavía no
               forme parte del MVP visible de Fósforo.
             </p>
 
@@ -53,17 +53,17 @@ const quickLinks = [
 
             <div class="not-found-actions">
               <a class="button" href="/">Volver al inicio</a>
-              <a class="button secondary" href="/apps">Ir al catalogo</a>
+              <a class="button secondary" href="/apps">Ir al catálogo</a>
             </div>
           </div>
 
           <aside class="not-found-aside" aria-label="Sugerencias de recuperación">
-            <h2 class="card-title">Que podes hacer ahora</h2>
+            <h2 class="card-title">Qué podés hacer ahora</h2>
             <ul class="not-found-list app-desc">
-              <li>Verificar si la URL se escribio correctamente.</li>
-              <li>Volver al inicio para retomar la navegación principal.</li>
-              <li>Entrar al catalogo o a novedades para encontrar la seccion buscada.</li>
-              <li>Contactarnos si llegaste desde un enlace roto.</li>
+              <li>Verificá si la URL se escribió correctamente.</li>
+              <li>Volvé al inicio para retomar la navegación principal.</li>
+              <li>Entrá al catálogo o a novedades para encontrar la sección buscada.</li>
+              <li>Contactanos si llegaste desde un enlace roto.</li>
             </ul>
           </aside>
         </div>
@@ -75,7 +75,7 @@ const quickLinks = [
             <h2 class="card-title">{item.title}</h2>
             <p class="app-desc">{item.description}</p>
             <p>
-              <a href={item.href}>Abrir seccion</a>
+              <a href={item.href}>Abrir sección</a>
             </p>
           </article>
         ))}

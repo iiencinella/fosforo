@@ -1,0 +1,159 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
+---
+
+<BaseLayout
+  title="Privacidad · Portal Fósforo"
+  description="Aviso de privacidad del Portal Fósforo: qué datos usamos, cómo los conservamos y cómo ejercer tus derechos."
+>
+  <SiteHeader />
+  <main class="section">
+    <div class="page">
+      <div class="mw-720">
+        <SectionIntro
+          title="Aviso de privacidad"
+          description="Cómo tratamos los datos personales que compartís en los formularios del Portal Fósforo."
+        />
+
+        <div class="privacy-content mt-24">
+          <section>
+            <h2 class="card-title">Responsable del tratamiento</h2>
+            <p>
+              El responsable del tratamiento de los datos recopilados en este
+              portal es Iván Ezequiel Iencinella, titular del proyecto Fósforo.
+              Podés comunicarte con él, escríbele a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Qué datos recopilamos y para qué</h2>
+            <p>
+              Usamos los datos que nos proporcionás únicamente para gestionar y
+              responder tu envío:
+            </p>
+            <ul>
+              <li>
+                <strong>Formulario de contacto:</strong> nombre, apellido, email
+                y mensaje. Los usamos para responder consultas, soporte o
+                propuestas de colaboración.
+              </li>
+              <li>
+                <strong>Formulario de feedback:</strong> nombre, email o medio
+                de contacto, categoría y mensaje. Los usamos para revisar,
+                clasificar y responder sugerencias.
+              </li>
+            </ul>
+            <p>
+              Los datos se registran en una base administrada por el responsable
+              y alojada en Supabase.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Obligatoriedad y consecuencias</h2>
+            <p>
+              Los campos de ambos formularios son obligatorios para poder
+              gestionar tu envío. Si no los proporcionás o los ingresás de forma
+              inexacta, no podremos procesar o responder tu consulta.
+            </p>
+            <p>
+              No solicitamos datos sensibles. Si decidís incluir datos sensibles
+              o de terceros en el mensaje, los usaremos solo para responder tu
+              consulta y los eliminaremos cuando ya no sean necesarios.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Consentimiento y finalidad</h2>
+            <p>
+              Al marcar la casilla de privacidad y enviar un formulario, prestás
+              tu consentimiento libre, expreso e informado para que Fósforo
+              trate tus datos con las finalidades indicadas. No usamos tus datos
+              para enviarte novedades, publicidad ni comunicaciones
+              comerciales.
+            </p>
+            <p>
+              Podés retirar tu consentimiento en cualquier momento escribiendo a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >. Esto no afecta el tratamiento que ya se hubiera realizado antes
+              del retiro.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Con quién compartimos los datos</h2>
+            <p>
+              Para operar el portal nos apoyamos en proveedores que actúan como
+              encargados del tratamiento:
+            </p>
+            <ul>
+              <li>
+                <strong>Supabase:</strong> almacenamiento de los envíos en la
+                base de datos.
+              </li>
+              <li>
+                <strong>Resend:</strong> envío de notificaciones por correo
+                electrónico.
+              </li>
+              <li>
+                <strong>Vercel:</strong> alojamiento del portal.
+              </li>
+            </ul>
+            <p>
+              El contenido del formulario —nombre, email o medio de contacto,
+              categoría cuando corresponde y mensaje— se envía por correo
+              electrónico a{" "}
+              <a href="mailto:contacto@fosforo.com.ar"
+                >contacto@fosforo.com.ar</a
+              >, que se reenvía a una casilla del responsable alojada en
+              Outlook/Microsoft.
+            </p>
+            <p>
+              Estos proveedores pueden procesar datos fuera de Argentina. No
+              vendemos ni cedemos tus datos a terceros con fines publicitarios.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cuánto tiempo los conservamos</h2>
+            <p>
+              Conservamos los envíos hasta 12 meses desde su recepción y luego
+              los eliminamos, salvo que una obligación legal requiera
+              conservarlos por más tiempo. Los registros técnicos de los
+              proveedores pueden conservarse según sus propios plazos de
+              seguridad.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cómo los protegemos</h2>
+            <p>
+              Usamos conexión cifrada HTTPS, acceso restringido a la base de
+              datos y credenciales de servicio solo del lado del servidor.
+              Ningún sistema es completamente seguro, pero adoptamos medidas
+              razonables para proteger la información.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="card-title">Cookies y almacenamiento local</h2>
+            <p>
+              Este sitio no usa cookies propias de analítica ni publicidad.
+              Guardamos tu preferencia de tema (claro u oscuro) en el
+              almacenamiento local de tu navegador; no la usamos para
+              identificarte ni para otros fines.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

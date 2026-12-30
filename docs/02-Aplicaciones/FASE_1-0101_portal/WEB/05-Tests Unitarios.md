@@ -29,25 +29,28 @@ related:
 
 ## 3. Matriz de pruebas
 
-| ID                 | Requisito trazado                       | Tipo                     | Archivo(s)                                                       | Estado                                                     |
-| ------------------ | --------------------------------------- | ------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------- |
-| TC-0101-PORTAL-001 | FR-0101-PORTAL-001, FR-0101-PORTAL-002  | Unitario                 | `apps-catalog.test.ts`                                           | Aprobado: agrupado, orden, categoría canónica y Chatbot    |
-| TC-0101-PORTAL-002 | FR-0101-PORTAL-003                      | Unitario                 | —                                                                | Pendiente                                                  |
-| TC-0101-PORTAL-003 | FR-0101-PORTAL-004                      | Integración liviana      | `contact.test.ts`, `submissions.test.ts`                         | Parcial: envío, email caído y persistencia                 |
-| TC-0101-PORTAL-004 | FR-0101-PORTAL-005                      | Integración liviana      | `feedback.test.ts`, `submissions.test.ts`                        | Parcial: envío, email caído y persistencia                 |
-| TC-0101-PORTAL-005 | FR-0101-PORTAL-006                      | Unitario                 | —                                                                | Pendiente                                                  |
-| TC-0101-PORTAL-006 | FR-0101-PORTAL-007, FR-0101-PORTAL-008  | Unitario                 | `submissions.test.ts`                                            | Parcial: persistencia y auditoría best-effort              |
-| TC-0101-PORTAL-007 | FR-0101-PORTAL-009, NFR-0101-PORTAL-004 | Unitario                 | `rate-limit.test.ts`                                             | Parcial: rate limit en memoria; falta UI/estados           |
-| TC-0101-PORTAL-008 | FR-0101-PORTAL-010                      | DOM                      | —                                                                | Pendiente: menú móvil y accesibilidad                      |
-| TC-0101-PORTAL-009 | NFR-0101-PORTAL-005                      | Unitario                 | `health.test.ts`                                                 | Aprobado: estados ok/degraded y versión de `package.json`  |
-| TC-0101-PORTAL-010 | UC-0101-PORTAL-001                       | Unitario                 | `whatsapp.test.ts`                                               | Aprobado: codificación única y normalización del número    |
-| TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                      | Unitario                 | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`     | Aprobado: fallos de auditoría/email no revierten el envío  |
+| ID                 | Requisito trazado                                           | Tipo                | Archivo(s)                                                         | Estado                                                                                                                      |
+| ------------------ | ----------------------------------------------------------- | ------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| TC-0101-PORTAL-001 | FR-0101-PORTAL-001, FR-0101-PORTAL-002                      | Unitario            | `apps-catalog.test.ts`                                             | Aprobado: agrupado, orden, categoría canónica y Chatbot                                                                     |
+| TC-0101-PORTAL-002 | FR-0101-PORTAL-003                                          | Unitario            | —                                                                  | Pendiente                                                                                                                   |
+| TC-0101-PORTAL-003 | FR-0101-PORTAL-004, FR-0101-PORTAL-011                      | Integración liviana | `contact.test.ts`, `submissions.test.ts`, `portal-forms.test.tsx`  | Aprobado: envío, consentimiento, errores por campo, fallback HTML, rate limit, persistencia y email caído                   |
+| TC-0101-PORTAL-004 | FR-0101-PORTAL-005, FR-0101-PORTAL-011                      | Integración liviana | `feedback.test.ts`, `submissions.test.ts`, `portal-forms.test.tsx` | Aprobado: envío, mínimo de mensaje, consentimiento, errores por campo, fallback HTML, rate limit y persistencia             |
+| TC-0101-PORTAL-005 | FR-0101-PORTAL-006                                          | Unitario            | —                                                                  | Pendiente                                                                                                                   |
+| TC-0101-PORTAL-006 | FR-0101-PORTAL-007, FR-0101-PORTAL-008                      | Unitario            | `submissions.test.ts`                                              | Parcial: persistencia y auditoría best-effort                                                                               |
+| TC-0101-PORTAL-007 | FR-0101-PORTAL-009, NFR-0101-PORTAL-004                     | Unitario / DOM      | `rate-limit.test.ts`, `portal-forms.test.tsx`                      | Parcial: rate limit en memoria y estados/validación accesible de formularios; faltan estados de carga de catálogo/novedades |
+| TC-0101-PORTAL-008 | FR-0101-PORTAL-010                                          | DOM                 | `mobile-surfaces.test.tsx`                                         | Parcial: menú móvil accesible compartido                                                                                    |
+| TC-0101-PORTAL-009 | NFR-0101-PORTAL-005                                         | Unitario            | `health.test.ts`                                                   | Aprobado: estados ok/degraded y versión de `package.json`                                                                   |
+| TC-0101-PORTAL-010 | UC-0101-PORTAL-001                                          | Unitario            | `whatsapp.test.ts`                                                 | Aprobado: codificación única y normalización del número                                                                     |
+| TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                                         | Unitario            | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`       | Aprobado: fallos de auditoría/email no revierten el envío                                                                   |
+| TC-0101-PORTAL-012 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, NFR-0101-PORTAL-004 | DOM                 | `portal-forms.test.tsx`                                            | Aprobado: checkbox de privacidad visible, errores accesibles, foco inicial, éxito/limpieza y banners iniciales              |
+| TC-0101-PORTAL-013 | FR-0101-PORTAL-011                                          | Unitario            | `privacidad.test.ts`                                               | Aprobado: canal `contacto@fosforo.com.ar`, plazo de 12 meses y no exposición del correo personal                            |
 
 ### 3.1 Suite actual
 
-- Archivos: 7 (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`).
-- Evidencia de ejecución 2026-12-29: `pnpm --filter portal test:unit` → 7 archivos, 25 tests en verde.
-- Comando de verificación de tipos: `pnpm --filter portal check-types` → 0 errores.
+- Portal: 8 archivos (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`, `privacidad.test.ts`) y 40 tests.
+- UI compartida: 2 archivos (`mobile-surfaces.test.tsx`, `portal-forms.test.tsx`) y 16 tests.
+- Evidencia de ejecución 2026-12-29: `pnpm --filter portal test:unit` → 8 archivos, 40 tests en verde; `pnpm --filter @repo/ui test:unit` → 2 archivos, 16 tests en verde.
+- Comando de verificación de tipos: `pnpm --filter portal check-types` y `pnpm --filter @repo/ui check-types` → 0 errores.
 
 ## 4. Cobertura objetivo
 

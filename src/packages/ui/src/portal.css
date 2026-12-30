@@ -718,6 +718,44 @@ html[data-theme="light"] .site-header .nav-cta {
   max-width: 640px;
 }
 
+.mw-720 {
+  max-width: 720px;
+}
+
+.privacy-content {
+  display: grid;
+  gap: 28px;
+}
+
+.privacy-content section {
+  display: grid;
+  gap: 10px;
+}
+
+.privacy-content p,
+.privacy-content ul {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.privacy-content ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+  display: grid;
+  gap: 6px;
+}
+
+.privacy-content a {
+  color: var(--color-brand-200);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy-content a:hover {
+  color: var(--color-brand-100);
+}
+
 .filter-field {
   display: grid;
   gap: 8px;
@@ -847,7 +885,8 @@ html[data-theme="light"] .site-header .nav-cta {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
-    padding: 12px var(--safe-area-right, 0px) max(14px, var(--safe-area-bottom, 0px)) var(--safe-area-left, 0px);
+    padding: 12px var(--safe-area-right, 0px)
+      max(14px, var(--safe-area-bottom, 0px)) var(--safe-area-left, 0px);
     overflow-y: auto;
     border-color: var(--color-line);
     width: min(

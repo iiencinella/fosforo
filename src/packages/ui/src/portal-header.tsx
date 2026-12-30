@@ -158,12 +158,12 @@ export function PortalHeader({
   ctaHref = "/contacto",
   ctaLabel = "Sumate",
   ctaClassName,
-  title = "Fosforo",
+  title = "Fósforo",
   logo,
   logoSrc,
   logoSrcLight,
   logoSrcDark,
-  logoAlt = "Logo de Fosforo",
+  logoAlt = "Logo de Fósforo",
   user,
   loginHref = "/auth/login",
   registerHref = "/auth/register",
@@ -438,7 +438,7 @@ export function PortalHeader({
                     window.location.href = onLogout.redirectTo ?? "/";
                   }}
                 >
-                  {user.logout?.label ?? "Cerrar sesion"}
+                  {user.logout?.label ?? "Cerrar sesión"}
                 </button>
               ) : null}
             </div>
@@ -458,7 +458,7 @@ export function PortalHeader({
               type="button"
               className="button secondary nav-toggle"
               aria-label={
-                isMenuOpen ? "Cerrar menu principal" : "Abrir menu principal"
+                isMenuOpen ? "Cerrar menú principal" : "Abrir menú principal"
               }
               aria-expanded={isMenuOpen}
               aria-controls={mobileMenuId}
@@ -473,7 +473,7 @@ export function PortalHeader({
           <button
             type="button"
             className={`mobile-overlay ${isMenuOpen ? "is-open" : ""}`}
-            aria-label="Cerrar menu principal"
+            aria-label="Cerrar menú principal"
             aria-hidden={!isMenuOpen}
             tabIndex={-1}
             onClick={() => setIsMenuOpen(false)}
@@ -492,7 +492,7 @@ export function PortalHeader({
             <button type="button" className="button secondary mobile-panel-close" onClick={() => setIsMenuOpen(false)}>
               Cerrar menú
             </button>
-            <nav className="mobile-nav" aria-label="Navegación movil">
+            <nav className="mobile-nav" aria-label="Navegación móvil">
               {links.map((link) => (
                 <a
                   href={link.href}
@@ -534,7 +534,7 @@ export function PortalHeader({
                         window.location.href = onLogout.redirectTo ?? "/";
                       }}
                     >
-                      {user.logout?.label ?? "Cerrar sesion"}
+                      {user.logout?.label ?? "Cerrar sesión"}
                     </button>
                   ) : null}
                 </>
@@ -556,7 +556,7 @@ export function PortalHeader({
                   </a>
                 </>
               ) : null}
-              <small className="mobile-panel-meta">Fosforo {currentYear}</small>
+              <small className="mobile-panel-meta">Fósforo {currentYear}</small>
             </div>
           </div>
         </>

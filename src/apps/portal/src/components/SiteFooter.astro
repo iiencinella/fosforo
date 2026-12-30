@@ -1,5 +1,11 @@
 ---
 import EcosystemFooter from "@repo/ui/astro/EcosystemFooter.astro";
+
+const links = [{ href: "/privacidad", label: "Privacidad" }];
 ---
 
-<EcosystemFooter leftText="Fósforo · Portal del ecosistema" rightText="Fase 1 · 2026" />
+<EcosystemFooter
+  leftText="Fósforo · Portal del ecosistema"
+  rightText="Fase 1 · 2026"
+  links={links}
+/>

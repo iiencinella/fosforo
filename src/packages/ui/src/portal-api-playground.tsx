@@ -28,7 +28,11 @@ export function PortalApiPlayground() {
       setLoading(false);
       setResult(
         JSON.stringify(
-          { success: false, message: "JSON invalido en el body" },
+          {
+            success: false,
+            code: "PORTAL_INVALID_REQUEST",
+            message: "No pudimos leer los datos enviados.",
+          },
           null,
           2,
         ),
@@ -51,7 +55,11 @@ export function PortalApiPlayground() {
     } catch {
       setResult(
         JSON.stringify(
-          { success: false, message: "No se pudo conectar con la API" },
+          {
+            success: false,
+            code: "PORTAL_UNEXPECTED_ERROR",
+            message: "No pudimos conectarnos con el servicio.",
+          },
           null,
           2,
         ),
@@ -65,7 +73,7 @@ export function PortalApiPlayground() {
     <article className="card api-playground" ref={rootRef}>
       <h2 className="card-title">API playground</h2>
       <p className="app-desc">
-        Prueba consultas POST en vivo contra la API del portal.
+        Probá consultas POST en vivo contra la API del portal.
       </p>
 
       <form className="form" onSubmit={handleSubmit}>
