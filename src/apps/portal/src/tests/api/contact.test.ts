@@ -20,6 +20,7 @@ vi.mock("@repo/env", () => ({
   getPortalEnv: () => ({
     whatsappNumber: "543434708954",
     resendApiKey: "test-key",
+    resendWebhookSecret: "whsec_test",
     feedbackEmailTo: "destino@example.com",
     emailFrom: "Portal Fósforo <contacto@fosforo.com.ar>",
     rateLimitHashSecret: "test-secret",

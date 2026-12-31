@@ -8,7 +8,7 @@ type: app-tests
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-30
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -44,12 +44,13 @@ related:
 | TC-0101-PORTAL-011 | NFR-0101-PORTAL-003                                          | Unitario            | `submissions.test.ts`, `contact.test.ts`, `feedback.test.ts`       | Aprobado: fallos de auditoría/email no revierten el envío                                                                                                                                                               |
 | TC-0101-PORTAL-012 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, NFR-0101-PORTAL-004  | DOM                 | `portal-forms.test.tsx`                                            | Aprobado: checkbox de privacidad visible, errores accesibles, foco inicial, éxito/limpieza y banners iniciales                                                                                                          |
 | TC-0101-PORTAL-013 | FR-0101-PORTAL-011                                           | Unitario            | `privacidad.test.ts`                                               | Aprobado: canal `contacto@fosforo.com.ar`, plazo de 12 meses y no exposición del correo personal                                                                                                                        |
+| TC-0101-PORTAL-014 | FR-0101-PORTAL-012, IR-0101-PORTAL-005                       | Integración liviana | `resend-webhook.test.ts`                                           | Aprobado: firma Svix, reenvío con idempotencia, eventos/destinatarios ignorados, guarda anti-bucle, errores de configuración y fallo de Resend con `500`                                                                |
 
 ### 3.1 Suite actual
 
-- Portal: 8 archivos (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `health.test.ts`, `privacidad.test.ts`) y 47 tests.
+- Portal: 9 archivos (`apps-catalog.test.ts`, `rate-limit.test.ts`, `submissions.test.ts`, `whatsapp.test.ts`, `contact.test.ts`, `feedback.test.ts`, `resend-webhook.test.ts`, `health.test.ts`, `privacidad.test.ts`) y 59 tests.
 - UI compartida: 2 archivos (`mobile-surfaces.test.tsx`, `portal-forms.test.tsx`) y 16 tests.
-- Evidencia de ejecución 2026-12-30: `pnpm --filter portal test:unit` → 8 archivos, 47 tests en verde; `pnpm --filter @repo/ui test:unit` → 2 archivos, 16 tests en verde; `pnpm --filter @repo/env test:unit` → 1 archivo, 9 tests en verde.
+- Evidencia de ejecución 2026-12-31: `pnpm --filter portal test:unit` → 9 archivos, 59 tests en verde; `pnpm --filter @repo/ui test:unit` → 2 archivos, 16 tests en verde; `pnpm --filter @repo/env test:unit` → 1 archivo, 9 tests en verde.
 - Comando de verificación de tipos: `pnpm --filter portal check-types` y `pnpm --filter @repo/ui check-types` → 0 errores.
 
 ## 4. Cobertura objetivo

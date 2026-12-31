@@ -9,7 +9,7 @@ type: app-flujos
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-30
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -56,3 +56,11 @@ Describir como interactua el usuario con las funcionalidades principales de la a
 2. Sistema: muestra lineamientos de contribución y acceso al repositorio del ecosistema.
 3. Usuario: revisa la documentación y prepara la contribución técnica.
 4. Sistema: deriva al flujo externo de pull request como canal oficial de aporte.
+
+### Secuencia 4 - Reenvío de correo entrante de contacto
+
+1. Usuario: envía un correo a `contacto@fosforo.com.ar`.
+2. Resend Inbound: recibe el mensaje y envía el webhook `email.received` a `POST /api/webhooks/resend`.
+3. Sistema (backend): lee el cuerpo crudo, valida la firma Svix con `RESEND_WEBHOOK_SECRET` y descarta solicitudes inválidas con `400`.
+4. Sistema (backend): ignora eventos distintos de `email.received`, destinatarios fuera de `contacto@fosforo.com.ar` y casos de bucle; en caso válido llama a `resend.emails.receiving.forward` con `from` de `PORTAL_EMAIL_FROM`, destino `FEEDBACK_EMAIL_TO` e idempotencia por `svix-id`.
+5. Sistema (backend): responde `200` con el resultado o `500` si falta configuración o falla el reenvío para que Resend reintente sin duplicar.

@@ -41,7 +41,7 @@ Se reemplazó el limitador en memoria por un rate limit distribuido en Supabase 
 ## Despliegue
 
 1. Aplicar `202612300001_portal_rate_limits_retention.sql` en Supabase (incluye `pg_cron` y los dos jobs).
-2. Configurar en Vercel `PORTAL_EMAIL_FROM`, `PORTAL_RATE_LIMIT_HASH_SECRET`, `FEEDBACK_EMAIL_TO` y `RESEND_API_KEY`; redesplegar.
+2. Configurar en Vercel `PORTAL_EMAIL_FROM`, `PORTAL_RATE_LIMIT_HASH_SECRET`, `FEEDBACK_EMAIL_TO`, `RESEND_API_KEY` y `RESEND_WEBHOOK_SECRET`; redesplegar.
 3. Verificar el dominio `fosforo.com.ar` en Resend y probar una ráfaga de 6 POST desde la misma IP.
 
 ## Pendientes asociados
