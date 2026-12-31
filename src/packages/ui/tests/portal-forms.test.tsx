@@ -5,6 +5,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PortalContactForm } from "../src/portal-contact-form.js";
 import { PortalFeedbackForm } from "../src/portal-feedback-form.js";
@@ -80,6 +81,36 @@ describe("formulario de contacto", () => {
         .getByRole("link", { name: "el aviso de privacidad" })
         .getAttribute("href"),
     ).toBe("/privacidad");
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Enviar mensaje",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+
+  it("habilita el envío solo mientras el aviso de privacidad está aceptado", () => {
+    render(<PortalContactForm />);
+
+    const submit = screen.getByRole("button", {
+      name: "Enviar mensaje",
+    }) as HTMLButtonElement;
+    const privacy = screen.getByRole("checkbox");
+
+    expect(submit.disabled).toBe(true);
+    fireEvent.click(privacy);
+    expect(submit.disabled).toBe(false);
+    fireEvent.click(privacy);
+    expect(submit.disabled).toBe(true);
+  });
+
+  it("mantiene el botón habilitado en el HTML inicial para el fallback sin JavaScript", () => {
+    const html = renderToStaticMarkup(<PortalContactForm />);
+    const button = html.match(/<button[^>]*type="submit"[^>]*>/)?.[0];
+
+    expect(button).toBeDefined();
+    expect(button).not.toContain("disabled");
   });
 
   it("valida campos, asocia errores accesibles y enfoca el primero inválido", async () => {
@@ -223,6 +254,29 @@ describe("formulario de contacto", () => {
 });
 
 describe("formulario de feedback", () => {
+  it("habilita el envío solo mientras el aviso de privacidad está aceptado", () => {
+    render(<PortalFeedbackForm />);
+
+    const submit = screen.getByRole("button", {
+      name: "Enviar sugerencia",
+    }) as HTMLButtonElement;
+    const privacy = screen.getByRole("checkbox");
+
+    expect(submit.disabled).toBe(true);
+    fireEvent.click(privacy);
+    expect(submit.disabled).toBe(false);
+    fireEvent.click(privacy);
+    expect(submit.disabled).toBe(true);
+  });
+
+  it("mantiene el botón habilitado en el HTML inicial para el fallback sin JavaScript", () => {
+    const html = renderToStaticMarkup(<PortalFeedbackForm />);
+    const button = html.match(/<button[^>]*type="submit"[^>]*>/)?.[0];
+
+    expect(button).toBeDefined();
+    expect(button).not.toContain("disabled");
+  });
+
   it("valida mínimo de mensaje, categoría y privacidad con foco accesible", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

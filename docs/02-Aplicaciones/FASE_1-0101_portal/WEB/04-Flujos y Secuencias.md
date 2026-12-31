@@ -9,7 +9,7 @@ type: app-flujos
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -43,7 +43,7 @@ Describir como interactua el usuario con las funcionalidades principales de la a
 
 ### Secuencia 2 - Envío de consulta o feedback
 
-1. Usuario: elige un formulario del portal, completa los campos requeridos y acepta explícitamente el aviso de privacidad enlazado en `/privacidad`.
+1. Usuario: elige un formulario del portal, completa los campos requeridos y acepta explícitamente el aviso de privacidad enlazado en `/privacidad`; con JavaScript activo el botón de envío se habilita recién al aceptar.
 2. Sistema (cliente con JavaScript): valida campos, marca errores con `aria-invalid`/`aria-describedby` y enfoca el primer campo inválido; si todo es válido, envía JSON al endpoint.
 3. Sistema (backend): verifica rate limit, valida datos y persiste primero el envío principal (`portal_contact_requests` o `portal_feedback_items`).
 4. Sistema (backend): ejecuta auditoría y notificación por Resend como operaciones best-effort; si fallan, registra log con `submissionId` sin revertir el éxito.

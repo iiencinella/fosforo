@@ -9,7 +9,7 @@ type: app-tech-spec
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -88,7 +88,7 @@ La colaboración técnica del MVP no requiere endpoint propio: el portal debe en
 - Las tarjetas de aplicación (`PortalAppCard` en `@repo/ui`) ajustan su cabecera según el ancho real de la tarjeta mediante una container query: en tarjetas estrechas el estado baja debajo del título. El contenido envuelve sin recortarse y el pie de tarjeta se mantiene alineado al fondo.
 - Navegación principal: landing con acceso visible a catálogo, novedades, soporte y colaboración, reutilizando shell del ecosistema y patrón móvil con hamburguesa.
 - Estados de interfaz (loading/empty/error/success): skeleton, vacío informativo, error recuperable y confirmación breve coherentes con el ecosistema. En formularios, el botón se deshabilita y muestra "Enviando tu mensaje..." mientras procesa.
-- Formularios (`PortalContactForm` y `PortalFeedbackForm` en `@repo/ui`): checkbox de privacidad visible, obligatorio y vacío por defecto; label de consentimiento y texto cercano con enlace a `/privacidad`; `autocomplete` en nombre, apellido, email y medio de contacto; conservación de valores al fallar; errores por campo con `aria-invalid`, `aria-describedby`, foco en el primer campo inválido y anuncio con `role="alert"`/`aria-live`; éxito anunciado con `role="status"`/`aria-live="polite"`.
+- Formularios (`PortalContactForm` y `PortalFeedbackForm` en `@repo/ui`): checkbox de privacidad visible, obligatorio y vacío por defecto; label de consentimiento y texto cercano con enlace a `/privacidad`; botón de envío deshabilitado mientras la privacidad no está aceptada o el envío está pendiente (el HTML inicial lo deja habilitado y el estado hidratado lo deshabilita para no romper el fallback sin JavaScript); `autocomplete` en nombre, apellido, email y medio de contacto; conservación de valores al fallar; errores por campo con `aria-invalid`, `aria-describedby`, foco en el primer campo inválido y anuncio con `role="alert"`/`aria-live`; éxito anunciado con `role="status"`/`aria-live="polite"`.
 - Aviso de privacidad: página `/privacidad` (`src/pages/privacidad.astro`) enlazada desde ambos formularios y el footer compartido (`EcosystemFooter` con prop opcional `links`). Detalla responsable, datos recopilados y finalidad, obligatoriedad, consentimiento, destinatarios (Supabase, Resend, Vercel y reenvío de la casilla `contacto@fosforo.com.ar` a Outlook/Microsoft), conservación de hasta 12 meses, seguridad, ausencia de cookies de analítica y almacenamiento local de tema.
 - Deudas legales/operativas del aviso: falta publicar el domicilio del responsable (art. 6 de la Ley 25.326) y automatizar la eliminación de envíos a los 12 meses. La página final no incluye una sección de derechos ni la leyenda de autoridad de control de la AAIP; hasta implementar la purga, el plazo debe considerarse una obligación operativa pendiente.
 - Error pages: la experiencia pública incluye `src/pages/404.astro` con shell compartido, CTAs de recuperación y acceso directo a inicio, catálogo, novedades y contacto.

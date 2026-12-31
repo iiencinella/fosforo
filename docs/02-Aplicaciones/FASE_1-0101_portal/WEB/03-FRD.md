@@ -8,7 +8,7 @@ type: app-frd
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/08-FRD-Maestro|FRD Maestro]]"
@@ -35,15 +35,15 @@ related:
 
 ## 3. Reglas de negocio
 
-| ID                 | Regla                                                                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción.                               |
-| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                                                    |
-| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                                              |
-| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                                              |
-| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                       |
-| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                  |
-| RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; sin aceptación no se persiste el envío. |
+| ID                 | Regla                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RB-0101-PORTAL-001 | Toda aplicación publicada en el portal debe exhibir un estado explícito y un texto breve que explique disponibilidad o siguiente acción.                                                                                                                                                                                                 |
+| RB-0101-PORTAL-002 | Una novedad sólo puede publicarse si está asociada al ecosistema o a una aplicación concreta y tiene fecha visible.                                                                                                                                                                                                                      |
+| RB-0101-PORTAL-006 | La grilla de novedades sólo debe mostrar posteos cuya `fecha_creación` sea igual o anterior a la fecha local del usuario.                                                                                                                                                                                                                |
+| RB-0101-PORTAL-003 | Los formularios públicos deben solicitar únicamente la información mínima necesaria para responder o clasificar el envío.                                                                                                                                                                                                                |
+| RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                                                                                                                                                                                         |
+| RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                                                                                                                                                                                    |
+| RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; con JavaScript activo el botón de envío permanece deshabilitado hasta aceptar la privacidad, el HTML inicial lo deja habilitado para el fallback sin JavaScript y sin aceptación no se persiste el envío. |
 
 ## 4. Validaciónes y errores esperados
 
