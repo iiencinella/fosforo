@@ -50,11 +50,12 @@ related:
 
 ## 5. Trazabilidad Seguridad -> Requisitos
 
-| Seguridad           | Requisito relaciónado                                      |
-| ------------------- | ---------------------------------------------------------- |
-| SEC-0101-PORTAL-001 | NFR-0101-PORTAL-003                                        |
-| SEC-0101-PORTAL-003 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, FR-0101-PORTAL-006 |
-| SEC-0101-PORTAL-004 | NFR-0101-PORTAL-003, ERM-0101-PORTAL-002                   |
-| SEC-0101-PORTAL-005 | FR-0101-PORTAL-008, NFR-0101-PORTAL-005                    |
-| SEC-0101-PORTAL-007 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, FR-0101-PORTAL-011 |
-| SEC-0101-PORTAL-008 | NFR-0101-PORTAL-003, NFR-0101-PORTAL-005                   |
+| Seguridad           | Requisito relaciónado                                       |
+| ------------------- | ----------------------------------------------------------- |
+| SEC-0101-PORTAL-001 | NFR-0101-PORTAL-003                                         |
+| SEC-0101-PORTAL-003 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, FR-0101-PORTAL-006  |
+| SEC-0101-PORTAL-004 | NFR-0101-PORTAL-003, ERM-0101-PORTAL-002                    |
+| SEC-0101-PORTAL-005 | FR-0101-PORTAL-008, NFR-0101-PORTAL-005                     |
+| SEC-0101-PORTAL-007 | FR-0101-PORTAL-004, FR-0101-PORTAL-005, FR-0101-PORTAL-011  |
+| SEC-0101-PORTAL-008 | NFR-0101-PORTAL-003, NFR-0101-PORTAL-005                    |
+| SEC-0101-PORTAL-009 | FR-0101-PORTAL-012, IR-0101-PORTAL-005, NFR-0101-PORTAL-003 |

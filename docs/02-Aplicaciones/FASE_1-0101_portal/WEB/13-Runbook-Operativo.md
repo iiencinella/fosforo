@@ -18,8 +18,9 @@ related:
 ## Ficha
 
 - Deployment: Vercel, proyecto `fosforo-portal` (`https://fosforo-portal.vercel.app`).
-- Datos: Supabase PostgreSQL — `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit`.
-- Email: Resend (`RESEND_API_KEY`, `FEEDBACK_EMAIL_TO=contacto@fosforo.com.ar`). La casilla `contacto@fosforo.com.ar` se reenvía a la bandeja del responsable en Outlook/Microsoft. Sin configuración, el envío persiste en DB pero no notifica por email (warn en log).
+- Datos: Supabase PostgreSQL — `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit`, `portal_rate_limits`; jobs de retención/limpieza con `pg_cron`.
+- Email: Resend (`RESEND_API_KEY`, `FEEDBACK_EMAIL_TO`, `PORTAL_EMAIL_FROM=Portal Fósforo <contacto@fosforo.com.ar>`, `RESEND_WEBHOOK_SECRET`). El dominio `fosforo.com.ar` debe estar verificado en Resend con envío e Inbound habilitados. `FEEDBACK_EMAIL_TO` apunta a la casilla del responsable en Outlook/Microsoft: recibe las notificaciones de los formularios y los correos reenviados desde `contacto@fosforo.com.ar`. Sin configuración, el envío persiste en DB pero no notifica por email (warn en log).
+- Inbound: webhook de Resend `email.received` configurado en `https://www.fosforo.com.ar/api/webhooks/resend` (usar `www` para evitar redirecciones `301/308` en el POST). El host del endpoint valida la firma Svix, filtra `contacto@fosforo.com.ar`, omite bucles y reenvía con `resend.emails.receiving.forward` e idempotencia por `svix-id`. El DNS MX de la raíz debe apuntar solo al receptor de Resend para no partir la entrega con otro proveedor.
 
 ## Verificación diaria (o post-alerta)
 
@@ -35,14 +36,17 @@ related:
 
 ## Protección anti-abuso
 
-- Rate limit por IP: 5 requests/minuto sobre `/api/contact` y `/api/feedback` (ventana fija en memoria).
-- **Limitación conocida:** el contador vive en cada instancia serverless; un atacante distribuido puede multiplicar la cuota. El limitador distribuido (Upstash/Vercel KV) queda como pendiente del MVP.
+- Rate limit distribuido en Supabase: 5 solicitudes/min por IP sobre `/api/contact`, `/api/v1/contact` y `/api/feedback`, ventana fija de 60 s y cupo compartido entre los tres POST.
+- La IP se valida con `isIP`, se normaliza y se envía a la RPC como HMAC-SHA256 con `PORTAL_RATE_LIMIT_HASH_SECRET`; la IP cruda nunca se persiste. Si falta o es inválida, se usa el bucket global `portal:submissions:unknown` con 20 solicitudes/min y log de advertencia.
+- Si la RPC falla, se usa un fallback local acotado con TTL y log `[portal-rate-limit] store failed; using local fallback`; nunca se aplica bypass.
+- `pg_cron` limpia claves de más de 1 hora cada 15 minutos y purga envíos con más de 12 meses diariamente.
 
 ## Problemas conocidos
 
 - Health 500 histórico resuelto: ahora cualquier falta de configuración degrada a 503 (ver `src/pages/api/health.ts`).
-- Emails desde dominio `onboarding@resend.dev`: migrar a dominio propio cuando Resend esté verificado para fosforo.
-- Retención de 12 meses: falta implementar la purga automática; el aviso de privacidad ya publica el plazo y la limpieza manual queda a cargo del responsable hasta contar con un job programado.
+- Resend: requiere `PORTAL_EMAIL_FROM` con dominio verificado (`fosforo.com.ar`); si falta, el email se omite con warning y el envío persiste.
+- Reenvío inbound: si falla el reenvío, revisar logs `[portal-resend-webhook]` (`error al reenviar email`, `firma de webhook inválida`, `faltan headers de firma`), confirmar `RESEND_WEBHOOK_SECRET` en Vercel Production, que la API key de Resend tenga permiso `Full access`, que `contacto@fosforo.com.ar` esté recibiendo en Resend (MX raíz sin conflicto) y que `FEEDBACK_EMAIL_TO` no sea la misma casilla entrante. Los `5xx` hacen que Resend reintente; la idempotencia evita duplicados.
+- Retención de 12 meses y limpieza de rate limit: dependen de que `pg_cron` esté habilitado y la migración `202612300001_portal_rate_limits_retention.sql` aplicada. Revisar `cron.job` y `cron.job_run_details` si se detecta acumulación.
 - Domicilio legal del responsable: pendiente de publicación en `/privacidad`; el art. 6 de la Ley 25.326 exige identidad y domicilio. No publicar un domicilio inventado.
 - Derechos y autoridad de control: la página final no incluye una sección de derechos ni la leyenda de la AAIP. Si se retoma el cumplimiento completo, restaurar ambas secciones y actualizar `privacidad.test.ts` y las referencias documentales.
 - Categoría de catálogo inválida: el build falla o el agrupado lanza error; revisar `src/lib/catalog-categories.ts` y el frontmatter de la app afectada.
@@ -51,5 +55,6 @@ related:
 ## Escalado
 
 1. Envíos sin persistencia → revisar logs `[portal-contact] persistence failed`; validar service role key y RLS de las tablas portal_*.
-2. Spam sostenido → activar limitador distribuido o desafío (Turnstile) antes de escalar.
-3. Sin resolución en 30 min → abrir issue con logs del panel Log (app `portal`).
+2. Fallo del rate limit → revisar logs `[portal-rate-limit] store failed; using local fallback`, verificar `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` y que la migración `202612300001` esté aplicada; el fallback local sigue activo mientras tanto.
+3. Spam sostenido → revisar logs `[portal-rate-limit] request blocked` y activar WAF/desafío (Turnstile) antes de escalar.
+4. Sin resolución en 30 min → abrir issue con logs del panel Log (app `portal`).

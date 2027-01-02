@@ -8,7 +8,7 @@ type: guia
 area: arquitectura
 status: vigente
 created: 2026-08-23
-updated: 2026-11-19
+updated: 2026-12-30
 related:
   - "[[README|Capacidades Compartidas]]"
   - "[[../Stack Tecnologico|Stack tecnologico]]"
@@ -106,7 +106,10 @@ Por aplicación:
 | `CALENDARIO_API_URL`            | cancionero (consume API de calendario)          | No (degrada sin tiempo litúrgico) |
 | `PUBLIC_PORTAL_WHATSAPP_NUMBER` | portal                                          | No (tiene default en código)      |
 | `RESEND_API_KEY`                | portal (emails)                                 | Sí para feedback/contacto         |
-| `FEEDBACK_EMAIL_TO`             | portal (destinatario)                           | Sí para feedback/contacto         |
+| `RESEND_WEBHOOK_SECRET`         | portal (firma del webhook de Resend Inbound)    | Sí para reenvío de correos        |
+| `FEEDBACK_EMAIL_TO`             | portal (destinatario y reenvío inbound)         | Sí para feedback/contacto         |
+| `PORTAL_EMAIL_FROM`             | portal (remitente verificado de Resend)         | Sí para feedback/contacto         |
+| `PORTAL_RATE_LIMIT_HASH_SECRET` | portal (HMAC del rate limit; server-only)       | Sí en producción                  |
 | `EXPO_PUBLIC_API_BASE_URL`      | mobile (futuro, vía `@repo/mobile-auth-client`) | Sí para mobile                    |
 | `EXPO_PUBLIC_DEMO_USER_ID`      | mobile (futuro)                                 | No                                |
 | `PUBLIC_LOGUEO_URL`             | cms (redireccion de auth a la app logueo)       | Si para el panel CMS              |
@@ -125,18 +128,18 @@ Solo locales (CLI, CI, scripts; **no configurar en Vercel**):
 
 Estado objetivo tras la unificación (Production y Preview):
 
-| Proyecto                                 | Variables requeridas                                                                                                       |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `fosforo-biblia`                         | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `BIBLIA_INTERNAL_INGESTION_KEY`, `LOGS_API_URL`, `LOGS_API_KEY`                       |
-| `fosforo-calendario`                     | `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                                                                        |
-| `fosforo-cancionero`                     | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CALENDARIO_API_URL`, `LOGS_API_URL`, `LOGS_API_KEY`     |
-| `fosforo-cms`                            | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_LOGUEO_URL`, `PUBLIC_RUM_API_URL`, `CMS_CACHE_TTL_SECONDS` (opcional) |
-| `horariosdemisas-prod`                   | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`                                                           |
-| `fosforo-log`                            | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`                                                           |
-| `fosforo-logueo`                         | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_RUM_API_URL`                                     |
-| `fosforo-portal`                         | `RESEND_API_KEY`, `FEEDBACK_EMAIL_TO`, `LOGS_API_URL`, `LOGS_API_KEY`                                                      |
-| `fosforo-usuario`                        | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `LOGS_API_URL`, `LOGS_API_KEY`                                                        |
-| `fosforo-administracion`                 | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_SESSION_COOKIE`, `ADMIN_SESSION_MAX_AGE_SECONDS`, `ADMIN_ALLOWED_EMAIL_DOMAIN` |
+| Proyecto                 | Variables requeridas                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fosforo-biblia`         | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `BIBLIA_INTERNAL_INGESTION_KEY`, `LOGS_API_URL`, `LOGS_API_KEY`                                                                                              |
+| `fosforo-calendario`     | `SUPABASE_URL`, `SUPABASE_ANON_KEY`                                                                                                                                                               |
+| `fosforo-cancionero`     | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CALENDARIO_API_URL`, `LOGS_API_URL`, `LOGS_API_KEY`                                                                            |
+| `fosforo-cms`            | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_LOGUEO_URL`, `PUBLIC_RUM_API_URL`, `CMS_CACHE_TTL_SECONDS` (opcional)                                                   |
+| `horariosdemisas-prod`   | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`                                                                                                                                  |
+| `fosforo-log`            | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`                                                                                                                                  |
+| `fosforo-logueo`         | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_RUM_API_URL`                                                                                                            |
+| `fosforo-portal`         | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `FEEDBACK_EMAIL_TO`, `PORTAL_EMAIL_FROM`, `PORTAL_RATE_LIMIT_HASH_SECRET`, `LOGS_API_URL`, `LOGS_API_KEY` |
+| `fosforo-usuario`        | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `LOGS_API_URL`, `LOGS_API_KEY`                                                                                                                               |
+| `fosforo-administracion` | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_SESSION_COOKIE`, `ADMIN_SESSION_MAX_AGE_SECONDS`, `ADMIN_ALLOWED_EMAIL_DOMAIN`                                                                        |
 
 Reglas de higiene en Vercel:
 

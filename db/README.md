@@ -6,6 +6,7 @@ Este directorio contiene la configuración local de Supabase CLI, migraciónes y
 
 - `supabase/config.toml`: configuración del proyecto local.
 - `supabase/migrations/*.sql`: migraciónes SQL versionadas.
+  - `202612300001_portal_rate_limits_retention.sql`: rate limit distribuido del portal, extensión `pg_cron`, limpieza de claves y purga de envíos a 12 meses.
 - `supabase/seeds/seed.sql`: datos iniciales de desarrollo.
 - `scripts/validate.js`: validación previa de archivos y variables de entorno.
 - `scripts/supabase-cli.js`: wrapper de comandos Supabase para evitar diferencias de shell.
