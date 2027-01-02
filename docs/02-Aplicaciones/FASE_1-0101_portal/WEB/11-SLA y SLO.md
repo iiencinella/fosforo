@@ -9,7 +9,7 @@ type: app-sla-slo
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-05-08
+updated: 2026-12-31
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -37,6 +37,7 @@ related:
 | SLO-0101-PORTAL-002 | Latencia p95 de `GET /api/apps` desde contenido versionado | < 300 ms | mensual |
 | SLO-0101-PORTAL-003 | Tasa de error 5xx en endpoints del portal                  | < 1%     | mensual |
 | SLO-0101-PORTAL-004 | Tasa de éxito en submit válidos de formularios             | >= 98%   | mensual |
+| SLO-0101-PORTAL-005 | Tasa de reenvío exitoso de correos entrantes de contacto   | >= 98%   | mensual |
 
 ## 4. Error budget
 
@@ -47,4 +48,6 @@ related:
 
 - Dashboard principal: pendiente de configurar en staging/producción; `/api/health` ya comprueba la conectividad de Supabase.
 - Alertas P1/P2: pendientes de definir; mínimo requerido sobre caída total, submit fallido y degradación severa.
+- Rate limit: depende de Supabase Postgres y `pg_cron`; si el RPC falla, el fallback local acotado mantiene protección básica y se emite log de error. El store es una dependencia de disponibilidad para los POST, aunque su falla no impide la respuesta exitosa si la persistencia sigue operativa.
+- Reenvío inbound: `POST /api/webhooks/resend` depende de Resend Inbound y de la API de Resend; los fallos de reenvío responden `500` para que Resend reintente con la misma clave de idempotencia. Monitorear logs `[portal-resend-webhook]` y la tasa de respuestas `5xx`; si falta `RESEND_WEBHOOK_SECRET` el endpoint falla cerrado con `PORTAL_WEBHOOK_CONFIG_ERROR`.
 - Owner de guardia: Iván Ezequiel Iencinella

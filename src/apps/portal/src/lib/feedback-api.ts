@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { log } from "@/lib/log";
 import { createFeedbackSubmission } from "@/lib/submissions";
-import { getIp, isRateLimited } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   PORTAL_ERROR_CODES,
   errorResponse,
@@ -69,10 +69,10 @@ function buildFeedbackEmailHtml(payload: {
 
 export async function handleFeedbackPost(request: Request): Promise<Response> {
   try {
-    const ip = getIp(request);
-    if (isRateLimited(ip)) {
+    const rateLimit = await checkRateLimit({ request });
+    if (!rateLimit.allowed) {
       return isJsonRequest(request)
-        ? rateLimitJsonError()
+        ? rateLimitJsonError(rateLimit.retryAfterSeconds)
         : errorResponse(request, "/feedback", PORTAL_ERROR_CODES.rateLimited);
     }
 
@@ -117,7 +117,6 @@ export async function handleFeedbackPost(request: Request): Promise<Response> {
       await sendPortalEmail({
         logTag: "portal-feedback",
         logLabel: "Feedback",
-        from: "Feedback Portal <onboarding@resend.dev>",
         subject: `[Feedback] ${validated.category} - ${validated.name}`,
         html: buildFeedbackEmailHtml(validated),
         submissionId,
@@ -183,7 +182,6 @@ export async function handleFeedbackPost(request: Request): Promise<Response> {
     await sendPortalEmail({
       logTag: "portal-feedback",
       logLabel: "Feedback",
-      from: "Feedback Portal <onboarding@resend.dev>",
       subject: `[Feedback] ${validated.category} - ${validated.name}`,
       html: buildFeedbackEmailHtml(validated),
       submissionId,

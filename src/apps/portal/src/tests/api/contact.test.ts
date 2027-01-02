@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   logWarn: vi.fn(),
   logError: vi.fn(),
   rateLimited: false,
+  rateLimitRetryAfter: 60,
 }));
 
 vi.mock("resend", () => ({
@@ -19,7 +20,10 @@ vi.mock("@repo/env", () => ({
   getPortalEnv: () => ({
     whatsappNumber: "543434708954",
     resendApiKey: "test-key",
+    resendWebhookSecret: "whsec_test",
     feedbackEmailTo: "destino@example.com",
+    emailFrom: "Portal Fósforo <contacto@fosforo.com.ar>",
+    rateLimitHashSecret: "test-secret",
   }),
 }));
 
@@ -32,8 +36,12 @@ vi.mock("@/lib/log", () => ({
 }));
 
 vi.mock("@/lib/rate-limit", () => ({
-  getIp: () => "203.0.113.10",
-  isRateLimited: () => mocks.rateLimited,
+  checkRateLimit: async () => ({
+    allowed: !mocks.rateLimited,
+    retryAfterSeconds: mocks.rateLimited ? mocks.rateLimitRetryAfter : 0,
+    degraded: false,
+    unknownIp: false,
+  }),
 }));
 
 vi.mock("@/lib/submissions", () => ({
@@ -72,11 +80,26 @@ const validPayload = {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.rateLimited = false;
+  mocks.rateLimitRetryAfter = 60;
   mocks.createContactSubmission.mockResolvedValue({ id: "contact-1" });
   mocks.sendEmail.mockRejectedValue(new Error("resend down"));
 });
 
 describe("POST /api/contact", () => {
+  it("envía la notificación con el remitente configurado", async () => {
+    mocks.sendEmail.mockResolvedValue({ error: null });
+
+    const response = await handleContactPost(jsonRequest(validPayload));
+
+    expect(response.status).toBe(200);
+    expect(mocks.sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        from: "Portal Fósforo <contacto@fosforo.com.ar>",
+        to: ["destino@example.com"],
+      }),
+    );
+  });
+
   it("responde éxito si el email lanza una excepción después de persistir", async () => {
     const response = await handleContactPost(jsonRequest(validPayload));
 
@@ -177,19 +200,20 @@ describe("POST /api/contact", () => {
     expect(response.headers.get("location")).toBe("/contacto?error=validacion");
   });
 
-  it("devuelve 429 con Retry-After y código estable al exceder el límite", async () => {
+  it("devuelve 429 con Retry-After dinámico y código estable al exceder el límite", async () => {
     mocks.rateLimited = true;
+    mocks.rateLimitRetryAfter = 37;
 
     const response = await handleContactPost(jsonRequest(validPayload));
 
     expect(response.status).toBe(429);
-    expect(response.headers.get("retry-after")).toBe("60");
+    expect(response.headers.get("retry-after")).toBe("37");
     expect(await response.json()).toEqual({
       success: false,
       code: "PORTAL_RATE_LIMITED",
       message:
         "Recibimos varios envíos seguidos. Esperá un minuto y volvé a intentar.",
-      retryAfterSeconds: 60,
+      retryAfterSeconds: 37,
     });
     expect(mocks.createContactSubmission).not.toHaveBeenCalled();
   });
