@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useSyncExternalStore } from "react";
 import {
   PORTAL_FORM_MESSAGES,
   type PortalFieldErrors,
@@ -20,6 +20,18 @@ const FIELD_ORDER = [
   { errorKeys: ["privacy"], id: "privacy" },
 ] as const;
 
+function subscribeToHydration() {
+  return () => {};
+}
+
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function PortalFeedbackForm({
   initialBanner = null,
 }: PortalFeedbackFormProps) {
@@ -29,6 +41,11 @@ export function PortalFeedbackForm({
   const [feedback, setFeedback] = useState(initialBanner?.message ?? "");
   const [fieldErrors, setFieldErrors] = useState<PortalFieldErrors>({});
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -241,7 +258,11 @@ export function PortalFeedbackForm({
         ) : null}
       </div>
 
-      <button className="button" type="submit" disabled={status === "pending"}>
+      <button
+        className="button"
+        type="submit"
+        disabled={status === "pending" || (hydrated && !privacyAccepted)}
+      >
         {status === "pending" ? "Enviando tu mensaje..." : "Enviar sugerencia"}
       </button>
 

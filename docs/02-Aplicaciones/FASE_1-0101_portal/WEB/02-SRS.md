@@ -75,16 +75,14 @@ Definir los requisitos verificables del portal web que actúa como punto de entr
 
 ## 7. Criterios de aceptación
 
-| ID                 | Criterio                                                                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                                                                     |
-| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                                                            |
-| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                                                           |
-| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                                                            |
-| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                                                                     |
-| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript.                                           |
-| CA-0101-PORTAL-007 | Los endpoints de escritura comparten un límite distribuido de 5 solicitudes/min por IP, responden `429` con `Retry-After` y degradan a un fallback local acotado si el store falla.   |
-| CA-0101-PORTAL-008 | Un correo recibido en `contacto@fosforo.com.ar` llega reenviado a la casilla del responsable; un webhook con firma inválida se rechaza y un correo con potencial bucle no se reenvía. |
+| ID                 | Criterio                                                                                                                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                                                                                                             |
+| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                                                                                                    |
+| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                                                                                                   |
+| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                                                                                                    |
+| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                                                                                                             |
+| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, deshabilitan el botón de envío hasta aceptar la privacidad con JavaScript activo, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript. |
 
 ## 8. Trazabilidad PRD -> SRS
 
