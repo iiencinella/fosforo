@@ -9,7 +9,7 @@ type: app-flujos
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-31
+updated: 2027-01-02
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -64,3 +64,10 @@ Describir como interactua el usuario con las funcionalidades principales de la a
 3. Sistema (backend): lee el cuerpo crudo, valida la firma Svix con `RESEND_WEBHOOK_SECRET` y descarta solicitudes inválidas con `400`.
 4. Sistema (backend): ignora eventos distintos de `email.received`, destinatarios fuera de `contacto@fosforo.com.ar` y casos de bucle; en caso válido llama a `resend.emails.receiving.forward` con `from` de `PORTAL_EMAIL_FROM`, destino `FEEDBACK_EMAIL_TO` e idempotencia por `svix-id`.
 5. Sistema (backend): responde `200` con el resultado o `500` si falta configuración o falla el reenvío para que Resend reintente sin duplicar.
+
+### Secuencia 5 - Navegación accesible y filtrado del catálogo
+
+1. Usuario (teclado): al cargar cualquier página el primer foco es el enlace "Saltar al contenido principal"; al activarlo el foco pasa a `<main id="contenido-principal">`, por debajo del encabezado fijo.
+2. Usuario (móvil): abre el menú con el botón hamburguesa; el foco entra al panel, queda retenido dentro, `Escape` o el overlay lo cierran y el foco vuelve al botón.
+3. Usuario: en `/apps` elige un chip de categoría. Los chips son enlaces reales: sin JavaScript llevan a la sección del grupo; con JavaScript el filtrado oculta los grupos que no corresponden, marca el chip activo con `aria-current` y actualiza la URL sin navegar.
+4. Sistema (cliente): una región `aria-live="polite"` anuncia "Mostrando N aplicaciones de la categoría X"; los listeners se reinician en cada `astro:page-load` para que el filtrado siga funcionando al volver a la página con las transiciones de Astro.

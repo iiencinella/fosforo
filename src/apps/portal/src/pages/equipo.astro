@@ -5,12 +5,17 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import { TeamMemberAvatar } from "@repo/ui";
 import "@repo/ui/team-member-avatar.css";
 import defaultParticipantImage from "@/assets/icons/fire.svg";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 type Participant = {
   name: string;
   profession: string;
   responsibilities: string[];
-  imageAlt: string;
+  /**
+   * Solo se informa cuando `imageSrc` es una foto real. El placeholder con el
+   * logo es decorativo: se renderiza con `alt=""` y oculto para lectores de pantalla.
+   */
+  imageAlt?: string;
   imageSrc?: string;
 };
 
@@ -23,7 +28,6 @@ const participants: Participant[] = [
       "Mantiene la coherencia entre documentación, código y releases.",
       "Coordina decisiones de diseño del ecosistema y estándares de calidad.",
     ],
-    imageAlt: "Foto de Iván Ezequiel Iencinella",
   },
   {
     name: "María Emilia Monzón",
@@ -33,7 +37,6 @@ const participants: Participant[] = [
       "Canaliza feedback de usuarios y prioriza oportunidades de mejora.",
       "Acompaña la estrategia de adopción y participación en las apps.",
     ],
-    imageAlt: "Foto de María Emilia Monzón",
   },
 ];
 ---
@@ -41,14 +44,18 @@ const participants: Participant[] = [
 <BaseLayout
   title="Participantes del proyecto · Portal Fósforo"
   description="Equipo de participantes y sus responsabilidades dentro del ecosistema Fósforo."
+  jsonLd={buildBreadcrumbJsonLd(Astro.site, [
+    { name: "Inicio", path: "/" },
+    { name: "Participantes del proyecto" },
+  ])}
 >
   <SiteHeader />
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Inicio</a>
         <span class="breadcrumbs-sep">/</span>
-        <span class="breadcrumbs-item is-active">Participantes</span>
+        <span class="breadcrumbs-item is-active" aria-current="page">Participantes</span>
       </nav>
 
       <header>

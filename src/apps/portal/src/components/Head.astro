@@ -2,64 +2,83 @@
 import { ClientRouter } from "astro:transitions";
 import "@/styles/portal.css";
 import logo from "@/assets/icons/fire.svg";
-
-type Props = {
-  title: string;
-  description?: string;
-  image?: string;
-  canonicalUrl?: string;
-};
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_LOCALE,
+  SITE_NAME,
+  absoluteUrl,
+  buildJsonLdGraph,
+  getCanonicalUrl,
+  serializeJsonLd,
+  type SeoHeadProps,
+} from "@/lib/seo";
 
 const {
   title,
   description = "Portal del ecosistema Fósforo.",
-  image = "/og-default.png",
-  canonicalUrl = Astro.url.href,
-} = Astro.props as Props;
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  imageWidth,
+  imageHeight,
+  canonicalUrl = getCanonicalUrl(Astro.site, Astro.url.pathname),
+  type = "website",
+  // Solo se indexa el build de producción de Vercel; previews y builds locales
+  // reciben noindex. `VERCEL_ENV` debe estar declarado en `turbo.json`.
+  noindex = process.env.VERCEL_ENV !== "production",
+  publishedTime,
+  modifiedTime,
+  author,
+  jsonLd,
+} = Astro.props as SeoHeadProps;
 
-const siteName = "Fósforo";
-const twitterHandle = "@fosforo";
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteName,
-  url: "https://fosforo.com.ar",
-  description: "Portal del ecosistema Fósforo",
-  publisher: {
-    "@type": "Organization",
-    name: siteName,
-  },
-};
+const isDefaultImage = image === DEFAULT_OG_IMAGE;
+const resolvedImageWidth = isDefaultImage ? DEFAULT_OG_IMAGE_WIDTH : imageWidth;
+const resolvedImageHeight = isDefaultImage ? DEFAULT_OG_IMAGE_HEIGHT : imageHeight;
+const imageUrl = absoluteUrl(Astro.site, image);
+const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const graph = buildJsonLdGraph(Astro.site, jsonLdNodes);
 ---
+
 <head>
     <ClientRouter />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
+
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#070707" />
-    
+
     <link rel="icon" type="image/svg+xml" href={logo.src} />
-    
+
     <title>{title}</title>
-    
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={siteName} />
-    <meta property="og:image" content={new URL(image, Astro.url.origin).href} />
-    
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={SITE_LOCALE} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {resolvedImageWidth ? <meta property="og:image:width" content={String(resolvedImageWidth)} /> : null}
+    {resolvedImageHeight ? <meta property="og:image:height" content={String(resolvedImageHeight)} /> : null}
+    {publishedTime ? <meta property="article:published_time" content={publishedTime.toISOString()} /> : null}
+    {modifiedTime ? <meta property="article:modified_time" content={modifiedTime.toISOString()} /> : null}
+    {author ? <meta property="article:author" content={author} /> : null}
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content={twitterHandle} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, Astro.url.origin).href} />
-    
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}>
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(graph)}>
     </script>
-    
+
     <script is:inline>
       (() => {
         const THEME_STORAGE_KEY = "portal-theme";
@@ -129,8 +148,8 @@ const schema = {
             event.preventDefault();
 
             const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-            const next = current === "dark" ? "light" : "dark";
-            applyTheme(next, true);
+            const nextTheme = current === "dark" ? "light" : "dark";
+            applyTheme(nextTheme, true);
           },
           { capture: true },
         );

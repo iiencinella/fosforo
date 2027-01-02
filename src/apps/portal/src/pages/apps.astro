@@ -12,6 +12,7 @@ import { getCollection } from "astro:content";
 import { getImage } from "astro:assets";
 import { PortalAppCard } from "@repo/ui";
 import SectionIntro from "@repo/ui/astro/SectionIntro.astro";
+import { buildCollectionPageJsonLd } from "@/lib/seo";
 
 const categoryFilters = CATEGORY_ORDER.map((category) => ({
   key: category,
@@ -44,11 +45,18 @@ const allApps = await Promise.all(
 const apps = allApps.filter((app) => app.visible !== false);
 
 const groupedApps = groupCatalogEntries(apps);
+
+const catalogJsonLd = buildCollectionPageJsonLd(Astro.site, {
+  name: "Aplicaciones del ecosistema",
+  description: "Catálogo editorial del ecosistema Fósforo, ordenado por tipo de experiencia para que sea más fácil descubrir cada propuesta.",
+  path: "/apps",
+  items: apps.map((app) => ({ name: app.name, path: `/apps/${app.slug}` })),
+});
 ---
 
-<BaseLayout title="Aplicaciones · Portal Fósforo" description="Catálogo inicial del ecosistema Fósforo.">
+<BaseLayout title="Aplicaciones · Portal Fósforo" description="Catálogo inicial del ecosistema Fósforo." jsonLd={catalogJsonLd}>
   <SiteHeader />
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page">
       <SectionIntro
         className="dev-page"
@@ -84,6 +92,8 @@ const groupedApps = groupCatalogEntries(apps);
             ))
           }
         </div>
+
+        <p class="sr-only" data-catalog-status aria-live="polite"></p>
       </section>
 
       <div class="catalog-groups mt-24" id="catalog-top" data-catalog-groups style="scroll-margin-top:9rem">
@@ -116,85 +126,130 @@ const groupedApps = groupCatalogEntries(apps);
   </main>
 
   <script>
-    const FILTER_PARAM = "categoria";
-    const chips = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>("[data-filter]"),
-    );
-    const groups = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-category-group]"),
-    );
-    const validFilters = new Set(
-      chips.map((chip) => chip.dataset.filter ?? "all"),
-    );
+    // El módulo se evalúa una sola vez por carga de página: con ClientRouter el
+    // DOM se reemplaza en cada navegación, así que la inicialización corre en
+    // `astro:page-load` y los listeners de window se limpian antes de cada swap.
+    function initCatalogFilters() {
+      const filterBar = document.querySelector<HTMLElement>("[data-catalog-filters]");
+      if (!filterBar) return;
 
-    const scrollToFilterTarget = (filter: string) => {
-      const selector = filter === "all" ? "#catalog-top" : `#group-${filter}`;
-      const target = document.querySelector<HTMLElement>(selector);
+      const FILTER_PARAM = "categoria";
+      const chips = Array.from(
+        filterBar.querySelectorAll<HTMLAnchorElement>("[data-filter]"),
+      );
+      const groups = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-category-group]"),
+      );
+      const status = document.querySelector<HTMLElement>("[data-catalog-status]");
+      const validFilters = new Set(
+        chips.map((chip) => chip.dataset.filter ?? "all"),
+      );
 
-      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    };
+      const scrollToFilterTarget = (filter: string) => {
+        const selector = filter === "all" ? "#catalog-top" : `#group-${filter}`;
+        const target = document.querySelector<HTMLElement>(selector);
 
-    const updateUrl = (filter: string) => {
-      const url = new URL(window.location.href);
+        target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      };
 
-      if (filter === "all") {
-        url.searchParams.delete(FILTER_PARAM);
-        url.hash = "catalog-top";
-      } else {
-        url.searchParams.set(FILTER_PARAM, filter);
-        url.hash = `group-${filter}`;
-      }
+      const updateUrl = (filter: string) => {
+        const url = new URL(window.location.href);
 
-      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
-    };
+        if (filter === "all") {
+          url.searchParams.delete(FILTER_PARAM);
+          url.hash = "catalog-top";
+        } else {
+          url.searchParams.set(FILTER_PARAM, filter);
+          url.hash = `group-${filter}`;
+        }
 
-    const getFilterFromLocation = () => {
-      const url = new URL(window.location.href);
-      const queryFilter = url.searchParams.get(FILTER_PARAM);
-      const hashFilter = url.hash.replace("#group-", "");
+        history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+      };
 
-      if (queryFilter && validFilters.has(queryFilter)) {
-        return queryFilter;
-      }
+      const getFilterFromLocation = () => {
+        const url = new URL(window.location.href);
+        const queryFilter = url.searchParams.get(FILTER_PARAM);
+        const hashFilter = url.hash.replace("#group-", "");
 
-      if (hashFilter && validFilters.has(hashFilter)) {
-        return hashFilter;
-      }
+        if (queryFilter && validFilters.has(queryFilter)) {
+          return queryFilter;
+        }
 
-      return "all";
-    };
+        if (hashFilter && validFilters.has(hashFilter)) {
+          return hashFilter;
+        }
 
-    const setActiveFilter = (filter: string) => {
+        return "all";
+      };
+
+      // Anuncia el resultado del filtrado a lectores de pantalla (aria-live).
+      const announceFilter = (filter: string) => {
+        if (!status) return;
+
+        const visibleGroups = groups.filter((group) => !group.hidden);
+        const count = visibleGroups.reduce(
+          (total, group) => total + group.querySelectorAll(".apps-grid > *").length,
+          0,
+        );
+        const activeChip = chips.find((chip) => chip.dataset.filter === filter);
+        const scope =
+          filter === "all"
+            ? "todas las categorías"
+            : `la categoría ${activeChip?.textContent?.trim() ?? ""}`;
+
+        status.textContent = `Mostrando ${count} ${count === 1 ? "aplicación" : "aplicaciones"} de ${scope}.`;
+      };
+
+      const setActiveFilter = (filter: string) => {
+        chips.forEach((chip) => {
+          chip.classList.toggle("is-active", chip.dataset.filter === filter);
+          if (chip.dataset.filter === filter) chip.setAttribute("aria-current", "true");
+          else chip.removeAttribute("aria-current");
+        });
+
+        groups.forEach((group) => {
+          const matches = filter === "all" || group.dataset.categoryGroup === filter;
+          group.toggleAttribute("hidden", !matches);
+        });
+
+        announceFilter(filter);
+      };
+
       chips.forEach((chip) => {
-        chip.classList.toggle("is-active", chip.dataset.filter === filter);
-        if (chip.dataset.filter === filter) chip.setAttribute("aria-current", "true");
-        else chip.removeAttribute("aria-current");
+        chip.addEventListener("click", (event) => {
+          event.preventDefault();
+          const filter = chip.dataset.filter ?? "all";
+          setActiveFilter(filter);
+          updateUrl(filter);
+          scrollToFilterTarget(filter);
+        });
       });
 
-      groups.forEach((group) => {
-        const matches = filter === "all" || group.dataset.categoryGroup === filter;
-        group.toggleAttribute("hidden", !matches);
-      });
-    };
+      const syncFromLocation = () => {
+        setActiveFilter(getFilterFromLocation());
+      };
 
-    chips.forEach((chip) => {
-      chip.addEventListener("click", (event) => {
-        event.preventDefault();
-        const filter = chip.dataset.filter ?? "all";
-        setActiveFilter(filter);
-        updateUrl(filter);
-        scrollToFilterTarget(filter);
-      });
-    });
+      window.addEventListener("popstate", syncFromLocation);
+      window.addEventListener("hashchange", syncFromLocation);
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          window.removeEventListener("popstate", syncFromLocation);
+          window.removeEventListener("hashchange", syncFromLocation);
+        },
+        { once: true },
+      );
 
-    const syncFromLocation = () => {
-      setActiveFilter(getFilterFromLocation());
-    };
+      syncFromLocation();
+    }
 
-    window.addEventListener("popstate", syncFromLocation);
-    window.addEventListener("hashchange", syncFromLocation);
-
-    syncFromLocation();
+    // La guarda evita registrar el listener dos veces si el router vuelve a
+    // ejecutar este script inline al volver a la página.
+    const flags = window as Window & { __portalCatalogFilters?: boolean };
+    if (!flags.__portalCatalogFilters) {
+      flags.__portalCatalogFilters = true;
+      document.addEventListener("astro:page-load", initCatalogFilters);
+    }
   </script>
   <SiteFooter />
 </BaseLayout>

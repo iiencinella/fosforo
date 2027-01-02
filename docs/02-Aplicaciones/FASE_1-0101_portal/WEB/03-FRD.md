@@ -8,7 +8,7 @@ type: app-frd
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-31
+updated: 2027-01-02
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/08-FRD-Maestro|FRD Maestro]]"
@@ -45,6 +45,7 @@ related:
 | RB-0101-PORTAL-004 | Las sugerencias técnicas del MVP no se registran por formulario propio: deben canalizarse mediante pull requests al repositorio.                                                                                                                                                                                                         |
 | RB-0101-PORTAL-005 | Ningún error de envío debe dejar al usuario sin feedback; siempre debe mostrarse estado de éxito o fallo recuperable.                                                                                                                                                                                                                    |
 | RB-0101-PORTAL-007 | Ambos formularios deben mostrar un checkbox de privacidad vacío por defecto y enlazar al aviso de privacidad de `/privacidad`; con JavaScript activo el botón de envío permanece deshabilitado hasta aceptar la privacidad, el HTML inicial lo deja habilitado para el fallback sin JavaScript y sin aceptación no se persiste el envío. |
+| RB-0101-PORTAL-010 | El pie de página enlaza `/equipo` y `/privacidad`. El filtrado del catálogo marca el chip activo con `aria-current`, anuncia el resultado a lectores de pantalla y sigue funcionando al volver a la página con las transiciones de Astro. La página actual se marca con `aria-current="page"` en la navegación y en los breadcrumbs.     |
 
 ## 4. Validaciónes y errores esperados
 
@@ -73,11 +74,12 @@ Nota de homologación: los códigos anteriores `PORTAL_CONTACT_INVALID_INPUT` y 
 
 ## 6. Trazabilidad FRD -> SRS
 
-| FRD                                                         | SRS                                    |
-| ----------------------------------------------------------- | -------------------------------------- |
-| UC-0101-PORTAL-001 / RB-0101-PORTAL-001                     | FR-0101-PORTAL-001, FR-0101-PORTAL-002 |
-| UC-0101-PORTAL-002 / RB-0101-PORTAL-002                     | FR-0101-PORTAL-003                     |
-| UC-0101-PORTAL-003 / RB-0101-PORTAL-003, RB-0101-PORTAL-007 | FR-0101-PORTAL-004, FR-0101-PORTAL-011 |
-| UC-0101-PORTAL-004 / RB-0101-PORTAL-004, RB-0101-PORTAL-007 | FR-0101-PORTAL-005, FR-0101-PORTAL-011 |
-| UC-0101-PORTAL-005 / RB-0101-PORTAL-005                     | FR-0101-PORTAL-006, FR-0101-PORTAL-009 |
-| UC-0101-PORTAL-006 / RB-0101-PORTAL-009                     | FR-0101-PORTAL-012, IR-0101-PORTAL-005 |
+| FRD                                                         | SRS                                     |
+| ----------------------------------------------------------- | --------------------------------------- |
+| UC-0101-PORTAL-001 / RB-0101-PORTAL-001                     | FR-0101-PORTAL-001, FR-0101-PORTAL-002  |
+| UC-0101-PORTAL-002 / RB-0101-PORTAL-002                     | FR-0101-PORTAL-003                      |
+| UC-0101-PORTAL-003 / RB-0101-PORTAL-003, RB-0101-PORTAL-007 | FR-0101-PORTAL-004, FR-0101-PORTAL-011  |
+| UC-0101-PORTAL-004 / RB-0101-PORTAL-004, RB-0101-PORTAL-007 | FR-0101-PORTAL-005, FR-0101-PORTAL-011  |
+| UC-0101-PORTAL-005 / RB-0101-PORTAL-005                     | FR-0101-PORTAL-006, FR-0101-PORTAL-009  |
+| UC-0101-PORTAL-006 / RB-0101-PORTAL-009                     | FR-0101-PORTAL-012, IR-0101-PORTAL-005  |
+| UC-0101-PORTAL-001 / RB-0101-PORTAL-010                     | FR-0101-PORTAL-001, NFR-0101-PORTAL-004 |

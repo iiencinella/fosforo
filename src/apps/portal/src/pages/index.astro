@@ -9,19 +9,7 @@ import { PortalAppCard, PortalBlogCard, PortalHero, SectionHeader } from "@repo/
 import ActionLinkList from "@repo/ui/astro/ActionLinkList.astro";
 import blogPostDefault from "@/assets/blog_post_default.webp";
 import heroVideo from "@/assets/video/video_fosforo.mp4";
-
-function summarizeBody(markdown: string): string {
-  const normalized = markdown
-    .replace(/[#*_`>\-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  if (normalized.length <= 160) {
-    return normalized;
-  }
-
-  return `${normalized.slice(0, 157).trim()}...`;
-}
+import { summarizeBody } from "@/lib/content-text";
 
 const heroActions = [
   { href: "/apps", label: "Explorar aplicaciones" },
@@ -89,7 +77,7 @@ const novedades = await Promise.all(
 <BaseLayout title="Portal Fósforo" description="Puerta de entrada del ecosistema Fósforo.">
   <SiteHeader />
 
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <PortalHero
       kicker="Ecosistema Fósforo"
       title="Una puerta de entrada para evangelizar en digital"

@@ -5,6 +5,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import { getCollection, render } from "astro:content";
 import { getImage } from "astro:assets";
 import blogPostDefault from "@/assets/blog_post_default.webp";
+import { summarizeBody } from "@/lib/content-text";
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export async function getStaticPaths() {
   const novedades = await getCollection(
@@ -28,24 +30,46 @@ const coverImage = item.data.image
       .src
   : undefined;
 const socialImage = coverImage ?? blogPostDefault.src;
-const itemDescription = (item.body ?? "").slice(0, 160).trim();
+const itemDescription = summarizeBody(item.body ?? "");
 const releaseDate = item.data.fecha_creación.toISOString().slice(0, 10);
+const itemPath = `/novedades/${item.data.slug}`;
 ---
 
 <BaseLayout
   title={`${item.data.titulo} · Novedades · Portal Fósforo`}
   description={itemDescription}
   image={socialImage}
+  imageAlt={`Portada de ${item.data.titulo}`}
+  type="article"
+  publishedTime={item.data.fecha_creación}
+  modifiedTime={item.data.fecha_modificación}
+  author={item.data.autor}
+  jsonLd={[
+    buildArticleJsonLd(Astro.site, {
+      headline: item.data.titulo,
+      description: itemDescription,
+      path: itemPath,
+      publishedTime: item.data.fecha_creación,
+      modifiedTime: item.data.fecha_modificación,
+      author: item.data.autor,
+      image: socialImage,
+    }),
+    buildBreadcrumbJsonLd(Astro.site, [
+      { name: "Inicio", path: "/" },
+      { name: "Novedades", path: "/novedades" },
+      { name: item.data.titulo },
+    ]),
+  ]}
 >
   <SiteHeader />
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page dev-page">
-      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Inicio</a>
         <span class="breadcrumbs-sep">/</span>
         <a href="/novedades">Novedades</a>
         <span class="breadcrumbs-sep">/</span>
-        <span class="breadcrumbs-item is-active">{item.data.titulo}</span>
+        <span class="breadcrumbs-item is-active" aria-current="page">{item.data.titulo}</span>
       </nav>
 
       <article

@@ -27,10 +27,11 @@ const quickLinks = [
 <BaseLayout
   title="404 · Portal Fósforo"
   description="La página solicitada no existe o fue movida dentro del portal Fósforo."
+  noindex
 >
   <SiteHeader />
 
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page not-found-page">
       <section class="not-found-hero card" transition:animate="fade">
         <span class="badge">Error de navegación</span>
@@ -75,7 +76,7 @@ const quickLinks = [
             <h2 class="card-title">{item.title}</h2>
             <p class="app-desc">{item.description}</p>
             <p>
-              <a href={item.href}>Abrir sección</a>
+              <a href={item.href} aria-label={`Abrir sección: ${item.title}`}>Abrir sección</a>
             </p>
           </article>
         ))}
