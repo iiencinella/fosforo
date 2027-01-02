@@ -8,7 +8,7 @@ type: app-runbook
 area: aplicaciones
 status: vigente
 created: 2026-08-25
-updated: 2026-12-31
+updated: 2027-01-02
 related:
   - "[[00-README|0101 Portal]]"
 ---
@@ -33,6 +33,9 @@ related:
 5. Página de privacidad: `GET /privacidad` → `200` con el aviso de privacidad y enlaces desde el footer y ambos formularios. Verificar que sigan vigentes el responsable, `contacto@fosforo.com.ar`, el reenvío a Outlook/Microsoft y el plazo de conservación de 12 meses.
 6. Formularios: con JavaScript activo, confirmar que el botón de envío de `/contacto` y `/feedback` está deshabilitado hasta marcar el checkbox de privacidad y se vuelve a deshabilitar si se desmarca. Fallback sin JavaScript: desactivar JS en el navegador, enviar `/contacto` o `/feedback` con campos válidos y privacidad aceptada → redirección `303` a `?ok=1` con confirmación visible; enviar inválido → `?error=validacion` con mensaje amigable y sin perder el formulario en la URL.
 7. Retención: revisar que `FEEDBACK_EMAIL_TO` apunte a `contacto@fosforo.com.ar` y que el reenvío esté activo. La purga automática de envíos mayores a 12 meses sigue pendiente; mientras tanto, revisar manualmente Supabase y eliminar filas vencidas de `portal_contact_requests` y `portal_feedback_items` junto con su auditoría asociada en `portal_submission_audit`.
+8. SEO técnico (post-deploy): `GET /robots.txt` → `200` con `Allow: /`, `Disallow: /api/` y `Sitemap: https://www.fosforo.com.ar/sitemap.xml`; `GET /sitemap.xml` → `200` con las rutas fijas, las apps visibles y las novedades publicadas. En `/`, `/apps`, `/apps/<slug>`, `/novedades/<slug>`, `/contacto` y `/equipo` confirmar en el HTML que `<link rel="canonical">` apunta a `https://www.fosforo.com.ar/<ruta>` sin query ni barra final, que el JSON-LD se parsea (Rich Results Test) y que **no** aparece `<meta name="robots" content="noindex">`. Si aparece en producción, revisar que la variable `VERCEL_ENV` llegue al build (`globalEnv` en `turbo.json`) y que el cache de Turborepo no haya restaurado un build de preview.
+9. En un preview de Vercel, confirmar lo contrario: el HTML sí incluye `noindex, nofollow` y el canonical sigue apuntando al dominio de producción.
+10. Accesibilidad (smoke manual, tras cada cambio de UI): navegar `/` y `/apps` solo con teclado (el primer Tab muestra "Saltar al contenido principal" y lleva el foco a `<main>`), abrir y cerrar el menú móvil en un viewport menor a 900px, filtrar el catálogo y escuchar el anuncio "Mostrando N aplicaciones..." con un lector de pantalla, y verificar que el video del hero se sigue reproduciendo con `prefers-reduced-motion: reduce` (comportamiento esperado, ver ADR-0101-PORTAL-014).
 
 ## Protección anti-abuso
 

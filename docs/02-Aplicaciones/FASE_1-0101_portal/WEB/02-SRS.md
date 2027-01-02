@@ -8,7 +8,7 @@ type: app-srs
 area: aplicaciónes
 status: vigente
 created: 2026-03-07
-updated: 2026-12-31
+updated: 2027-01-02
 related:
   - "[[00-README|0101 Portal]]"
   - "[[../../00-General/07-SRS-Maestro|SRS Maestro]]"
@@ -54,14 +54,15 @@ Definir los requisitos verificables del portal web que actúa como punto de entr
 
 ## 5. Requisitos no funcionales
 
-| ID                  | Requisito                  | Objetivo                                                                                               |
-| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------ |
-| NFR-0101-PORTAL-001 | Disponibilidad/Estabilidad | 99.5% mensual durante MVP para la superficie pública del portal.                                       |
-| NFR-0101-PORTAL-002 | Rendimiento                | Carga inicial menor a 3 segundos y p95 de endpoints de lectura menor a 300 ms en condiciones normales. |
-| NFR-0101-PORTAL-003 | Seguridad                  | Validación de entradas, protección anti abuso, manejo seguro de secretos y trazabilidad de envíos.     |
-| NFR-0101-PORTAL-004 | Accesibilidad              | Cumplimiento objetivo WCAG 2.1 AA en navegación principal, catálogo y formularios.                     |
-| NFR-0101-PORTAL-005 | Observabilidad             | Logs estructurados, estado de salud y métricas básicas por endpoint y formulario.                      |
-| NFR-0101-PORTAL-006 | Mantenibilidad             | Reutilización de UI compartida y separación entre páginas, componentes y servicios.                    |
+| ID                  | Requisito                   | Objetivo                                                                                                                       |
+| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| NFR-0101-PORTAL-001 | Disponibilidad/Estabilidad  | 99.5% mensual durante MVP para la superficie pública del portal.                                                               |
+| NFR-0101-PORTAL-002 | Rendimiento                 | Carga inicial menor a 3 segundos y p95 de endpoints de lectura menor a 300 ms en condiciones normales.                         |
+| NFR-0101-PORTAL-003 | Seguridad                   | Validación de entradas, protección anti abuso, manejo seguro de secretos y trazabilidad de envíos.                             |
+| NFR-0101-PORTAL-004 | Accesibilidad               | Cumplimiento objetivo WCAG 2.2 AA en navegación principal, catálogo, formularios y contenido editorial.                        |
+| NFR-0101-PORTAL-005 | Observabilidad              | Logs estructurados, estado de salud y métricas básicas por endpoint y formulario.                                              |
+| NFR-0101-PORTAL-006 | Mantenibilidad              | Reutilización de UI compartida y separación entre páginas, componentes y servicios.                                            |
+| NFR-0101-PORTAL-007 | Indexabilidad / SEO técnico | Canonical absoluto sin query ni hash, `robots.txt` y sitemap publicados, datos estructurados válidos y previews con `noindex`. |
 
 ## 6. Integraciónes
 
@@ -75,14 +76,15 @@ Definir los requisitos verificables del portal web que actúa como punto de entr
 
 ## 7. Criterios de aceptación
 
-| ID                 | Criterio                                                                                                                                                                                                                      |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                                                                                                             |
-| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                                                                                                    |
-| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                                                                                                   |
-| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                                                                                                    |
-| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                                                                                                             |
-| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, deshabilitan el botón de envío hasta aceptar la privacidad con JavaScript activo, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript. |
+| ID                 | Criterio                                                                                                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA-0101-PORTAL-001 | Un visitante puede descubrir el catálogo de aplicaciónes y distinguir su estado sin autenticarse.                                                                                                                                |
+| CA-0101-PORTAL-002 | Un visitante puede enviar correctamente una consulta de soporte y recibe feedback inmediato del resultado.                                                                                                                       |
+| CA-0101-PORTAL-003 | Un visitante puede enviar feedback general y un desarrollador encuentra un camino diferenciado para contribuir mediante PR.                                                                                                      |
+| CA-0101-PORTAL-004 | Los datos enviados quedan persistidos y trazables para revisión posterior.                                                                                                                                                       |
+| CA-0101-PORTAL-005 | El portal mantiene experiencia responsive, accesible y coherente con el design system compartido.                                                                                                                                |
+| CA-0101-PORTAL-006 | Los formularios requieren consentimiento explícito, deshabilitan el botón de envío hasta aceptar la privacidad con JavaScript activo, muestran errores por campo accesibles y mantienen un fallback funcional sin JavaScript.    |
+| CA-0101-PORTAL-007 | Un visitante puede recorrer el portal solo con teclado (skip link, menú móvil, filtros del catálogo anunciados) y un motor de búsqueda encuentra canonical, `robots.txt`, sitemap y JSON-LD consistentes en cada página pública. |
 
 ## 8. Trazabilidad PRD -> SRS
 

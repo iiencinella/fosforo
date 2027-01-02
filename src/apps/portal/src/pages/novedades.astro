@@ -6,19 +6,7 @@ import { getCollection } from "astro:content";
 import { getImage } from "astro:assets";
 import { PortalBlogCard } from "@repo/ui";
 import blogPostDefault from "@/assets/blog_post_default.webp";
-
-function summarizeBody(markdown: string): string {
-  const normalized = markdown
-    .replace(/[#*_`>\-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  if (normalized.length <= 160) {
-    return normalized;
-  }
-
-  return `${normalized.slice(0, 157).trim()}...`;
-}
+import { summarizeBody } from "@/lib/content-text";
 
 const blogPostFallback = await getImage({
   src: blogPostDefault,
@@ -58,7 +46,7 @@ const novedades = await Promise.all(
 
 <BaseLayout title="Novedades · Portal Fósforo" description="Novedades del ecosistema Fósforo.">
   <SiteHeader />
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page">
       <h1 class="section-title">Novedades</h1>
       <p class="section-desc">

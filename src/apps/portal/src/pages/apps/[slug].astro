@@ -8,6 +8,7 @@ import { buildWhatsAppHelpHref } from "@/lib/whatsapp";
 import { getCollection, render } from "astro:content";
 import { getImage } from "astro:assets";
 import { ExternalLinkButton } from "@repo/ui";
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo";
 
 const { whatsappNumber } = getPortalEnv();
 
@@ -39,22 +40,36 @@ const statusLabel =
       : "Proximamente";
 const isAvailable = app.data.status === "disponible";
 const appHelpHref = buildWhatsAppHelpHref(app.data.name, whatsappNumber);
+const appPath = `/apps/${app.data.slug}`;
 ---
 
 <BaseLayout
   title={`${app.data.name} · Portal Fósforo`}
   description={app.data.resume}
   image={coverImage}
+  imageAlt={coverImage ? `Portada de ${app.data.name}` : undefined}
+  jsonLd={[
+    buildWebPageJsonLd(Astro.site, {
+      name: app.data.name,
+      description: app.data.resume,
+      path: appPath,
+    }),
+    buildBreadcrumbJsonLd(Astro.site, [
+      { name: "Inicio", path: "/" },
+      { name: "Aplicaciones", path: "/apps" },
+      { name: app.data.name },
+    ]),
+  ]}
 >
   <SiteHeader />
-  <main class="section">
+  <main id="contenido-principal" class="section" tabindex="-1">
     <div class="page">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Inicio</a>
         <span class="breadcrumbs-sep">/</span>
         <a href="/apps">Aplicaciones</a>
         <span class="breadcrumbs-sep">/</span>
-        <span class="breadcrumbs-item is-active">{app.data.name}</span>
+        <span class="breadcrumbs-item is-active" aria-current="page">{app.data.name}</span>
       </nav>
 
       <article class={`card detail-card${coverImage ? " detail-card--with-image" : ""}`}>

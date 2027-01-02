@@ -214,6 +214,36 @@ html[data-theme="light"] .logo-image--dark {
   border: 0;
 }
 
+/* Enlace para saltear la navegación repetitiva (WCAG 2.4.1). Queda fuera de
+   pantalla pero sigue siendo enfocable; aparece al recibir foco. */
+.skip-link {
+  position: fixed;
+  top: var(--spacing-4);
+  left: var(--spacing-4);
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--color-brand-600);
+  color: var(--color-text-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Destino del skip link: el contenedor recibe foco programático (no es un
+   control), así que no muestra anillo y se despega del header fijo. */
+main[tabindex="-1"] {
+  scroll-margin-top: 6rem;
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .nav-links {
   display: flex;
   gap: 18px;
@@ -966,6 +996,12 @@ html[data-theme="light"] .site-header .nav-cta {
   }
 }
 
+/*
+ * Movimiento reducido: se desactivan animaciones y transiciones de la interfaz.
+ * Excepción intencional: el video del hero (PortalHero) sigue reproduciéndose
+ * de forma continua; es una decisión de producto documentada en
+ * docs/02-Aplicaciones/FASE_1-0101_portal/WEB/08-Decisiones de Arquitectura.md.
+ */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

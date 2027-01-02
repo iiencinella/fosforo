@@ -7,7 +7,7 @@ type: app-readme
 area: aplicaciónes
 status: vigente
 created: 2026-05-08
-updated: 2026-12-31
+updated: 2027-01-02
 related:
   - "[[../00-README|Indice de aplicaciónes]]"
 ---
@@ -22,7 +22,7 @@ related:
 - Owner tecnico: Iván Ezequiel Iencinella
 - QA owner: Iván Ezequiel Iencinella
 - Seguridad owner: Iván Ezequiel Iencinella
-- Fecha ultima actualización: 2026-12-31
+- Fecha ultima actualización: 2027-01-02
 
 ## Descripcion
 
@@ -45,9 +45,9 @@ El portal debe servir tanto a usuarios finales como a contribuidores: permite de
 
 ## Estado de implementación
 
-- **Completado:** scaffolding documental y workspace web base en `src/apps/portal/` con landing, catálogo, novedades, contacto, feedback y guía para desarrolladores. Integración server-side con Supabase para persistencia de envíos y auditoría (tablas `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit` creadas y aplicadas en producción). Rate limiting de formularios de contacto y feedback (5 req/min por IP, ventana fija). Health endpoint resiliente: sin configuración de Supabase degrada a 503 en lugar de fallar con 500 y expone la versión real de `package.json` en ambos estados. Catálogo con categorías canónicas validadas por schema (Chatbot incluido en Herramienta) y enlace de WhatsApp con codificación única. Auditoría y email best-effort después de persistir, con logs correlacionados por `submissionId`. Formularios de contacto y feedback con mejora progresiva (islas React `PortalContactForm` y `PortalFeedbackForm` más fallback nativo con redirección 303), contrato común de errores amigables en `portal-api.ts`, consentimiento de privacidad visible, botón de envío deshabilitado hasta aceptar la privacidad (conservando el HTML inicial habilitado para el fallback sin JavaScript), aviso de privacidad en `/privacidad` enlazado desde formularios y footer, y copy de interfaz unificado con voseo.
+- **Completado:** scaffolding documental y workspace web base en `src/apps/portal/` con landing, catálogo, novedades, contacto, feedback y guía para desarrolladores. Integración server-side con Supabase para persistencia de envíos y auditoría (tablas `portal_contact_requests`, `portal_feedback_items`, `portal_submission_audit` creadas y aplicadas en producción). Rate limiting de formularios de contacto y feedback (5 req/min por IP, ventana fija). Health endpoint resiliente: sin configuración de Supabase degrada a 503 en lugar de fallar con 500 y expone la versión real de `package.json` en ambos estados. Catálogo con categorías canónicas validadas por schema (Chatbot incluido en Herramienta) y enlace de WhatsApp con codificación única. Auditoría y email best-effort después de persistir, con logs correlacionados por `submissionId`. Formularios de contacto y feedback con mejora progresiva (islas React `PortalContactForm` y `PortalFeedbackForm` más fallback nativo con redirección 303), contrato común de errores amigables en `portal-api.ts`, consentimiento de privacidad visible, botón de envío deshabilitado hasta aceptar la privacidad (conservando el HTML inicial habilitado para el fallback sin JavaScript), aviso de privacidad en `/privacidad` enlazado desde formularios y footer, y copy de interfaz unificado con voseo. SEO técnico: canonical absoluto sin query ni barra final, `robots.txt` y `sitemap.xml` generados en build, datos estructurados JSON-LD (Organization, WebSite, BreadcrumbList, Article, CollectionPage y WebPage), `og:locale` y `noindex` automático en previews. Accesibilidad con objetivo WCAG 2.2 AA: skip link hacia el contenido principal, filtrado del catálogo anunciado por `aria-live`, breadcrumbs con `aria-current`, imágenes placeholder decorativas y `/equipo` enlazado desde el footer.
 - **En curso:** cierre operativo del despliegue (variables `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` en Vercel; el health en producción reporta degradado hasta configurarlas).
-- **Pendiente:** pruebas de integración E2E de formularios y observabilidad operativa (runbook disponible, alertas por conectar al panel de Log).
+- **Pendiente:** pruebas de integración E2E de formularios y observabilidad operativa (runbook disponible, alertas por conectar al panel de Log). Auditoría manual de accesibilidad con lector de pantalla y Lighthouse/axe. Cuenta de Twitter/X: todavía no existe; cuando se cree, volver a agregar `twitter:site` y evaluar `Organization.sameAs`.
 
 Detalle del proceso: [13-Runbook-Operativo](13-Runbook-Operativo.md).
 

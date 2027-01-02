@@ -1,23 +1,19 @@
 ---
 import Head from '@/components/Head.astro';
+import type { SeoHeadProps } from '@/lib/seo';
 
-type Props = {
-  title: string;
-  description?: string;
-  image?: string;
-};
+// `title` es obligatorio; el resto de props de SEO se propagan a Head sin
+// romper los usos existentes que solo pasan title/description/image.
+type Props = Omit<SeoHeadProps, 'title'> & { title: string };
 
-const {
-  title,
-  description = "Portal del ecosistema Fósforo.",
-  image,
-} = Astro.props as Props;
+const { title, description, image, ...seoProps } = Astro.props as Props;
 ---
 
 <!doctype html>
 <html lang="es">
-  <Head title={title} description={description} image={image} />
+  <Head title={title} description={description} image={image} {...seoProps} />
   <body class="portal-app">
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
     <div class="app-shell" transition:animate="fade">
       <slot />
     </div>

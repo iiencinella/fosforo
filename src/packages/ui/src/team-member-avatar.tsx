@@ -16,12 +16,19 @@ export function TeamMemberAvatar({
   defaultImageSrc,
 }: TeamMemberAvatarProps) {
   const resolvedImageSrc = imageSrc ?? defaultImageSrc;
-  const resolvedImageAlt = imageAlt ?? `Foto de ${name}`;
+  // Sin `imageAlt` la imagen se trata como decorativa (por ejemplo el logo
+  // usado como placeholder): `alt=""` y oculta para lectores de pantalla. Con
+  // `imageAlt` se considera una foto real y el texto alternativo se expone.
+  const resolvedImageAlt = imageAlt?.trim() ?? "";
+  const isDecorative = resolvedImageAlt.length === 0;
 
   return (
     <article className="team-member-avatar surface-card">
       {resolvedImageSrc ? (
-        <div className="team-member-avatar__photo" aria-hidden="true">
+        <div
+          className="team-member-avatar__photo"
+          aria-hidden={isDecorative ? "true" : undefined}
+        >
           <img src={resolvedImageSrc} alt={resolvedImageAlt} loading="lazy" />
         </div>
       ) : null}
